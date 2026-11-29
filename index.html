@@ -82,7 +82,7 @@ button { font: inherit; color: inherit; }
 /* ----------------------------- Portada ------------------------------ */
 .cover {
   position: fixed; inset: 0; z-index: 60; background: var(--bg);
-  display: grid; overflow: hidden;
+  display: grid; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
   transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease;
 }
 .cover.gone { opacity: 0; transform: scale(1.05); filter: blur(6px); pointer-events: none; }
@@ -92,7 +92,7 @@ button { font: inherit; color: inherit; }
   background: linear-gradient(90deg, rgba(2, 7, 13, 0.92) 0%, rgba(2, 7, 13, 0.7) 40%, rgba(2, 7, 13, 0) 62%);
 }
 .cover-ui {
-  position: relative; z-index: 2; align-self: center;
+  position: relative; z-index: 2; align-self: start; margin-block: auto;
   padding-block: calc(env(safe-area-inset-top, 0px) + 28px) calc(env(safe-area-inset-bottom, 0px) + 58px);
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
@@ -145,6 +145,20 @@ button { font: inherit; color: inherit; }
 .cover-readout dd { margin: 0; color: var(--fg); font-variant-numeric: tabular-nums; }
 .cover-readout .ro-f { margin: 8px 0 0; color: var(--fg-3); font-size: 11.5px; line-height: 1.4; font-family: var(--font-body); }
 @media (max-width: 560px) { .boot, .cover-hint { display: none; } .cover-title { font-size: 26px; } .cover-org img { height: 40px; } }
+/* pantallas de laptop con poca altura: todo entra, incluido el botón de ingreso */
+@media (max-height: 820px) and (min-width: 561px) {
+  .cover-ui { gap: 10px; padding-block: calc(env(safe-area-inset-top, 0px) + 18px) calc(env(safe-area-inset-bottom, 0px) + 48px); }
+  .cover-org img { height: 42px; }
+  .cover-title { font-size: clamp(26px, 5.6vh, 52px); }
+  .cover-ui > .cover-title { max-width: 760px; }
+  .boot { padding: 8px 12px; font-size: 12.5px; }
+  .btn-enter { padding: 12px 26px; }
+}
+@media (max-height: 700px) and (min-width: 561px) { .boot { display: none; } }
+.cover-skip { position: absolute; z-index: 4; top: calc(env(safe-area-inset-top, 0px) + 16px); right: max(16px, env(safe-area-inset-right, 0px)); font-family: var(--font-data); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 14px; border: 1px solid var(--cyan); background: rgba(3, 16, 28, 0.82); color: #eafcff; cursor: pointer; }
+.cover-skip:hover { background: rgba(63, 227, 255, 0.2); }
+.cover-skip:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+@media (max-width: 560px) { .cover-skip { display: none; } }
 @media (max-width: 899px) {
   .cover-shade { background: linear-gradient(180deg, rgba(2, 7, 13, 0) 18%, rgba(2, 7, 13, 0.82) 46%, rgba(2, 7, 13, 0.96) 70%); }
   .cover-ui { align-self: end; gap: 12px; }
@@ -755,6 +769,15 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
 .tys tbody tr:first-child td { color: #eafcff; }
 .tys tbody tr:first-child td.up { color: var(--up); }
 .tys tbody tr:first-child td.down { color: var(--down); }
+/* sala de mercado: el reproductor queda fijo bajo la barra superior mientras se recorre la sala */
+.mk-wrap { display: grid; gap: 10px; }
+.mk-wrap > .holo-panel, .mk-wrap > .grid-2 { margin-top: 16px; }
+.sala-player-wrap { position: relative; z-index: 8; }
+.sala-player-wrap .breaking { top: calc(100% + 8px); }
+@media (min-width: 1121px) and (min-height: 600px) {
+  .sala-player-wrap { position: sticky; top: var(--top-h, 92px); }
+  .sala-player-wrap .player { background: #030b14; }
+}
 
 </style>
 </head>
@@ -763,6 +786,7 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
 
 <!-- ============================ PORTADA ============================ -->
 <section class="cover" id="cover" aria-label="Portada">
+  <button class="cover-skip" id="enter2" type="button">Ingresar ▸</button>
   <div class="cover-holo" id="coverHolo"></div>
   <div class="cover-shade" aria-hidden="true"></div>
   <div class="cover-ui">
@@ -874,14 +898,15 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
         <h2 id="h-mer">Bitcoin, ether y la bolsa de Lima, día por día</h2>
         <p>Una terminal de bolsa con la pizarra de cotizaciones, el gráfico de velas y los últimos cierres. Los 2 205 días hábiles de la muestra, del 03-01-2018 al 30-10-2026, se reproducen como un video. Precios de cierre en soles (y en dólares para BTC y ETH); el índice S&amp;P/BVL Perú General, en puntos. No son datos en tiempo real.</p>
       </div>
-      <div class="sala-top term" id="terminal">
+      <div class="mk-wrap">
         <div class="term-status" role="group" aria-label="Sesión que se reproduce">
           <span class="ts-mk"><i aria-hidden="true"></i>BVL · Lima</span>
           <span class="ts-k">Sesión <b id="tsDia">—</b></span>
           <span class="ts-k">Hora de Lima <b class="mono" id="tsReloj">—</b></span>
           <span class="ts-src">Cierres diarios · no es tiempo real</span>
         </div>
-        <div class="sala-player" id="salaPlayer"></div>
+        <div class="sala-player-wrap"><div class="sala-player" id="salaPlayer"></div><div class="breaking" id="breaking" role="status" hidden></div></div>
+        <div class="sala-top term" id="terminal">
         <div class="term-grid">
           <section class="tpanel t-piz" aria-labelledby="h-piz">
             <header class="tp-head"><h3 id="h-piz">Pizarra</h3><span>Cotización al cierre del día · toca una fila para verla en el gráfico</span></header>
@@ -894,7 +919,7 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
               <div class="tc-tabs" id="tcInt" role="group" aria-label="Intervalo del gráfico"></div>
             </header>
             <p class="tc-ohlc" id="tcOhlc"></p>
-            <div class="tc-host"><canvas id="tcCv" role="img" aria-label="Gráfico de precios"></canvas><div class="breaking" id="breaking" role="status" hidden></div></div>
+            <div class="tc-host"><canvas id="tcCv" role="img" aria-label="Gráfico de precios"></canvas></div>
             <p class="tc-note">1S: velas semanales armadas con los cierres diarios (la apertura es el cierre de la semana anterior), con medias móviles de 10 y 40 semanas. 1D: cierre de cada día, con medias de 50 y 200 días. Abajo, la volatilidad anualizada de 63 días.</p>
           </section>
           <section class="tpanel t-tys" aria-labelledby="h-tys">
@@ -922,6 +947,7 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
           <div class="holo" id="h-torresVivo"></div>
           <figcaption class="read"><p class="note">Hacia arriba, la volatilidad anualizada de los últimos 63 días hábiles; hacia abajo, cuánto está el precio por debajo de su máximo anterior.</p></figcaption>
         </figure>
+      </div>
       </div>
     </section>
 
@@ -2119,9 +2145,16 @@ function route() {
   else { setCover(false); show('inicio'); }
 }
 window.addEventListener('hashchange', route);
-$('#enter').addEventListener('click', () => {
+for (const id of ['#enter', '#enter2']) $(id).addEventListener('click', () => {
   if (location.hash.slice(1) === 'inicio') route(); else location.hash = 'inicio';
 });
+// alto real de la barra superior (para que el reproductor del mercado quede fijo justo debajo)
+(() => {
+  const tb = $('.topbar');
+  const fijar = () => document.documentElement.style.setProperty('--top-h', tb.offsetHeight + 'px');
+  fijar();
+  if ('ResizeObserver' in window) new ResizeObserver(fijar).observe(tb);
+})();
 $('#toCover').addEventListener('click', () => {
   if (location.hash) location.hash = ''; else setCover(true);
 });
@@ -3341,7 +3374,7 @@ class Player {
     });
   }
   // pausa cuando sale de la vista y continúa al volver; arranca solo la primera vez (como un video)
-  vigilar(host, autoplay) {
+  vigilar(host, autoplay, umbral = 0.25) {
     if (!('IntersectionObserver' in window)) return;
     let primera = true;
     this._io = new IntersectionObserver((es) => {
@@ -3350,7 +3383,7 @@ class Player {
       if (vis) primera = false;
       if (!vis && this.playing) this.pause(true);
       else if (vis && this.wanted && !this.playing) this.play();
-    }, { threshold: 0.25 });
+    }, { threshold: umbral });
     this._io.observe(host);
   }
   destroy() {
@@ -3595,7 +3628,8 @@ function armarSala() {
     },
   });
   actualizarTerminal(MK.N - 1);
-  MKP.p.vigilar($('#v-mercado .sala-top'), true);
+  // sigue corriendo mientras se vea cualquier parte de la sala (terminal o vistas 3D)
+  MKP.p.vigilar($('#v-mercado'), true, 0);
 }
 function aviso(e) {
   const b = $('#breaking');
