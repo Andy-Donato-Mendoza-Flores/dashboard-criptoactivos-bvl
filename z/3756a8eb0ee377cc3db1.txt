@@ -1,0 +1,81 @@
+% Póster 25 · Ahmed, Sarkodie y Leirvik (2023) · Heliyon
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{25}
+\renewcommand{\DatoTituloES}{Acoplamiento mutuo entre el mercado de acciones y las criptomonedas}
+\renewcommand{\DatoTituloEN}{Mutual coupling between stock market and cryptocurrencies}
+\renewcommand{\DatoAutores}{Maruf Yakubu Ahmed, Samuel Asumadu Sarkodie y Thomas Leirvik}
+\renewcommand{\DatoRevista}{Heliyon}
+\renewcommand{\DatoVolumen}{9(5), e16179}
+\renewcommand{\DatoAnio}{2023}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1016/j.heliyon.2023.e16179}
+\renewcommand{\DatoLicencia}{CC BY-NC-ND 4.0}
+\renewcommand{\DatoReferencia}{Ahmed, M. Y., Sarkodie, S. A. y Leirvik, T. (2023). Mutual coupling between stock market and cryptocurrencies. \textit{Heliyon, 9}(5), e16179. https://doi.org/10.1016/j.heliyon.2023.e16179}
+\renewcommand{\DatoFuentesDatos}{Yahoo Finance: precios de cierre diarios de BTC, ETH, XRP, BNB y USDT. Investing: S\&P 500. FRED (Fed de St. Louis): petróleo Brent y bono del Tesoro a 10 años. Enero de 2018 a diciembre de 2021, solo días hábiles.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Al 7 de marzo de 2022, más de \cifra{18\,000} criptos sumaban unos \cifra{1.7 billones de US\$}; Bitcoin tenía el \cifra{42.3~\%}. La correlación diaria entre Bitcoin y el S\&P 500 pasó de \cifra{0.01} en 2018-2019 a \cifra{0.36} en 2020-2021: ambos suben y bajan juntos.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    La literatura no coincide: unos estudios no encuentran relación entre las criptos y la bolsa, y otros sí. Además, el VAR tradicional pierde precisión con muchas variables, alta volatilidad y demasiados parámetros.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Medir los efectos de corto y largo plazo, la respuesta a impulsos y la causalidad en ambas direcciones entre el S\&P 500 y BTC, ETH, XRP, BNB y USDT.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Aislamiento:} las criptos están aisladas de los activos tradicionales y diversifican a corto plazo (Corbet et al., 2018).
+      \item \textbf{Oro mejor:} diversifica mejor que Bitcoin a las bolsas del G7 (Shahzad et al., 2020).
+      \item \textbf{Acoplamiento:} la correlación y los derrames entre Bitcoin y el S\&P 500 crecieron después de la pandemia (Iyer, 2022).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Usa un VAR más parsimonioso (GETS) y valida con el índice de Diebold-Yilmaz.\par
+    \sub{Limitaciones}
+    El resumen dice que un choque del S\&P 500 provoca una respuesta positiva de las criptos, pero los resultados muestran la contraria (negativa). Atribuye a la Reserva Federal la aprobación de ETF, que corresponde a la SEC. Llama «letra» al bono a 10 años y elimina los fines de semana de las criptos.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos simples diarios, enero de 2018 a diciembre de 2021 \\
+      Modelo   & VAR «de lo general a lo específico» (GETS-VAR), que elimina rezagos no significativos; 3 rezagos (AIC, HQIC, SBIC y FPE); comparado con un VAR tradicional \\
+      Controles & Petróleo Brent y bono del Tesoro de EE.\,UU. a 10 años \\
+      Medidas  & Efectos de corto y largo plazo, respuesta acumulada a impulsos y causalidad de Granger \\
+      Validación & Índice de derrames de Diebold y Yilmaz \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.62}{Precios de la muestra, 2018-2021: (a) BNB, (b) petróleo Brent, (c) BTC, (d) ETH, (e) S\&P 500, (f) bono a 10 años, (g) USDT y (h) XRP.}{Fuente: Ahmed et al. (2023), Figura 1, sin modificaciones. Licencia CC BY-NC-ND 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} todos caen en marzo de 2020; desde fines de 2020 BTC, ETH y BNB se disparan junto con el S\&P 500, mientras USDT se queda en torno a 1~US\$.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{De la bolsa a las criptos:} si el S\&P 500 sube 1~\%, BTC sube \cifra{0.54~\%} a corto plazo (\cifra{0.55~\%} a largo plazo) y USDT, \cifra{0.07~\%}.
+      \item \textbf{De las criptos a la bolsa:} si BTC o ETH suben 1~\%, el S\&P 500 baja de \cifra{0.08~\%} a \cifra{0.10~\%}; con XRP, \cifra{0.09~\%}.
+      \item \textbf{Granger:} causalidad en ambas direcciones con BTC, ETH, XRP y USDT, pero no con BNB.
+      \item \textbf{Derrames} (Diebold-Yilmaz): el S\&P 500 explica \cifra{22~\%} de la varianza de USDT y \cifra{15~\%} de la de BTC y ETH; las criptos aportan poco a la bolsa (BTC: \cifra{2.6~\%}).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Bolsa y criptos están acopladas: la bolsa influye más en las criptos que al revés.
+      \item Esto contradice el uso de las criptos para cubrirse o diversificar frente a la bolsa.
+      \item Los reguladores deberían vigilar el riesgo de contagio. Limitación: poca historia de datos.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Muestra que la bolsa transmite más riesgo a BTC que al revés; en el tema 72 conviene comparar BTC con un índice bursátil (como el de la BVL) y no suponer que lo diversifica.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

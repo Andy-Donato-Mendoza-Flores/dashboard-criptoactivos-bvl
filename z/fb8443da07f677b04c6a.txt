@@ -1,0 +1,83 @@
+% Póster 36 · Christodoulou-Volos (2025) · Risks
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{36}
+\renewcommand{\DatoTituloES}{Estimación robusta del riesgo de cola en los criptomercados: cómo enfrentar la mala especificación del GARCH con \textit{bootstrap} por bloques}
+\renewcommand{\DatoTituloEN}{Robust Tail Risk Estimation in Cryptocurrency Markets: Addressing GARCH Misspecification with Block Bootstrapping}
+\renewcommand{\DatoAutores}{Christos Christodoulou-Volos}
+\renewcommand{\DatoRevista}{Risks}
+\renewcommand{\DatoVolumen}{13(9), art. 166}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q1 (CiteScore)}
+\renewcommand{\DatoDOI}{10.3390/risks13090166}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Christodoulou-Volos, C. (2025). Robust tail risk estimation in cryptocurrency markets: Addressing GARCH misspecification with block bootstrapping. \textit{Risks, 13}(9), 166. https://doi.org/10.3390/risks13090166}
+\renewcommand{\DatoFuentesDatos}{Investing.com (consultado el 25 de abril de 2025): precios de cierre diarios en US\$ de Binance Coin (BNB) y Litecoin (LTC), del 9 de noviembre de 2017 al 24 de abril de 2024 (2\,359 observaciones).}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    La simulación histórica filtrada (FHS) estima el riesgo de cola: filtra los retornos con un GARCH y remuestrea los residuos estandarizados para simular precios futuros. Las criptos tienen volatilidad agrupada, colas pesadas y cambios bruscos.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    La FHS supone que los residuos filtrados son independientes e idénticamente distribuidos (i.i.d.). Si siguen dependientes, el \textit{bootstrap} ordinario rompe esa dependencia y puede medir mal las colas.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Comparar el \textit{bootstrap} ordinario con el \textit{bootstrap} por bloques dentro de la FHS para estimar el riesgo de cola de BNB y LTC.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Origen:} la FHS une simulación histórica y residuos filtrados por GARCH (Barone-Adesi et al., 1998, 1999).
+      \item \textbf{Dependencia:} el \textit{bootstrap} simple engaña si hay autocorrelación (Ruiz y Pascual, 2002).
+      \item \textbf{Alta frecuencia:} con bloques, la FHS da intervalos más amplios en Bitcoin y Ethereum (Giannopoulos et al., 2024).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Prueba la independencia de los residuos y elige el tamaño de bloque con un criterio formal.\par
+    \sub{Limitaciones}
+    No hace \textit{backtesting} (lo admite). Dice usar 6\,647 retornos de 1999 a 2025, pero la muestra es de 2017 a 2024 y BNB y LTC no existían en 1999. Anuncia frecuencias semanal y mensual que no reporta. Reporta un p de McLeod-Li de 1.001 (imposible) y una t de 7.77 para $\omega$~=~0.0019 con error de 0.0028. Primero dice que el \textit{bootstrap} ordinario subestima el riesgo de cola y al final, que lo sobreestima. Si el retorno diario mínimo de LTC es $-$0.3854 en logaritmo, una banda a un día de 99.57 a 100.37 parece demasiado estrecha. Cita Wikipedia como fuente.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos diarios de BNB y LTC \\
+      Filtro   & BNB: ARMA(0,0)-GARCH(1,2); LTC: GJR-GARCH(1,2); errores t de Student \\
+      Diagnóstico & Ljung-Box, McLeod-Li, puntos de giro, signo de diferencias y rangos \\
+      Bloques  & Bloque móvil con tamaño óptimo por error cuadrático (Hall et al., 1995) \\
+      Simulación & 1\,000\,000 de trayectorias a 60 días, precio inicial de 100 US\$; percentiles de 0.1~\% a 99.9~\% \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.92}{Intervalos de predicción de Litecoin a 1--60 días: \textit{bootstrap} ordinario (OLT) y por bloques (BLT), precio inicial de 100.}{Fuente: Christodoulou-Volos (2025), Tabla 8. El artículo no tiene figuras; se reproduce esta tabla. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} al día 60, el percentil 0.1~\% baja a \cifra{93.94} con bloques y a \cifra{95.43} con el método ordinario: los bloques dan colas más amplias.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Colas pesadas:} curtosis de \cifra{25.51} en BNB y \cifra{13.62} en LTC.
+      \item \textbf{Persistencia:} $\beta_1+\beta_2$~=~\cifra{0.8814} (BNB) y \cifra{0.873199} (LTC).
+      \item \textbf{Apalancamiento en LTC:} $\gamma$~=~\cifra{$-$0.02445}; las caídas suben más la volatilidad.
+      \item \textbf{No i.i.d.:} Ljung-Box de los residuos con p~=~\cifra{0.003} (BNB) y \cifra{0.002} (LTC).
+      \item \textbf{Bloque óptimo:} \cifra{4} días en BNB y \cifra{3} en LTC.
+      \item \textbf{Bandas de BNB:} al día 60, el percentil 0.1~\% es \cifra{93.12} con bloques y \cifra{95.18} ordinario; el 99.9~\%, \cifra{104.38} y \cifra{103.78}.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item El GARCH no elimina toda la dependencia de los residuos cripto.
+      \item El \textit{bootstrap} por bloques corrige en parte el problema y da estimaciones de cola más conservadoras.
+      \item Falta validar con \textit{backtesting} y la prueba de Kupiec.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Advierte que, si los residuos del GARCH siguen dependientes, el VaR por simulación puede subestimar la cola; en el tema 72 hay que revisar los residuos y validar el VaR con Kupiec.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

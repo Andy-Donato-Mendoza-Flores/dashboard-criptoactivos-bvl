@@ -1,0 +1,80 @@
+% Póster 37 · Ballis, Karagiorgis, Anastasiou y Kallandranis (2025) · International Review of Economics and Finance
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{37}
+\renewcommand{\DatoTituloES}{Dinámica de las criptomonedas en las crisis globales: lo que muestra la relación de Bitcoin con los mercados tradicionales}
+\renewcommand{\DatoTituloEN}{Cryptocurrency Dynamics during Global Crises: Insights from Bitcoin's Interplay with Traditional Markets}
+\renewcommand{\DatoAutores}{Antonis Ballis, Ariston Karagiorgis, Dimitrios Anastasiou y Christos Kallandranis}
+\renewcommand{\DatoRevista}{International Review of Economics and Finance}
+\renewcommand{\DatoVolumen}{vol. 103, art. 104512}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1016/j.iref.2025.104512}
+\renewcommand{\DatoLicencia}{CC BY-NC-ND 4.0}
+\renewcommand{\DatoReferencia}{Ballis, A., Karagiorgis, A., Anastasiou, D. y Kallandranis, C. (2025). Cryptocurrency dynamics during global crises: Insights from Bitcoin's interplay with traditional markets. \textit{International Review of Economics and Finance, 103}, 104512. https://doi.org/10.1016/j.iref.2025.104512}
+\renewcommand{\DatoFuentesDatos}{Refinitiv Eikon: volumen negociado (en US\$) y precio de cierre diarios de Bitcoin al contado y de los futuros E-mini S\&P 500, Nota del Tesoro de EE.\,UU. a 10 años, FTSE 100, EuroStoxx 50 y oro COMEX, del 12 de diciembre de 2019 al 5 de enero de 2024.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Ante las crisis, los inversionistas suelen refugiarse en oro y bonos del Tesoro. Tres choques recientes de distinta naturaleza (COVID-19, guerra Rusia-Ucrania y conflicto Israel-Palestina) permiten ver si Bitcoin cumple ese papel.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    La evidencia sobre Bitcoin en crisis es fragmentada y suele mirar un solo evento y solo retornos, sin el volumen negociado, que refleja la atención y participación de los inversionistas.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Probar si Bitcoin cambia su volumen y sus retornos en tres crisis de forma distinta a los activos tradicionales (H1 volumen, H2 estabilidad del retorno, H3 diferencia por tipo de crisis).
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{COVID-19:} Bitcoin no fue refugio (Conlon y McGee, 2020; Chemkha et al., 2021).
+      \item \textbf{Ucrania:} su reacción depende de la atención al conflicto (Khalfaoui et al., 2023).
+      \item \textbf{Divisas:} cubre libra y franco suizo en datos intradía (Urquhart y Zhang, 2019).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Compara tres crisis con el mismo diseño y suma el volumen al análisis.\par
+    \sub{Limitaciones}
+    Llama «estabilidad» a un $\delta$ no significativo con $R^2$ de 0.001 a 0.027, aunque su Figura 4 muestra que Bitcoin perdió la mitad de su valor. En Israel dice que $\delta_5$ es positivo y significativo al 1~\%, pero con EuroStoxx es $-$0.0731 y con bonos solo al 5~\%. Dice que en Ucrania subió el volumen de Bitcoin, pero su Tabla 1 muestra que bajó (de 14.57 a 9.74 mil millones). Cada modelo junta solo dos activos y no prueba tendencias paralelas. Dice usar Bitcoin al contado, pero sus figuras dicen «Bitcoin Futures».
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Diarios, unos 90 días antes y 90 después de cada evento \\
+      Eventos  & COVID-19 (11-03-2020), Ucrania (24-02-2022), Israel (07-10-2023) \\
+      Modelo   & Diferencias en diferencias: Bitcoin (tratado) frente a cada futuro (control), en log del volumen y en retornos \\
+      Errores  & Driscoll-Kraay; pruebas de Jarque-Bera y de autocorrelación \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.96}{Índice de precios de Bitcoin (negro) frente a futuros de S\&P 500, bono a 10 años, FTSE 100, oro y EuroStoxx 50 (azul), noviembre de 2021 a mayo de 2022; línea roja: invasión de Ucrania.}{Fuente: Ballis et al. (2025), Figura 4, reproducida sin cambios. Licencia CC BY-NC-ND 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} Bitcoin cae de cerca de 100 a cerca de 50 en el periodo, mucho más que cualquier activo tradicional; el oro sube tras la invasión.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{COVID-19:} el volumen de Bitcoin sube más que el de todos los futuros ($\delta_1$ de \cifra{1.057} a \cifra{1.300}, al 1~\%); su volumen medio pasa de \cifra{1.60} a \cifra{3.87} mil millones de US\$ diarios.
+      \item \textbf{Ucrania:} el volumen relativo de Bitcoin baja ($\delta_3$ de \cifra{$-$0.314} a \cifra{$-$0.598}, al 1~\%); H1 no se cumple.
+      \item \textbf{Israel:} el volumen relativo sube frente a S\&P 500, FTSE 100, oro y bonos ($\delta_5$ de \cifra{0.328} a \cifra{0.549}).
+      \item \textbf{Retornos:} ningún $\delta$ de retorno es significativo, salvo frente a EuroStoxx 50 en Israel (\cifra{0.00591}).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Bitcoin no es un refugio clásico: es un diversificador sensible al sentimiento y al tipo de crisis.
+      \item Los reguladores deberían vigilar el volumen cripto en sus sistemas de alerta temprana.
+      \item Limitaciones: solo tres crisis, datos de futuros y efectos promedio.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Muestra que cada crisis afecta distinto a Bitcoin; para el tema 72, el VaR de BTC debe compararse por subperiodos y no suponer el mismo riesgo en todo choque.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

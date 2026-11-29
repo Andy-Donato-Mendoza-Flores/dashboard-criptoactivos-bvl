@@ -1,0 +1,81 @@
+% Póster 20 · Dammak, Fakhfekh, Alnafisah y Jeribi (2024) · Heliyon
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{20}
+\renewcommand{\DatoTituloES}{Estrategias con activos tradicionales y digitales frente a acciones de empresas de IA en las crisis geopolítica y bancaria}
+\renewcommand{\DatoTituloEN}{AI companies' strategies with traditional vs. digital assets amid geopolitical and banking crises}
+\renewcommand{\DatoAutores}{Wael Dammak, Mohamed Fakhfekh, Hind Alnafisah y Ahmed Jeribi}
+\renewcommand{\DatoRevista}{Heliyon}
+\renewcommand{\DatoVolumen}{10(23), e40382}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1016/j.heliyon.2024.e40382}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Dammak, W., Fakhfekh, M., Alnafisah, H. y Jeribi, A. (2024). AI companies' strategies with traditional vs. digital assets amid geopolitical and banking crises. \textit{Heliyon, 10}(23), e40382. https://doi.org/10.1016/j.heliyon.2024.e40382}
+\renewcommand{\DatoFuentesDatos}{DataStream y CoinMarketCap: precios diarios de 7 acciones de IA (NVDA, SYM, HLX, AI, ATS, ISRG y PRO), un índice de IA, Bitcoin, oro, Digix Gold (DGX) y Paxos Gold (PAXG), del 30 de abril de 2021 al 15 de septiembre de 2023.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    La inversión mundial en FinTech pasó de \cifra{31 mil millones de US\$} en 2017 a \cifra{107.8 mil millones} en 2022. Las acciones de empresas de inteligencia artificial (IA) crecen rápido, pero son volátiles. En medio de la guerra Rusia-Ucrania y la quiebra del Silicon Valley Bank (SVB), los inversionistas buscan refugios: oro, Bitcoin y monedas estables respaldadas en oro.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Había mucha investigación sobre el efecto de estas crisis en los mercados, pero no sobre el sector FinTech e IA, ni sobre qué activo protege mejor a quien invierte en acciones de IA.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Evaluar si el oro, Bitcoin, PAXG y DGX sirven de cobertura, diversificador o refugio para 7 acciones de IA y un índice de IA durante la guerra Rusia-Ucrania y la crisis del SVB.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Oro en la guerra:} fue una cobertura eficaz ante la invasión rusa de Ucrania (Będowska-Sójka et al., 2022).
+      \item \textbf{Oro y el SVB:} surgió como refugio tras la quiebra del banco (Azmi et al., 2023).
+      \item \textbf{Bitcoin y el SVB:} superó al oro en retorno y estabilidad (Jin y Tian, 2023).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Compara activos digitales y tradicionales en dos crisis distintas y elige entre ocho modelos para cada par.\par
+    \sub{Limitaciones}
+    Fecha la invasión rusa el 11 de febrero de 2022 (fue el 24); incluye a Helix, que su propio anexo describe como empresa petrolera; en la Figura 1 el panel del oro muestra saltos de $\pm$150, imposibles con su desviación de 0.856; y la Tabla 1 omite separadores decimales.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & \cifra{620} retornos logarítmicos diarios ($\times$100) por serie, de abril de 2021 a septiembre de 2023 \\
+      Modelo   & Correlación condicional dinámica asimétrica (ADCC) con GARCH, FIGARCH, EGARCH o TGARCH y errores t o t asimétrica: 8 modelos, elegidos por criterios de información \\
+      Roles    & Regresión de la correlación sobre caídas extremas de cada acción (cuantiles 10~\%, 5~\% y 1~\%), según Baur y Lucey \\
+      Crisis   & Variable ficticia: guerra (desde el 11-02-2022, 28 días hábiles) y SVB (desde el 07-03-2023, 20 días hábiles) \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Correlación condicional dinámica de Bitcoin con cada acción de IA y con el índice de IA, 2021-2023.}{Fuente: Dammak et al. (2024), Figura 2 (recorte: paneles de Bitcoin). Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} la correlación de Bitcoin con NVDA y con el índice de IA sube hasta cerca de 0.6 a fines de 2022 y luego baja; es positiva casi siempre, por eso Bitcoin diversifica pero rara vez cubre.\par}
+  \end{bloque}
+  \BloqueAporte{Muestra que el papel de refugio de un activo cambia según la crisis (guerra frente a crisis bancaria): en el tema 72 conviene medir el riesgo de BTC por evento, no con un solo periodo.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Descriptivos:} Bitcoin tiene retorno medio de \cifra{$-$0.125} y curtosis de \cifra{6.173}; DGX, la mayor volatilidad (desviación de \cifra{13.815}); el oro, la menor (\cifra{0.856}).
+      \item \textbf{Antes de las crisis}, los cuatro activos son diversificadores de todas las acciones.
+      \item \textbf{Guerra Rusia-Ucrania:} Bitcoin es refugio débil para ATS y fuerte para PRO (cuantil 5~\%); DGX, refugio fuerte para SYM y el índice de IA; PAXG, solo para HLX.
+      \item \textbf{Crisis del SVB:} el oro es refugio fuerte para HLX, ATS, ISRG y PRO, y diversificador para SYM y AI; Bitcoin diversifica todas las acciones.
+      \item \textbf{Modelos:} FIGARCH (memoria larga) para todos los pares con DGX; TGARCH (asimetría) para la mayoría con oro y PAXG.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item El oro y DGX son los refugios más eficientes frente a las acciones de IA; Bitcoin, solo en casos puntuales.
+      \item El papel de cada activo depende de la crisis y de la acción.
+      \item A futuro: aprendizaje automático, modelos híbridos y coberturas dinámicas.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

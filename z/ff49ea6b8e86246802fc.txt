@@ -1,0 +1,82 @@
+% Póster 09 · Lamine, Jeribi y Fakhfakh (2024) · Journal of Economics, Finance and Administrative Science
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{09}
+\renewcommand{\DatoTituloES}{Derrames entre criptomonedas, oro y bolsas: implicaciones para la cobertura y la diversificación de carteras en la pandemia de COVID-19}
+\renewcommand{\DatoTituloEN}{Spillovers between cryptocurrencies, gold and stock markets: implication for hedging strategies and portfolio diversification under the COVID-19 pandemic}
+\renewcommand{\DatoAutores}{Ahlem Lamine, Ahmed Jeribi y Tarek Fakhfakh}
+\renewcommand{\DatoRevista}{Journal of Economics, Finance and Administrative Science (ESAN)}
+\renewcommand{\DatoVolumen}{29(57), pp.~21-41}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.1108/JEFAS-09-2021-0173}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Lamine, A., Jeribi, A. y Fakhfakh, T. (2024). Spillovers between cryptocurrencies, gold and stock markets: Implication for hedging strategies and portfolio diversification under the COVID-19 pandemic. \textit{Journal of Economics, Finance and Administrative Science, 29}(57), 21--41. https://doi.org/10.1108/JEFAS-09-2021-0173}
+\renewcommand{\DatoFuentesDatos}{DataStream: S\&P 500 (EE.\,UU.), SSE (China) y oro. CoinMarketCap: Bitcoin, Ether, Tether y TrueUSD. Datos diarios del 24 de agosto de 2018 al 29 de enero de 2021.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    La COVID-19 golpeó primero a la bolsa china y luego a todas: el 9 de marzo de 2020 se activaron los cortacircuitos de la bolsa de EE.\,UU. por primera vez desde 1997. Para proteger sus carteras, los inversionistas distinguen entre diversificadores, coberturas y refugios (Baur y Lucey, 2010). El oro es el refugio clásico; las criptos y las stablecoins son candidatas nuevas.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    No se había comparado, antes y durante la pandemia, cómo se transmiten los choques de retorno y de volatilidad entre las bolsas de EE.\,UU. y China, el oro, las criptos y las stablecoins, separando unas de otras.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Medir los derrames estáticos y dinámicos de retorno y volatilidad entre esos mercados, identificar transmisores y receptores de choques y deducir estrategias de cobertura y diversificación para inversionistas de EE.\,UU. y China.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Bitcoin y metales:} Bitcoin transmite derrames netos a otros \textit{commodities} (Mensi et al., 2019).
+      \item \textbf{En la COVID-19:} Bitcoin y Ether no fueron refugio para la mayoría de bolsas (Conlon y McGee, 2020); el oro diversifica de forma más estable que Bitcoin (Shahzad et al., 2020).
+      \item \textbf{Stablecoins:} son refugio frente a Bitcoin (Hoang y Baur, 2021), pero esa propiedad cambia según el mercado (Wang et al., 2020).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Separa criptos de stablecoins, mide retorno y volatilidad y compara dos bolsas grandes.\par
+    \sub{Limitaciones}
+    Muestra corta (\cifra{622} días); ventana móvil de solo 30 días; concluye que Bitcoin es refugio porque recibe choques, sin aplicar una prueba formal de cobertura o refugio.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos diarios del S\&P 500, SSE, oro, Bitcoin, Ether, Tether y TrueUSD; volatilidad estimada con modelos GARCH \\
+      Periodo  & 24-08-2018 al 29-01-2021: \cifra{622} observaciones \\
+      Modelo   & Índices de derrame de Diebold y Yilmaz (2012): VAR de orden 2 y descomposición de varianza a 30 días \\
+      Dinámica & Ventanas móviles de 30 días \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Índice total de derrames en el tiempo (\%): retornos (izquierda) y volatilidad (derecha), para el sistema con la bolsa de EE.\,UU. (arriba) y con la de China (abajo).}{Fuente: Lamine et al. (2024), Figura 1. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} el índice ronda el \cifra{80~\%} y tiene picos a mediados de 2018 y fines de 2019 (caída de las materias primas) y a mediados de 2020 e inicios de 2021 (COVID-19).\par}
+  \end{bloque}
+  \BloqueAporte{Publicado en una revista de ESAN (Perú), sugiere estudiar el vínculo entre criptos y bolsas de América Latina. Para un inversionista peruano, la pregunta es la misma: ¿BTC y ETH diversifican una cartera de la BVL?}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Derrame total alto:} \cifra{54.89~\%} en retornos y \cifra{89.27~\%} en volatilidad con la bolsa de EE.\,UU.; \cifra{51~\%} y \cifra{70.22~\%} con la de China.
+      \item \textbf{Las bolsas transmiten:} EE.\,UU. envía \cifra{7.46~\%} (retornos) y \cifra{15.44~\%} (volatilidad), y recibe solo \cifra{0.4~\%} y \cifra{3.99~\%}. China envía \cifra{4.66~\%} y \cifra{5.93~\%}.
+      \item \textbf{Bitcoin recibe:} la volatilidad del S\&P 500 explica \cifra{14.23~\%} de la de Bitcoin (la del SSE, \cifra{4.31~\%}); en sentido contrario, solo \cifra{1.87~\%} y \cifra{0.01~\%}.
+      \item \textbf{Oro, Bitcoin y Ether} son receptores netos; la relación se intensificó en la pandemia.
+      \item \textbf{Stablecoins:} Tether y TrueUSD son transmisores netos hacia las bolsas.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Los derrames entre mercados son significativos y se intensificaron con la COVID-19.
+      \item Combinar acciones con oro, Bitcoin o Ether ofreció diversificación y cobertura a inversionistas de EE.\,UU. y China.
+      \item Las stablecoins no fueron refugio ni diversificador: deben usarse con cautela.
+      \item A futuro: la guerra en Ucrania, NFT y DeFi, y el vínculo entre stablecoins y bolsas de América Latina.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

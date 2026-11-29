@@ -1,0 +1,81 @@
+% Póster 18 · Naifar (2025) · Journal of Risk and Financial Management
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{18}
+\renewcommand{\DatoTituloES}{Mapa del riesgo sistémico de cola en los mercados cripto: DeFi, monedas estables y tokens de infraestructura}
+\renewcommand{\DatoTituloEN}{Mapping Systemic Tail Risk in Crypto Markets: DeFi, Stablecoins, and Infrastructure Tokens}
+\renewcommand{\DatoAutores}{Nader Naifar}
+\renewcommand{\DatoRevista}{Journal of Risk and Financial Management}
+\renewcommand{\DatoVolumen}{18(6), art. 329}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.3390/jrfm18060329}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Naifar, N. (2025). Mapping systemic tail risk in crypto markets: DeFi, stablecoins, and infrastructure tokens. \textit{Journal of Risk and Financial Management, 18}(6), 329. https://doi.org/10.3390/jrfm18060329}
+\renewcommand{\DatoFuentesDatos}{Investing.com: precios de cierre diarios de BTC, ETH, UNI, LINK, DAI, MKR, GRT y SNX, del 14 de septiembre de 2021 al 31 de marzo de 2025. Datos disponibles a solicitud del autor.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    El ecosistema cripto ya no es solo Bitcoin y Ethereum: incluye finanzas descentralizadas (DeFi), monedas estables y tokens de infraestructura, casi sin regulación. Caídas como la de Terra/LUNA y la quiebra de FTX mostraron que un problema local puede propagarse en cascada a todo el mercado.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    La mayoría de estudios usa correlaciones lineales, modelos GARCH o índices de derrame basados en la media. Estos métodos no captan el contagio en la cola izquierda (las caídas extremas) ni separan los vínculos directos de la exposición común al mercado.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Medir cómo se manifiesta la dependencia sistémica de cola entre grupos de criptoactivos en caídas y en alzas extremas, y cómo la cambian eventos como la pérdida de paridad de USDC, el \textit{halving} de Bitcoin y la elección de EE.\,UU. de 2024.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Emisor y receptor:} con el modelo TENET, Ethereum es el mayor emisor de riesgo sistémico y Bitcoin, receptor (Xu et al., 2021).
+      \item \textbf{Monedas estables:} USDT y USDC contagian a otras estables, y las algorítmicas como DAI son más inestables (Thanh et al., 2023).
+      \item \textbf{Colas:} los modelos de cola pronostican caídas mejor que los GARCH (Barkai et al., 2024).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Separa vínculos directos e indirectos, compara colas y media, marca los eventos en el tiempo y prueba tres ventanas móviles.\par
+    \sub{Limitaciones}
+    El autor reconoce que solo usa 8 activos y no incluye variables macro. Además, llama «no dirigido» a su método, pero reporta derrames «hacia» y «desde» otros activos; y casi no da cifras de conectividad: sus conclusiones se apoyan en gráficos.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos diarios de 8 criptoactivos, de septiembre de 2021 a marzo de 2025 \\
+      Grupos   & Capa 1: BTC y ETH. DeFi: UNI y LINK. Moneda estable: DAI. Infraestructura y gobernanza: MKR, GRT y SNX \\
+      Modelo   & Redes de correlación parcial (Shahzad et al., 2025) y correlación en la cola inferior (5~\%) y superior (95~\%), comparadas con la descomposición de varianza (GFEVD) \\
+      Dinámica & Índice de conectividad total con ventana móvil; robustez con ventanas de 150, 200 y 250 días \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{(a) Correlación de Pearson frente a correlación parcial; (b) correlación en la cola inferior (5~\%) frente a la cola superior (95~\%), para cada par de criptoactivos.}{Fuente: Naifar (2025), Figura 1. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} en (b) casi todos los pares quedan debajo de la diagonal: los criptoactivos se mueven más juntos en las caídas (hasta cerca de 0.8) que en las alzas (menos de 0.6). La diversificación falla cuando más se necesita.\par}
+  \end{bloque}
+  \BloqueAporte{Justifica medir el riesgo en la cola (VaR al 95~\% y 99~\%) y no solo la correlación promedio: en las caídas el vínculo entre activos se intensifica. Sugiere comparar la correlación BTC-BVL en calma y en crisis.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Colas pesadas:} ninguna serie es normal; DAI tiene asimetría de \cifra{$-$5.338} y curtosis de \cifra{306.470}; BTC, curtosis de \cifra{3.653}.
+      \item \textbf{La correlación simple exagera:} la correlación parcial queda casi siempre debajo de la de Pearson.
+      \item \textbf{Asimetría:} la dependencia es más fuerte en las caídas que en las alzas; en la cola inferior la red es mucho más densa.
+      \item \textbf{Transmisores:} ETH, LINK y UNI propagan las pérdidas; DAI absorbe parte del estrés, aunque su aislamiento se debilita en crisis.
+      \item \textbf{En el tiempo:} el mayor aumento de la conectividad de cola llega después del \textit{halving} de abril de 2024 y la elección de EE.\,UU. La descomposición de varianza (GFEVD) casi no reacciona a los eventos.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item El riesgo sistémico cripto depende del estado del mercado y es asimétrico: se concentra en las caídas.
+      \item ETH, LINK y UNI requieren más reservas de liquidez y pruebas de estrés; DAI, reglas de paridad y transparencia.
+      \item Recomienda monitorear en tiempo real con indicadores de cola, no con promedios.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

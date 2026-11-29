@@ -1,0 +1,83 @@
+% Póster 08 · Ullah, Sohag y Haddad (2024) · Heliyon
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{08}
+\renewcommand{\DatoTituloES}{Análisis comparativo de inversión entre criptoactivos y activos financieros convencionales ante un mayor riesgo geopolítico}
+\renewcommand{\DatoTituloEN}{Comparative investment analysis between crypto and conventional financial assets amid heightened geopolitical risk}
+\renewcommand{\DatoAutores}{Mirzat Ullah, Kazi Sohag y Hossam Haddad}
+\renewcommand{\DatoRevista}{Heliyon}
+\renewcommand{\DatoVolumen}{10(9), e30558}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1016/j.heliyon.2024.e30558}
+\renewcommand{\DatoLicencia}{CC BY-NC-ND 4.0}
+\renewcommand{\DatoReferencia}{Ullah, M., Sohag, K. y Haddad, H. (2024). Comparative investment analysis between crypto and conventional financial assets amid heightened geopolitical risk. \textit{Heliyon, 10}(9), e30558. https://doi.org/10.1016/j.heliyon.2024.e30558}
+\renewcommand{\DatoFuentesDatos}{CoinMarketCap: cierres diarios de Bitcoin. Bolsa de Moscú (MOEX): índice MOEX Russia, oro al contado (rublos por gramo), índice de bonos del gobierno a 10 años y tipo de cambio USD/RUB. Datos a solicitud de los autores.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Bitcoin se usa como reserva de valor, inversión alternativa y medio de pago transfronterizo, sobre todo en economías con sanciones. Rusia sufrió la COVID-19 y luego, con la guerra en Ucrania (2022), sanciones, la salida de su banca del sistema SWIFT y fuertes variaciones del rublo frente al dólar.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    La correlación de Bitcoin con el oro, las acciones, los bonos y el tipo de cambio varía en el tiempo y los estudios no coinciden. No se sabía si en el mercado ruso, en plena crisis, Bitcoin cubre o diversifica el riesgo de esos activos.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Analizar los derrames asimétricos entre Bitcoin y el oro, las acciones, los bonos y el tipo de cambio USD/RUB antes y después de la COVID-19 y de la guerra, y estimar las pérdidas potenciales con VaR y CVaR.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Independencia:} Bitcoin se mueve aparte del oro y las acciones (Bouri et al.) y tiene poca conexión con los bonos (Baur et al.; Fang et al.).
+      \item \textbf{En la COVID-19:} fue una cobertura débil y un refugio débil (Goodell et al.).
+      \item \textbf{Teoría:} la cartera de Markowitz (1952) combina activos que no están perfectamente correlacionados.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Estudia un mercado emergente bajo sanciones y mide pérdidas con un VaR que corrige por asimetría y curtosis.\par
+    \sub{Limitaciones}
+    Los autores reconocen que sus métodos son simples. Además, algunas estrellas de significancia no coinciden con los estadísticos t de la Tabla 3, y el resumen y la conclusión se contradicen sobre si pesan más las noticias buenas o las malas.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos diarios de Bitcoin, oro, índice MOEX, bonos a 10 años y USD/RUB \\
+      Periodo  & 1-01-2018 al 30-05-2023: \cifra{1\,340} observaciones \\
+      Modelo   & GJR-GARCH(1,1) con distribución t: mide efectos de largo plazo, antes y durante las crisis, y la asimetría ante buenas y malas noticias \\
+      Riesgo   & VaR y CVaR al 95~\% y 99~\% con la expansión de Cornish-Fisher, comparados con simulación histórica y varianza-covarianza \\
+      Pruebas  & Pruebas de Wald sobre el cambio de las relaciones antes y después de las crisis \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.74}{Residuos de los modelos de volatilidad del oro (GLD), bonos (BND), acciones (STC), tipo de cambio USD/RUB (XRT) y Bitcoin (BTC), 2018-2023.}{Fuente: Ullah et al. (2024), Figura 2, reproducida sin cambios. Licencia CC BY-NC-ND 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} los picos se concentran en 2020 (COVID-19) y en 2022 (guerra), sobre todo en bonos, acciones y tipo de cambio.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Bitcoin, el más rentable y riesgoso:} retorno medio de \cifra{0.313} y desviación de \cifra{6.274}, frente a \cifra{0.686} del oro y \cifra{2.241} de las acciones; curtosis de \cifra{8.160}.
+      \item \textbf{Correlación baja:} Bitcoin con oro \cifra{0.205}, con USD/RUB \cifra{0.051}, con acciones \cifra{$-$0.006} y con bonos \cifra{$-$0.010}.
+      \item \textbf{Cobertura en crisis:} en las crisis el coeficiente de Bitcoin es negativo con las acciones (\cifra{$-$0.750}) y los bonos (\cifra{$-$0.726}); con el oro y el tipo de cambio la relación no es significativa.
+      \item \textbf{Cambio estructural:} las pruebas de Wald muestran que la relación cambió tras la COVID-19 y la guerra.
+      \item \textbf{Pérdidas:} el VaR y el CVaR de Bitcoin suben mucho en las crisis; la simulación histórica y la varianza-covarianza subestiman el riesgo frente a Cornish-Fisher.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Bitcoin cubre el riesgo de las acciones y los bonos rusos en las crisis, pero el oro se percibe como una inversión más segura.
+      \item Ante caídas bruscas conviene reducir la posición en Bitcoin y asignar activos con prudencia.
+      \item Las autoridades y los socios comerciales de Rusia deben separar sus estrategias de corto y largo plazo.
+      \item A futuro: modelos estocásticos y de cambio de régimen.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Es un caso muy parecido al tema 72: un mercado emergente donde se compara Bitcoin con la bolsa, los bonos y el tipo de cambio local usando VaR y CVaR.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

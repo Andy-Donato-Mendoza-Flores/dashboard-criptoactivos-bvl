@@ -1,0 +1,89 @@
+% Póster 02 · Ibrahim, Elamer, Alasker, Mohamed y Abdou (2024) · Financial Innovation
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{02}
+\renewcommand{\DatoTituloES}{Contagio de volatilidad entre criptomonedas, oro y mercados bursátiles antes y durante la COVID-19}
+\renewcommand{\DatoTituloEN}{Volatility contagion between cryptocurrencies, gold and stock markets pre-and-during COVID-19: evidence using DCC-GARCH and cascade-correlation network}
+\renewcommand{\DatoAutores}{Bassam A. Ibrahim, Ahmed A. Elamer, Thamir H. Alasker, Marwa A. Mohamed y Hussein A. Abdou}
+\renewcommand{\DatoRevista}{Financial Innovation}
+\renewcommand{\DatoVolumen}{10, art. 104}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1186/s40854-023-00605-z}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Ibrahim, B. A., Elamer, A. A., Alasker, T. H., Mohamed, M. A. y Abdou, H. A. (2024). Volatility contagion between cryptocurrencies, gold and stock markets pre-and-during COVID-19: Evidence using DCC-GARCH and cascade-correlation network. \textit{Financial Innovation, 10}, Artículo 104. https://doi.org/10.1186/s40854-023-00605-z}
+\renewcommand{\DatoFuentesDatos}{TradingView: precios de cierre diarios de Bitcoin, del oro (CFD) y de los CFD de seis índices bursátiles (Nikkei 225, S\&P 500, FTSE 100, FTSE China A50, DAX y CAC 40). Los autores entregan los datos a solicitud.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Al 23 de junio de 2022, Bitcoin valía \cifra{390 mil millones de US\$}, el \cifra{43~\%} de la capitalización de \cifra{9\,928} criptomonedas. Para unos es «oro digital»; para otros, un activo que no produce nada. La COVID-19 mostró su riesgo: entre el 13 de febrero y el 13 de marzo de 2020 cayó \cifra{63~\%} (de 10\,514 a 3\,880 US\$), mientras el oro bajó \cifra{14~\%} y el S\&P 500 \cifra{35~\%}.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    La literatura no se pone de acuerdo sobre si Bitcoin es refugio, cobertura o diversificador frente al oro y las acciones. Además, nadie había medido el contagio de volatilidad desde Bitcoin hacia el oro y las bolsas durante la COVID-19.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Responder si existe contagio de volatilidad, antes y durante la COVID-19:
+    \begin{enumerate}
+      \item de corto plazo entre Bitcoin y el oro;
+      \item de corto plazo entre Bitcoin y seis bolsas (Japón, EE.\,UU., Reino Unido, China, Alemania y Francia);
+      \item de largo plazo entre Bitcoin y el oro;
+      \item de largo plazo entre Bitcoin y esas seis bolsas.
+    \end{enumerate}
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Bitcoin como refugio:} sí lo es para Brière et al. (2015) y Urquhart y Zhang (2019); no lo es para Bouoiyour y Selmi (2015).
+      \item \textbf{Bitcoin y oro:} se comportan distinto (Klein et al., 2018) o sin relación (Kristoufek, 2015); el oro derrama más volatilidad a Bitcoin que al revés (Bouri et al., 2018).
+      \item \textbf{Bitcoin y acciones:} Ji et al. (2018) lo ven aislado; Bouri et al. (2018) hallan correlación con China.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Más de 11 años de datos, tres métodos que se confirman entre sí y CFD que cotizan 23 horas al día, como Bitcoin.\par
+    \sub{Limitaciones}
+    Usa solo Bitcoin como criptomoneda; las submuestras son muy desiguales (2\,369 frente a 589 días); el contagio con China solo es significativo al 10~\%.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Cierres diarios de TradingView: Bitcoin, oro y CFD de Nikkei 225, S\&P 500, FTSE 100, FTSE China A50, DAX y CAC 40 \\
+      Periodo  & 2 de enero de 2011 al 2 de junio de 2022 \\
+      Muestra  & \cifra{2\,958} días: antes de la COVID-19 (hasta el 23-02-2020, \cifra{2\,369}) y durante (desde el 24-02-2020, \cifra{589}) \\
+      Modelo   & DCC-GARCH (Engle, 2002): el parámetro \textit{dcca1} mide el contagio de corto plazo y \textit{dccb1} el de largo plazo \\
+      Pruebas  & Red neuronal de correlación en cascada (MAPE, R\textsuperscript{2}) y coherencia \textit{wavelet} de Morlet \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.98}{Coherencia \textit{wavelet} de Bitcoin con el oro (XAU), Japón (JPN), EE.\,UU. (SPX) y Reino Unido (UK), 2011-2022. Rojo: contagio fuerte; escalas de 16 días o menos: corto plazo; mayores: largo plazo; contorno negro: significativo al 5~\%.}{Fuente: Ibrahim et al. (2024), Figura 7 (recorte: 4 de sus 7 paneles). Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} las zonas rojas en escalas largas muestran contagio persistente con las cuatro series. En el panel del oro aparece contagio de corto plazo en la pandemia: al inicio fue del oro hacia Bitcoin y luego se volvió simultáneo.\par}
+  \end{bloque}
+  \BloqueAporte{Respalda medir el vínculo entre Bitcoin y la bolsa por subperiodos (antes y durante la COVID-19) y en distintos horizontes, como la correlación y la beta móviles.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Largo plazo:} \textit{dccb1} es significativo al 1~\% para el oro y las seis bolsas en los tres periodos; en el periodo completo vale \cifra{0.974} (oro), \cifra{0.994} (Japón) y \cifra{0.979} (EE.\,UU.).
+      \item \textbf{Corto plazo, antes de la COVID-19:} ningún \textit{dcca1} es significativo; los choques de Bitcoin no pasaban al oro ni a las bolsas.
+      \item \textbf{Corto plazo, durante la COVID-19:} contagio de Bitcoin al oro (\textit{dcca1} \cifra{0.0155}, al 5~\%) y a China (\cifra{0.0153}, al 10~\%).
+      \item \textbf{Red en cascada:} los menores MAPE son los del oro (\cifra{2.104}) y Japón (\cifra{2.529}); detecta el contagio con Japón que DCC-GARCH no vio.
+      \item \textbf{Wavelet:} el contagio de largo plazo es mayor en EE.\,UU., Japón, Francia y Alemania, y menor en China, que prohibió los exchanges cripto en septiembre de 2017.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Bitcoin transmite volatilidad de largo plazo al oro y a las seis bolsas; en la crisis surge además contagio de corto plazo (oro, China y Japón).
+      \item Los reguladores deben tomar medidas para frenar el contagio de Bitcoin hacia sus bolsas locales.
+      \item En Alemania, Reino Unido y Francia, Bitcoin podría servir para diversificar a corto plazo.
+      \item El aprendizaje automático (red en cascada) complementa a DCC-GARCH. A futuro proponen estudiar mercados de energía y otras técnicas.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

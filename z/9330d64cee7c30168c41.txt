@@ -1,0 +1,83 @@
+% Póster 03 · Mensi, Gubareva, Ko, Vo y Kang (2023) · Financial Innovation
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{03}
+\renewcommand{\DatoTituloES}{Efectos de derrame en las colas entre las criptomonedas y la incertidumbre de los mercados de oro, petróleo y acciones}
+\renewcommand{\DatoTituloEN}{Tail spillover effects between cryptocurrencies and uncertainty in the gold, oil, and stock markets}
+\renewcommand{\DatoAutores}{Walid Mensi, Mariya Gubareva, Hee-Un Ko, Xuan Vinh Vo y Sang Hoon Kang}
+\renewcommand{\DatoRevista}{Financial Innovation}
+\renewcommand{\DatoVolumen}{9, art. 92}
+\renewcommand{\DatoAnio}{2023}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1186/s40854-023-00498-y}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Mensi, W., Gubareva, M., Ko, H.-U., Vo, X. V. y Kang, S. H. (2023). Tail spillover effects between cryptocurrencies and uncertainty in the gold, oil, and stock markets. \textit{Financial Innovation, 9}, Artículo 92. https://doi.org/10.1186/s40854-023-00498-y}
+\renewcommand{\DatoFuentesDatos}{Índices de volatilidad VIX (acciones), OVX (petróleo) y GVZ (oro) de la Cboe, y precios diarios de BTC, ETH, LTC, XRP y BCH. El artículo no indica el proveedor de los precios cripto; los datos no son públicos y se piden al autor de correspondencia.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    El contagio entre criptomonedas y mercados tradicionales interesa a inversionistas y académicos, sobre todo por las oportunidades de cobertura y diversificación. Los índices de volatilidad de la Cboe (VIX, OVX y GVZ) miden la incertidumbre de los inversionistas sobre acciones, petróleo y oro. BTC y ETH suman más de la mitad del valor del mercado cripto mundial.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Según los autores, ningún estudio había examinado la relación entre las criptomonedas y la incertidumbre de los mercados tradicionales, ni cómo cambian los derrames de riesgo entre mercados bajistas, normales y alcistas (las colas de la distribución).
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Examinar la dependencia entre cinco criptomonedas y los índices de volatilidad de acciones, petróleo y oro en mercados bajistas, tranquilos y alcistas, y medir el tamaño y la dirección de los derrames a lo largo del tiempo.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Riesgo de cola:} es de los más relevantes para gestionar carteras (Kelly y Jiang, 2014); exponerse a él aumenta el riesgo de desplome (Agarwal et al., 2017).
+      \item \textbf{Volatilidad como señal:} los índices reflejan la incertidumbre macroeconómica y de precios (Bams et al., 2017); el oro resiste mejor los choques por ser refugio (Hoang et al., 2015).
+      \item \textbf{Liquidez:} las criptos son mucho menos líquidas que los activos tradicionales (Bianchi et al., 2022).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Dos métodos de colas que no exigen suponer una distribución, cuatro rezagos (1, 5, 22 y 66 días) y análisis estático, dinámico y de redes.\par
+    \sub{Limitaciones}
+    Solo cuatro años de datos; no informa de dónde salen los precios cripto; las conclusiones sobre cobertura con futuros del VIX son una sugerencia que no se prueba en una cartera.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos diarios de 5 criptos (BTC, ETH, LTC, XRP y BCH) y de 3 índices de la Cboe (VIX, OVX y GVZ) \\
+      Periodo  & 4 de mayo de 2018 al 7 de mayo de 2022 (incluye la COVID-19 y la invasión rusa de Ucrania) \\
+      Modelo 1 & Cross-quantilograma de Han et al. (2016), en 11 cuantiles y rezagos de 1, 5, 22 y 66 días; versión parcial que controla por VIX, OVX y GVZ \\
+      Modelo 2 & Conectividad por cuantiles (Ando et al., 2022): VAR por cuantiles con 1 rezago, ventana de 200 días y horizonte de 10 pasos \\
+      Estados  & Cuantil 0.05: bajista; 0.5: normal; 0.95: alcista \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Conectividad total en el tiempo (TCI, \%). Izquierda: mercado normal (cuantil 0.5). Derecha: mercados extremos, bajista (0.05, celeste) y alcista (0.95, rojo).}{Fuente: Mensi et al. (2023), Figuras 8 y 9, colocadas lado a lado. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} en mercado normal el TCI ronda el \cifra{50~\%}, salta sobre \cifra{60~\%} en el primer trimestre de 2020 y baja a cerca de \cifra{40~\%} a mediados de 2021. En los extremos nunca baja de \cifra{77~\%} y a veces supera el \cifra{87~\%}.\par}
+  \end{bloque}
+  \BloqueAporte{Justifica medir el riesgo de BTC y ETH en las colas (VaR y CVaR al 95~\% y 99~\%) y no solo con la volatilidad promedio, porque la conexión entre mercados cambia en los extremos.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{La conexión depende del estado del mercado:} TCI de \cifra{80.78~\%} en mercado bajista, \cifra{52.48~\%} en normal y \cifra{81.85~\%} en alcista.
+      \item \textbf{Las criptos lideran:} en el mercado bajista transmiten entre \cifra{81.25~\%} (XRP) y \cifra{90.73~\%} (LTC). Los mayores transmisores netos son LTC (\cifra{8.1~\%}) y ETH (\cifra{7.41~\%}); los mayores receptores, OVX (\cifra{$-$12.19~\%}) y VIX (\cifra{$-$9.42~\%}).
+      \item \textbf{Poco contagio entre grupos:} en mercado bajista, \cifra{8.37~\%} va de la volatilidad a las criptos y \cifra{10.09~\%} en sentido contrario; en mercado normal solo \cifra{0.88~\%} y \cifra{1.63~\%}.
+      \item \textbf{Predicción:} BTC solo predice a XRP con un día de rezago; con 5, 22 y 66 días la predictibilidad desaparece.
+      \item \textbf{Correlación:} BTC, ETH, LTC y BCH se correlacionan cerca de \cifra{0.80}; los índices de volatilidad, en forma negativa y débil.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item El riesgo se transmite mucho más en los extremos (caídas y euforias) que en mercados normales; los inversionistas cripto son más sensibles a las buenas noticias inesperadas.
+      \item BTC, LTC, ETH y BCH siempre son transmisores netos hacia XRP y los índices de volatilidad.
+      \item Los instrumentos de volatilidad, como los futuros del VIX, podrían cubrir posiciones en criptomonedas.
+      \item Los reguladores deben vigilar el vínculo cripto con los mercados tradicionales. A futuro: momentos de orden superior, NFT y DeFi, y modelos MS-VAR.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

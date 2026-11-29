@@ -1,0 +1,82 @@
+% Póster 16 · Mappadang, Nugroho, Lestari, Elizabeth y Lestari (2024) · Cogent Business & Management
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{16}
+\renewcommand{\DatoTituloES}{Medición del valor en riesgo y del déficit esperado de las criptomonedas más nuevas: nuevas evidencias}
+\renewcommand{\DatoTituloEN}{Measuring value-at-risk and expected shortfall of newer cryptocurrencies: new insights}
+\renewcommand{\DatoAutores}{Agoestina Mappadang, Bayu Adi Nugroho, Setyani Dwi Lestari, Elizabeth y Titi Kanti Lestari}
+\renewcommand{\DatoRevista}{Cogent Business \& Management}
+\renewcommand{\DatoVolumen}{11(1), art. 2416096}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.1080/23311975.2024.2416096}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Mappadang, A., Nugroho, B. A., Lestari, S. D., Elizabeth y Lestari, T. K. (2024). Measuring value-at-risk and expected shortfall of newer cryptocurrencies: New insights. \textit{Cogent Business \& Management, 11}(1), 2416096. https://doi.org/10.1080/23311975.2024.2416096}
+\renewcommand{\DatoFuentesDatos}{CoinMarketCap: precio de cierre diario (medianoche UTC) de APE, ICP y SAND, del 18 de marzo de 2022 al 31 de marzo de 2023; y de Avalanche, Polygon y Solana, del 23 de septiembre de 2020 al 31 de marzo de 2023. Cálculos en R (rugarch, rmgarch, GAS y ufRisk).}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Los modelos GARCH necesitan muchos datos históricos para estimarse bien, pero siempre aparecen criptomonedas nuevas con poca historia. En la práctica, sitios y casas de cambio (como OKEx) publican el VaR de Bitcoin con una media móvil de pesos iguales y suponiendo una distribución \textbf{normal}.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Nadie había evaluado el EWMA asimétrico de Alexander y Dakos (2023) en criptos nuevas con poca historia. Además, casi no se estudian los modelos simples que usa la industria, la prueba del semáforo de Basilea ni el riesgo de las posiciones cortas.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Pronosticar el VaR y el déficit esperado (ES) de criptos nuevas con un EWMA que capta colas pesadas y la respuesta asimétrica de la volatilidad, y compararlo con el método de la industria y con un EGARCH, en posiciones largas y cortas.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Simple basta:} un modelo sofisticado no supera a uno simple en el VaR de Bitcoin si este usa colas pesadas (Acereda et al., 2020).
+      \item \textbf{EWMA en disputa:} da VaR precisos en todas las criptos (Silahli et al., 2021), pero falla las pruebas según Liu et al. (2020).
+      \item \textbf{Solo al 95~\%:} el EWMA de RiskMetrics acierta el VaR a ese nivel, no a niveles más exigentes (Nekhili y Sultan, 2020).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Usa pruebas de la industria (semáforo de Basilea), evalúa colas izquierda y derecha y confirma con tres criptos más y una simulación a 10 días.\par
+    \sub{Limitaciones}
+    Llama «NFT» a APE, ICP y SAND, que son \textit{tokens} intercambiables (el propio artículo define los NFT como no intercambiables). Con solo \cifra{250} días de prueba, al 1~\% se esperan unas 2.5 excepciones, poco para distinguir modelos.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & 379 retornos logarítmicos diarios de APE, ICP y SAND: 129 para estimar y 250 para la prueba retrospectiva (25-07-2022 a 31-03-2023), con ventana móvil \\
+      Modelos  & Referencia: media de 30 días con pesos iguales y normal. tEWMA y tAEWMA con t de Student ($\nu$~=~6), $\lambda$~=~0.94 y 0.925 y asimetría $\eta$ de 1~\% a 3~\%. tEGARCH(1,1) \\
+      Medidas  & VaR y ES a 1 día al 1~\% y 2.5~\%, posiciones larga y corta \\
+      Pruebas  & Semáforo de Basilea, Costanzino-Curran (ES), cobertura condicional de Christoffersen, residuos de excedencia (McNeil-Frey) y razón de pérdidas de Fissler-Ziegel \\
+      Robustez & Avalanche, Polygon y Solana con ADCC-GARCH; simulación GARCH-cópula vine (10\,000 escenarios) y valores extremos (EVT) a 10 días \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.92}{Comparación del VaR y el ES con distribución normal y con distribución leptocúrtica (t de Student) para los retornos de SAND.}{Fuente: Mappadang et al. (2024), Figura 8. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} la línea verde (VaR normal) queda más cerca de cero que la del VaR con t de Student: con colas pesadas, el VaR normal subestima la pérdida a niveles de confianza altos.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Colas pesadas:} curtosis de \cifra{13.111} (APE), \cifra{12.001} (ICP) y \cifra{9.253} (SAND); desviación diaria de \cifra{7.767~\%} en APE. Ninguna serie es normal.
+      \item \textbf{Falla la referencia:} en SAND, el VaR al 1~\% con pesos iguales y normal tuvo \cifra{9} excepciones en 250 días (semáforo \cifra{0.9997}, zona amarilla; CC p~=~\cifra{0.003}).
+      \item \textbf{Al 2.5~\%}, solo los tAEWMA fueron precisos de forma constante en la posición larga.
+      \item \textbf{Razón de pérdidas} (menor que 1 = mejor que la referencia): tAEWMA (94~\%, 3~\%) obtiene \cifra{0.860} (APE), \cifra{0.861} (ICP) y \cifra{0.857} (SAND), igual o mejor que el tEGARCH (\cifra{0.869}, \cifra{0.890} y \cifra{0.857}).
+      \item \textbf{A 10 días:} en APE al 2.5~\%, solo el EVT acertó el VaR (\cifra{1} excepción frente a \cifra{18} de la referencia).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Un modelo simple con parámetros fijos (tAEWMA) rinde tan bien como un EGARCH complejo si capta colas pesadas y la respuesta de la volatilidad.
+      \item El método de la industria (pesos iguales y normal) no es confiable.
+      \item Debilidad: elegir $\eta$; hasta 3~\% no basta a 10 días. A futuro: combinar pronósticos con regresión cuantílica penalizada.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Respalda directamente el tema 72: el VaR normal subestima el riesgo cripto, así que conviene compararlo con el VaR histórico y validarlo con pruebas de excepciones (Kupiec o el semáforo de Basilea).}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

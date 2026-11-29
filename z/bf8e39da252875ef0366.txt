@@ -1,0 +1,82 @@
+% Póster 23 · Ali, Khurram y Sensoy (2025) · Financial Innovation
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{23}
+\renewcommand{\DatoTituloES}{Refugios para Bitcoin y Ethereum: evidencia con datos de alta frecuencia}
+\renewcommand{\DatoTituloEN}{Safe havens for Bitcoin and Ethereum: evidence from high-frequency data}
+\renewcommand{\DatoAutores}{Fahad Ali, Muhammad Usman Khurram y Ahmet Sensoy}
+\renewcommand{\DatoRevista}{Financial Innovation}
+\renewcommand{\DatoVolumen}{11, art. 61}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1186/s40854-024-00686-4}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Ali, F., Khurram, M. U. y Sensoy, A. (2025). Safe havens for Bitcoin and Ethereum: Evidence from high-frequency data. \textit{Financial Innovation, 11}, 61. https://doi.org/10.1186/s40854-024-00686-4}
+\renewcommand{\DatoFuentesDatos}{Dukascopy Swiss Banking Group: precios cada 10 minutos de Bitcoin, Ethereum, Facebook (Meta), Amazon, Apple, Netflix y Google (GOOG y GOOGL), del 1 de enero de 2018 al 31 de enero de 2023 (hora GMT).}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Muchos estudios presentaron a Bitcoin como «oro digital» o refugio, pero la COVID-19, sus caídas repentinas (\textit{flash crashes}) y la guerra Rusia-Ucrania debilitaron esa idea. Quien mantiene criptos por largo tiempo enfrenta mucha volatilidad y necesita activos que lo protejan.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Casi todos los estudios buscan si las criptos protegen a otros activos; casi nadie busca refugios \textit{para} las criptos. Solo dos trabajos lo hicieron para Bitcoin, con datos diarios, y ninguno para Ethereum.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Evaluar si las acciones FAANG (Facebook, Amazon, Apple, Netflix y Google) diversifican, cubren o sirven de refugio a quien invierte en Bitcoin y Ethereum, con datos cada 10 minutos.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{No es refugio:} en marzo de 2020 Bitcoin cayó más que el S\&P 500 (Conlon y McGee, 2020).
+      \item \textbf{Refugios para Bitcoin:} las monedas estables (Baur y Hoang, 2021); oro, petróleo y S\&P 500 (Nedved y Kristoufek, 2023).
+      \item \textbf{FAANG:} solo diversifican frente a índices bursátiles (Chu et al., 2021).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Usa datos de alta frecuencia y cinco métodos distintos; estudia Ethereum por separado.\par
+    \sub{Limitaciones}
+    Llama refugio «débil» incluso a una correlación positiva en las caídas, lo que es muy permisivo. Las FAANG solo cotizan en horario bursátil, pero los datos cubren las 24 horas y no explica cómo trata esas horas. Dice que la correlación no pasó de 0.30 hasta 2021, pero su Figura 4 muestra valores cercanos a 0.5 en 2020.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & 267\,408 observaciones cada 10 minutos (enero de 2018 a enero de 2023); subperiodos 2019-2020 (COVID-19) y 2021-2023 (guerra) \\
+      Correlación & DCC y ADCC-GARCH, y regresión de la correlación sobre caídas extremas de la cripto (percentiles 1~\%, 2.5~\% y 5~\%) \\
+      Derrames & TVP-VAR (Antonakakis et al., 2020), horizonte de 10 pasos \\
+      Cartera  & Peso óptimo, razón de cobertura y efectividad de cobertura (DCC, ADCC y DCC-DECO) \\
+      Frecuencias & Coherencia de ondículas (Morlet) \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Índice de conectividad total (TCI, en \%) dinámico de los retornos de Bitcoin, Ethereum y las acciones FAANG, 2018-2023.}{Fuente: Ali et al. (2025), Figura 6. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} el contagio salta del mínimo de \cifra{57.82~\%} (19-02-2020) al máximo de \cifra{86.73~\%} (16-03-2020) con la COVID-19 y vuelve a subir en 2022 con la guerra Rusia-Ucrania.\par}
+  \end{bloque}
+  \BloqueAporte{Muestra en datos intradía que el contagio entre BTC y acciones se dispara en el evento A del tema 72 (marzo de 2020). Advierte que diversificar con acciones reduce poco la varianza de BTC (alrededor de 20~\%).}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Baja correlación:} con las FAANG es menor que 28~\% en retornos; entre Bitcoin y Ethereum, cerca de \cifra{86~\%}.
+      \item \textbf{Conectividad:} TCI promedio de \cifra{63.15~\%}; Bitcoin y Ethereum son receptores netos (\cifra{$-$4.47} y \cifra{$-$3.97}); GOOG es el mayor transmisor (\cifra{13.83}).
+      \item \textbf{Refugio:} las FAANG son refugio moderado o débil; solo Facebook es refugio fuerte, para Bitcoin y en el percentil 5~\%.
+      \item \textbf{Cartera:} peso óptimo de las FAANG entre \cifra{68~\%} y \cifra{90.1~\%} con Bitcoin y entre \cifra{82.5~\%} y \cifra{96.4~\%} con Ethereum. Cubrir 1~US\$ de Bitcoin cuesta \cifra{13} centavos en corto de Amazon.
+      \item \textbf{Efectividad de cobertura} (DCC): de \cifra{0.186} a \cifra{0.227} para Bitcoin y de \cifra{0.155} a \cifra{0.184} para Ethereum.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Las FAANG son al menos refugio débil para Bitcoin y Ethereum; su papel creció en el periodo reciente y es mayor para Bitcoin.
+      \item Bitcoin y Ethereum no son un bloque homogéneo.
+      \item A futuro: criptos islámicas y verdes, y añadir Microsoft y Tesla.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

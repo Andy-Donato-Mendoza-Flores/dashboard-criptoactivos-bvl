@@ -1,0 +1,87 @@
+% Póster 05 · BenSaïda (2023) · Financial Innovation
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{05}
+\renewcommand{\DatoTituloES}{El vínculo entre Bitcoin y las divisas en mercados desarrollados y emergentes}
+\renewcommand{\DatoTituloEN}{The linkage between Bitcoin and foreign exchanges in developed and emerging markets}
+\renewcommand{\DatoAutores}{Ahmed BenSaïda}
+\renewcommand{\DatoRevista}{Financial Innovation}
+\renewcommand{\DatoVolumen}{9, art. 38}
+\renewcommand{\DatoAnio}{2023}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1186/s40854-023-00454-w}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{BenSaïda, A. (2023). The linkage between Bitcoin and foreign exchanges in developed and emerging markets. \textit{Financial Innovation, 9}, Artículo 38. https://doi.org/10.1186/s40854-023-00454-w}
+\renewcommand{\DatoFuentesDatos}{Bitcoin: coinmarketcap. Divisas: base en línea del banco suizo Dukascopy. Todas las series a las 00:00 GMT para evitar datos asincrónicos. Estimación en R (rugarch, rmgarch, VineCopula y copula). Datos a solicitud del autor.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Bitcoin nació como dinero electrónico sin intermediarios ni banco central y atrajo a inversionistas que buscan alternativas monetarias. Su historia incluye varios desplomes: en 2013 cayó \cifra{71~\%} en 12 horas (de 233 a cerca de 67 US\$), en 2018 perdió casi \cifra{65~\%} en un mes y en 2021 pasó de casi 63\,000 a menos de 30\,000 US\$ en 100 días.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    El estudio de la dependencia entre criptomonedas y monedas fiduciarias todavía es incipiente. No se sabía si Bitcoin afecta igual a las divisas de países desarrollados y emergentes, ni por qué camino se transmiten los choques.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    \begin{enumerate}
+      \item Ver si Bitcoin afecta de la misma forma a las divisas del G7 y de los BRICS.
+      \item Modelar la dependencia y la ruta de transmisión de choques entre monedas digitales y tradicionales.
+      \item Medir el efecto de cinco desplomes de Bitcoin sobre ese vínculo.
+    \end{enumerate}
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{¿Moneda o especulación?:} para Bouoiyour et al. (2015) no tiene valor fundamental; para Baur y Dimpfl (2021) no funciona como moneda, pero guarda valor a largo plazo.
+      \item \textbf{Diversificación:} Baur y Lucey (2015) y Kurka (2019) hallan baja correlación con acciones, oro, petróleo y divisas.
+      \item \textbf{Divisas:} Aharon et al. (2021) concluyen que Bitcoin es independiente de las principales monedas.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Más de nueve años de datos sincronizados a la misma hora, comparación formal con dos modelos de referencia y análisis de cinco crisis.\par
+    \sub{Limitaciones}
+    Solo usa Bitcoin; las divisas se miden frente al dólar, por lo que el dólar no entra como moneda; el periodo de cada crisis se fija por criterio del autor.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Tipos de cambio diarios frente al dólar: Bitcoin, G7 (CAD, EUR, GBP, JPY) y BRICS (BRL, RUB, INR, CNH, ZAR) \\
+      Periodo  & 28-04-2013 al 10-09-2022: \cifra{3\,420} observaciones \\
+      Paso 1   & Retornos filtrados con GJR-GARCH(1,1) con distribución t de Student \\
+      Paso 2   & Cópula R-vine (Dißmann et al., 2013): árboles que muestran la ruta de los choques y su fuerza (tau de Kendall) \\
+      Comparación & Cópula t multivariada y DCC-GARCH, con AIC y BIC \\
+      Crisis   & 2013, 2018, COVID-19, 2021 y 2022 (guerra en Ucrania) \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.86}{Primeros árboles de la cópula R-vine para Bitcoin (verde) y las divisas del G7 (naranja) en las cinco crisis. Entre paréntesis, la tau de Kendall; el grosor de la flecha indica la fuerza del vínculo.}{Fuente: BenSaïda (2023), Figura 6. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} hasta la COVID-19 las flechas que salen de Bitcoin son finas (tau de \cifra{0.05} a \cifra{0.06}). En 2021 Bitcoin se une con fuerza a la libra esterlina (\cifra{0.6}).\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Vínculo débil en todo el periodo:} las correlaciones de Bitcoin con las divisas son menores a \cifra{0.05}, salvo el yuan CNH (cerca de \cifra{0.07}); la tau de Kendall es de \cifra{0.03}.
+      \item \textbf{La R-vine es el mejor modelo:} AIC de \cifra{$-$3\,121.82} (G7) y \cifra{$-$2\,709.86} (BRICS), frente a \cifra{$-$2\,301.2} y \cifra{$-$2\,105.3} de la cópula t y \cifra{$-$1\,191.7} y \cifra{$-$72.0} del DCC.
+      \item \textbf{G7 más conectado que BRICS:} grados de libertad de la cópula t de \cifra{4.83} frente a \cifra{6.42}.
+      \item \textbf{Crisis de 2013 a COVID-19:} el vínculo sube poco: tau de \cifra{0.05} a \cifra{0.06} (BRICS en 2013: \cifra{$-$0.09}).
+      \item \textbf{Crisis de 2021:} la tau llega a \cifra{0.6} (G7) y \cifra{0.15} (BRICS); por primera vez Bitcoin se integra al mercado de divisas, sobre todo con la libra.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item En casi todo el periodo Bitcoin está aislado de las divisas y puede servir para diversificar carteras internacionales.
+      \item En los desplomes de 2021 y 2022 el vínculo se vuelve fuerte, más en el G7 que en los BRICS: podría ser el fin del aislamiento de Bitcoin.
+      \item Su papel de refugio o cobertura en crisis debe reconsiderarse. A futuro: más criptos y monedas, y carteras mixtas.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Sirve para interpretar la relación entre BTC y el tipo de cambio sol/dólar del BCRP: el autor halla que el vínculo con las divisas es débil en general, pero crece en las crisis recientes.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

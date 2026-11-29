@@ -1,0 +1,81 @@
+% Póster 28 · Adom-Dankwa, Atsu, Gyamfi, Amewu y Ofori-Boateng (2025) · Humanities and Social Sciences Communications
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{28}
+\renewcommand{\DatoTituloES}{Rendimiento de bonos soberanos y retornos de criptomonedas en la zona monetaria fronteriza de África Occidental: un análisis dinámico de contagio}
+\renewcommand{\DatoTituloEN}{Sovereign bond yield and cryptocurrency returns within the frontier West African monetary zone: a dynamic contagion analysis}
+\renewcommand{\DatoAutores}{Akwasi Adom-Dankwa, Francis Atsu, Emmanuel Numapau Gyamfi, Godfred Amewu y Kenneth Ofori-Boateng}
+\renewcommand{\DatoRevista}{Humanities and Social Sciences Communications}
+\renewcommand{\DatoVolumen}{12, art. 360}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1057/s41599-025-04599-0}
+\renewcommand{\DatoLicencia}{CC BY-NC-ND 4.0}
+\renewcommand{\DatoReferencia}{Adom-Dankwa, A., Atsu, F., Gyamfi, E. N., Amewu, G. y Ofori-Boateng, K. (2025). Sovereign bond yield and cryptocurrency returns within the frontier West African monetary zone: A dynamic contagion analysis. \textit{Humanities and Social Sciences Communications, 12}, 360. https://doi.org/10.1057/s41599-025-04599-0}
+\renewcommand{\DatoFuentesDatos}{DataStream: bonos soberanos a 5 años de Ghana y Nigeria (diferencial compra-venta). Kraken: precios al contado de Bitcoin, Ethereum y Tether. Datos diarios, enero de 2021 a octubre de 2022 (444 observaciones).}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Las economías de la Zona Monetaria de África Occidental (Ghana, Nigeria, Gambia, Guinea, Sierra Leona y Liberia) son mercados «frontera» con instituciones débiles, monedas que se deprecian, percepción de corrupción, mercados poco eficientes y deuda pública alta. La COVID-19 y la guerra Rusia-Ucrania agravaron estos problemas.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    No se había estudiado el contagio entre criptomonedas y bonos soberanos en estas economías; los resultados de otras regiones pueden no aplicarse a su realidad.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Medir el contagio y la relación de adelanto-rezago entre los bonos soberanos de Ghana y Nigeria y los retornos de BTC, ETH y USDT, por horizonte de inversión, durante la COVID-19 y la guerra Rusia-Ucrania.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Refugio en EE.\,UU.:} Bitcoin, Ripple y Stellar fueron refugio para todos los índices bursátiles de EE.\,UU. (Bouri et al., 2021).
+      \item \textbf{Asia:} las criptos no contagiaron a las bolsas ni divisas asiáticas (Handika et al., 2019).
+      \item \textbf{África:} salvo Sudáfrica, las bolsas africanas no reciben derrames de los países desarrollados (Mensah y Alagidede, 2017).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Estudia mercados frontera poco analizados y combina coherencia y correlación múltiple de ondículas.\par
+    \sub{Limitaciones}
+    El resumen habla de correlación negativa, pero el texto dice que la asociación fuerte hace «prácticamente imposible» diversificar. La fecha final aparece como 10/07/2022 y como 10 de julio de 2022. Mide el rendimiento con el diferencial compra-venta, y su Tabla 2 describe precios, no retornos. Además, la numeración de las figuras no coincide con el texto.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & 444 observaciones diarias de bonos de Ghana y Nigeria y de BTC, ETH y USDT (enero de 2021 a octubre de 2022) \\
+      Marco    & Hipótesis de mercados eficientes, adaptativos y heterogéneos \\
+      Bivariado & Coherencia de ondículas de Morlet con fases (adelanto-rezago) \\
+      Multivariado & Correlación múltiple y correlación cruzada múltiple de ondículas (MODWT), 5 escalas \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Coherencia de ondículas entre los bonos de Ghana (arriba) y Nigeria (abajo) y USDT, ETH y BTC. Rojo: coherencia alta; flechas: fase (adelanto-rezago).}{Fuente: Adom-Dankwa et al. (2025), Figura 2, sin modificaciones. Licencia CC BY-NC-ND 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} casi todo el mapa es azul (vínculo débil); aparecen islas rojas en momentos puntuales, sobre todo en 2022, como el bloque Ghana-USDT en escalas de 16 a 64 días.\par}
+  \end{bloque}
+  \BloqueAporte{Es el estudio más cercano a la situación peruana: mercado emergente o frontera, con moneda local débil. Sugiere medir el vínculo de BTC con activos locales (como la BVL) por horizontes.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Correlación simple:} BTC-ETH \cifra{0.714}; BTC con el bono de Ghana \cifra{$-$0.556} y con el de Nigeria \cifra{0.685}.
+      \item \textbf{Comovimiento positivo} entre bonos y criptos en fechas puntuales (BTC: 14-06-2021 y 01-11-2021), lo que limita la cobertura.
+      \item \textbf{Negativo a mediados de 2022:} los bonos podrían cubrir a las criptos.
+      \item \textbf{Por escalas:} la correlación BTC-ETH va de \cifra{$-$0.255} a \cifra{0.822}; Bitcoin y el bono de Ghana se mueven poco o en sentido contrario.
+      \item \textbf{Correlación múltiple:} llega a \cifra{98.85~\%} y crece con el horizonte; ETH lidera a 4 días y BTC predomina en el adelanto-rezago.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item La correlación directa es limitada, pero hay derrames en periodos de alta volatilidad.
+      \item El bono de Ghana puede diversificar a Bitcoin; ETH es la cripto más riesgosa.
+      \item Recomienda políticas por horizonte, más regulación y transparencia.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

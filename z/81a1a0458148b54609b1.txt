@@ -1,0 +1,82 @@
+% Póster 12 · Dardouri, Aguir y Smida (2023) · Risks
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{12}
+\renewcommand{\DatoTituloES}{El efecto de la transmisión de la COVID-19 en las criptomonedas}
+\renewcommand{\DatoTituloEN}{The Effect of COVID-19 Transmission on Cryptocurrencies}
+\renewcommand{\DatoAutores}{Nesrine Dardouri, Abdelkader Aguir y Mounir Smida}
+\renewcommand{\DatoRevista}{Risks}
+\renewcommand{\DatoVolumen}{11(8), art. 139}
+\renewcommand{\DatoAnio}{2023}
+\renewcommand{\DatoCuartil}{Q1 (CiteScore)}
+\renewcommand{\DatoDOI}{10.3390/risks11080139}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Dardouri, N., Aguir, A. y Smida, M. (2023). The effect of COVID-19 transmission on cryptocurrencies. \textit{Risks, 11}(8), 139. https://doi.org/10.3390/risks11080139}
+\renewcommand{\DatoFuentesDatos}{data.europa.eu: casos, muertes e índice de rigurosidad de la COVID-19 en EE.\,UU. Precios de cierre diarios de Bitcoin, Ethereum y Dogecoin: la metodología cita CoinDesk y la conclusión, CoinMarketCap.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    La COVID-19 provocó una recesión mundial: las bolsas de EE.\,UU. y Canadá perdieron rápidamente un \cifra{30~\%}. En 2020 Bitcoin subió \cifra{300~\%}, impulsado por la especulación y por inversionistas que buscaban activos alternativos con tasas de interés bajas. La pandemia fue una prueba de estrés para ver cómo se comportan las criptomonedas.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Los estudios no coinciden: unos ven a Bitcoin como refugio y otros como un activo que cae con las bolsas. Faltaba medir si la evolución de la pandemia (casos, muertes y medidas de confinamiento) tiene una relación de corto y largo plazo con los precios cripto.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Analizar la relación de corto y largo plazo entre la COVID-19 en EE.\,UU. y los precios de Bitcoin, Ethereum y Dogecoin.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{No es refugio:} Bitcoin se movió como el S\&P 500 y no estuvo a la altura del «oro digital» (Conlon y McGee, 2020).
+      \item \textbf{Correlación con bolsas:} subió con fuerza al inicio de la pandemia (Borgards y Czudaj, 2020).
+      \item \textbf{Refugio según el mercado:} con 30 índices y 973 criptos, la capacidad de refugio depende del mercado y la región (Wang et al., 2020).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Usa datos sanitarios diarios y separa efectos de corto y largo plazo.\par
+    \sub{Limitaciones}
+    Muestra de solo 14 meses; las notas de significancia están invertidas (* = 1~\%); el coeficiente de muertes para DOGE es negativo con un t positivo; y la conclusión cita resultados de Litecoin y Bitcoin Cash, que no estudia.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Precios diarios de BTC, ETH y DOGE; casos totales, muertes e índice de rigurosidad de la COVID-19 en EE.\,UU. \\
+      Periodo  & 22 de enero de 2020 al 12 de marzo de 2021 \\
+      Pruebas previas & Raíz unitaria de Phillips-Perron y de quiebre estructural \\
+      Modelo   & ARDL (Pesaran et al., 2001) con prueba de límites para la cointegración y modelo de corrección de error \\
+      Validación & Jarque-Bera, Breusch-Godfrey, ARCH, RESET y causalidad de Granger \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Relaciones de largo plazo estimadas con el modelo ARDL para Bitcoin, Ethereum y Dogecoin.}{Fuente: Dardouri et al. (2023), Tabla 4. El artículo no tiene figuras; se reproduce su tabla principal. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} los casos y el índice de rigurosidad tienen coeficientes positivos y significativos; las muertes, negativos.\par}
+  \end{bloque}
+  \BloqueAporte{Muestra el efecto de un evento como la pandemia (evento A del tema 72, 11-03-2020) sobre los precios cripto. Sus fallas recuerdan revisar la coherencia entre tablas y texto en el propio artículo.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Cointegración:} el estadístico F de la prueba de límites es \cifra{8.20} (BTC), \cifra{7.99} (ETH) y \cifra{9.33} (DOGE), mayor que el límite de \cifra{4.66} al 1~\%.
+      \item \textbf{Largo plazo:} los casos y el índice de rigurosidad elevan los precios; para Bitcoin, el coeficiente del índice es \cifra{117.05} (t~=~3.25) y el de casos, \cifra{0.003} (t~=~9.48).
+      \item \textbf{Las muertes bajan los precios:} coeficientes de \cifra{$-$0.11} (BTC), \cifra{$-$0.003} (ETH) y \cifra{$-$1.28} (DOGE).
+      \item \textbf{Granger:} los casos causan a las tres criptos (p de \cifra{0.0153} para BTC y \cifra{0.0003} para ETH); las muertes, solo a ETH y DOGE.
+      \item Las pruebas de diagnóstico no rechazan normalidad ni muestran autocorrelación o heterocedasticidad en los residuos.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Hay cointegración entre la COVID-19 y los precios de BTC, ETH y DOGE: la pandemia afectó seriamente a las tres.
+      \item En las caídas conviene diversificar en vez de vender todas las criptos.
+      \item Los reguladores deben vigilar los activos financieros ante choques sanitarios. A futuro: comparar con choques anteriores.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

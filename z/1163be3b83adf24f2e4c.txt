@@ -1,0 +1,87 @@
+% Póster 07 · Aslam y Brahmana (2025) · Borsa Istanbul Review
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{07}
+\renewcommand{\DatoTituloES}{Conectividad y estrategias de inversión en activos volátiles: criptomonedas y sectores de mercados emergentes}
+\renewcommand{\DatoTituloEN}{Connectedness and investment strategies of volatile assets: DCC-GARCH R2 analysis of cryptocurrencies and emerging market sectors}
+\renewcommand{\DatoAutores}{Adnan Aslam y Rayenda Khresna Brahmana}
+\renewcommand{\DatoRevista}{Borsa Istanbul Review}
+\renewcommand{\DatoVolumen}{25, pp.~649-660}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1016/j.bir.2025.03.004}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Aslam, A. y Brahmana, R. K. (2025). Connectedness and investment strategies of volatile assets: DCC-GARCH R2 analysis of cryptocurrencies and emerging market sectors. \textit{Borsa Istanbul Review, 25}, 649--660. https://doi.org/10.1016/j.bir.2025.03.004}
+\renewcommand{\DatoFuentesDatos}{DataStream: índices sectoriales MSCI de mercados emergentes (11 sectores GICS). CoinMarketCap: Bitcoin, Ethereum, PAX Gold y X8X Token. Datos diarios; datos y códigos a solicitud del autor de correspondencia.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    El mercado cripto superó \cifra{1 billón de US\$} de capitalización y es muy volátil, igual que las bolsas emergentes, que aportarían el \cifra{65~\%} del crecimiento mundial hacia 2035. BTC y ETH suman cerca del \cifra{74~\%} del mercado cripto. Las criptos respaldadas en oro (PAXG y X8X) prometen combinar \textit{blockchain} y refugio.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Se ha estudiado el vínculo de Bitcoin con activos de países desarrollados, pero casi nada su relación con los sectores de los mercados emergentes. Además, Ethereum y las criptos respaldadas en oro casi no se han analizado como fuente de choques.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    \begin{enumerate}
+      \item Medir la conectividad de retornos entre cuatro criptos y 11 índices sectoriales de mercados emergentes.
+      \item Identificar transmisores y receptores de choques y su evolución en el tiempo.
+      \item Evaluar carteras que minimizan riesgo, correlación o conectividad.
+    \end{enumerate}
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Cripto y carteras:} combinarlas con activos conservadores (Zhang et al., 2021), bolsas desarrolladas (Khalfaoui et al., 2022) o materias primas (Gkillas et al., 2022) puede mejorar el desempeño.
+      \item \textbf{Parecido con emergentes:} ambos son volátiles y sensibles al sentimiento y a la geopolítica (Bouraoui, 2020).
+      \item \textbf{Refugio:} las criptos con oro son receptoras netas en las bolsas del Golfo (Ali et al., 2024).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Usa sectores en lugar de índices generales, incluye criptos respaldadas en oro y pasa de la conectividad a carteras concretas.\par
+    \sub{Limitaciones}
+    Ninguna cartera vence al mercado; el texto dice primero que las carteras de conectividad tienen el mayor Sharpe, pero su propia tabla da el mayor a la de mínima varianza.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos diarios de BTC, ETH, PAXG y X8X y de 11 índices sectoriales MSCI de mercados emergentes \\
+      Periodo  & 27 de septiembre de 2019 al 17 de julio de 2024 \\
+      Modelo   & Conectividad DCC-GARCH con R\textsuperscript{2} descompuesto (Cocca et al., 2024), basada en Engle (2002) y Diebold y Yilmaz (2012) \\
+      Carteras & Mínima varianza (MVP), mínima correlación (MCP), mínima conectividad (MPP), mínimo R\textsuperscript{2} bivariado (MBP) y mínimo R\textsuperscript{2} descompuesto (MDP) \\
+      Evaluación & Ratio de Sharpe (con desviación, VaR y CVaR), efectividad de cobertura y ratio de información \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.70}{Red de conectividad entre criptomonedas y sectores emergentes. Azul: transmisores; amarillo: receptores; el grosor de la línea indica la fuerza del derrame.}{Fuente: Aslam y Brahmana (2025), Figura 2. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} PAXG y X8X reciben choques, sobre todo de materiales (MAT) y finanzas (FIN); BTC, ETH, FIN, MAT, IND y CST transmiten.\par}
+  \end{bloque}
+  \BloqueAporte{Respalda comparar carteras de bolsa con una pequeña parte en criptos usando el ratio de Sharpe, y advierte que un buen resultado histórico no garantiza superar al mercado.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Conectividad moderadamente alta:} TCI de \cifra{65.43} (corregido: \cifra{70.10}), con picos en la COVID-19 (2020), el auge cripto de 2021 y las tensiones geopolíticas.
+      \item \textbf{BTC y ETH emiten y reciben mucho:} TO de \cifra{75.01} y \cifra{76.32}, FROM de \cifra{74.64} y \cifra{74.7}; su saldo neto es pequeño (\cifra{0.37} y \cifra{1.62}).
+      \item \textbf{Criptos con oro reciben:} TO de \cifra{10.42} (PAXG) y \cifra{15.24} (X8X); netos de \cifra{$-$7.99} y \cifra{$-$5.39}.
+      \item \textbf{Sector financiero, el más conectado:} TO de \cifra{86.93} y FROM de \cifra{82.39}.
+      \item \textbf{Carteras:} la de mínima varianza tiene el mayor Sharpe (\cifra{0.311}, con \cifra{17.3~\%} en PAXG); MDP \cifra{0.112}, MPP \cifra{0.088}, MBP \cifra{0.020} y MCP \cifra{0.005}. Todas tienen ratio de información negativo (\cifra{$-$0.62} a \cifra{$-$0.70}).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item BTC y ETH son transmisores netos: conviene vigilarlos y ajustar la exposición en épocas de turbulencia.
+      \item Las criptos con oro y sectores como energía e inmobiliario amortiguan choques en una cartera.
+      \item Ninguna estrategia supera al mercado: hay que tener expectativas realistas y rebalancear.
+      \item Se necesita regulación para la integración de activos digitales y finanzas tradicionales. A futuro: nuevas criptos y monedas digitales de bancos centrales.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

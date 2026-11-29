@@ -1,0 +1,86 @@
+% Póster 14 · Bonga-Bonga (2026) · International Journal of Financial Studies
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{14}
+\renewcommand{\DatoTituloES}{El grado de interconexión entre los mercados de criptomonedas y de acciones: un análisis dinámico con ondículas}
+\renewcommand{\DatoTituloEN}{The Degree of Interconnectedness Between Cryptocurrency and Stock Markets: A Dynamic Wavelet Analysis}
+\renewcommand{\DatoAutores}{Lumengo Bonga-Bonga}
+\renewcommand{\DatoRevista}{International Journal of Financial Studies}
+\renewcommand{\DatoVolumen}{14(8), art. 217}
+\renewcommand{\DatoAnio}{2026}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.3390/ijfs14080217}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Bonga-Bonga, L. (2026). The degree of interconnectedness between cryptocurrency and stock markets: A dynamic wavelet analysis. \textit{International Journal of Financial Studies, 14}(8), 217. https://doi.org/10.3390/ijfs14080217}
+\renewcommand{\DatoFuentesDatos}{Yahoo Finance (consultado el 3 de febrero de 2026) y Thomson Reuters: precios diarios de BTC, ETH y BNB, y de los índices S\&P 500, Shanghai, Nikkei 225, BSE Sensex, NGSE (Nigeria) y MSCI Vietnam. Cálculos en R.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    El mercado cripto llegó a unos \cifra{260 mil millones de US\$} en 2019. En 2017 Bitcoin pasó de unos 1\,000 a casi 20\,000~US\$, y a inicios de 2018 cayó más de \cifra{80~\%}. Según Forbes y Rigobon (2002), si dos mercados se mueven juntos en todo momento hay \textbf{interdependencia}; si el vínculo solo se dispara en crisis, hay \textbf{contagio}.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    No se sabía si el movimiento conjunto de criptos y bolsas es contagio o interdependencia. Además, los estudios con ondículas (\textit{wavelets}) se apoyan solo en gráficos y no dan resultados numéricos.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    \begin{enumerate}
+      \item Distinguir contagio de interdependencia entre 3 criptos y 6 bolsas desarrolladas y emergentes.
+      \item Evaluar si las criptos sirven de refugio o cobertura según el horizonte de inversión.
+      \item Respaldar los gráficos de ondículas con pruebas numéricas.
+    \end{enumerate}
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Derrames:} en los E7 son unidireccionales y en el G7, bidireccionales (Aydoğan et al., 2024).
+      \item \textbf{Refugio:} Bitcoin y Litecoin solo lo fueron para la bolsa de Japón (Tan et al., 2023).
+      \item \textbf{Diversificación:} las criptos no diversifican bien bolsas emergentes (Balcilar et al., 2022).
+      \item \textbf{Ondículas:} en India, las crisis intensificaron la relación cripto-bolsa (Jana y Sahu, 2024).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Combina gráficos con pruebas numéricas y compara bolsas desarrolladas y emergentes.\par
+    \sub{Limitaciones}
+    El autor reconoce que al alinear fechas pierde la información del fin de semana y que no modela quiebres. Además, cuenta a China entre los desarrollados y define el corto plazo como D1-D3 en la metodología y D1-D4 en los resultados.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos diarios (×100) de BTC, ETH y BNB; S\&P 500, Shanghai y Nikkei (desarrollados, según el autor); BSE, NGSE y MSCI Vietnam (emergentes) \\
+      Periodo  & Enero de 2018 a octubre de 2024 \\
+      Modelos  & MODWT (filtro LA8, 8 niveles), transformada continua de Morlet y coherencia de ondículas \\
+      Horizontes & D1: 2-4 días (corto plazo) a D8: 256-512 días (largo plazo) \\
+      Prueba   & Prueba t de la diferencia entre la correlación de largo (D8) y de corto plazo (D1) \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Coherencia de ondículas entre Bitcoin y el S\&P 500 (izquierda) y entre Bitcoin y la bolsa de Shanghai (derecha), 2018-2024. Rojo: coherencia alta; periodos bajos: corto plazo; altos: largo plazo.}{Fuente: Bonga-Bonga (2026), Figura 4. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} con el S\&P 500 hay una franja roja persistente en periodos largos (256 días o más), señal de interdependencia; las manchas rojas de corto plazo aparecen y desaparecen.\par}
+  \end{bloque}
+  \BloqueAporte{Útil para interpretar la correlación BTC-BVL: un vínculo que crece a largo plazo indica integración (interdependencia), no solo contagio en crisis. Sugiere medir la correlación por horizontes.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{La varianza está en el corto plazo:} los ciclos de 2 a 4 días explican la mayor parte de la variación de los retornos; la volatilidad sube en 2020-2021 y en Nigeria en 2024.
+      \item \textbf{Corto plazo (D1), vínculo débil:} solo son significativas las correlaciones con el S\&P 500 (\cifra{0.30} para BTC y \cifra{0.31} para ETH) y con India (\cifra{0.08} y \cifra{0.11}).
+      \item \textbf{Largo plazo (D8), vínculo fuerte:} todas son significativas al 1~\%; BTC con el S\&P 500 \cifra{0.69}, con el Nikkei \cifra{0.62} y con India \cifra{0.55}; ETH con Shanghai \cifra{0.63}.
+      \item \textbf{Diferencia significativa:} el estadístico t va de \cifra{3.64} (BNB y S\&P 500) a \cifra{21.01} (BTC y Nikkei).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item El movimiento conjunto de criptos y bolsas se debe sobre todo a interdependencia, no a contagio.
+      \item A corto plazo las criptos todavía diversifican; a largo plazo son activos de riesgo integrados, no refugios.
+      \item A futuro: stablecoins, DeFi, monedas de bancos centrales, datos intradía y modelos con cambio de régimen.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

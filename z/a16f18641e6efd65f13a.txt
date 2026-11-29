@@ -1,0 +1,83 @@
+% Póster 15 · Han, Newton, Platanakis, Wu y Xiao (2024) · Review of Quantitative Finance and Accounting
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{15}
+\renewcommand{\DatoTituloES}{Los beneficios de diversificación de las carteras de factores de criptomonedas: ¿existen?}
+\renewcommand{\DatoTituloEN}{The diversification benefits of cryptocurrency factor portfolios: Are they there?}
+\renewcommand{\DatoAutores}{Weihao Han, David Newton, Emmanouil Platanakis, Haoran Wu y Libo Xiao}
+\renewcommand{\DatoRevista}{Review of Quantitative Finance and Accounting}
+\renewcommand{\DatoVolumen}{63, pp.~469-518}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.1007/s11156-024-01260-w}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Han, W., Newton, D., Platanakis, E., Wu, H. y Xiao, L. (2024). The diversification benefits of cryptocurrency factor portfolios: Are they there? \textit{Review of Quantitative Finance and Accounting, 63}, 469--518. https://doi.org/10.1007/s11156-024-01260-w}
+\renewcommand{\DatoFuentesDatos}{CoinGecko: más de 2\,000 criptomonedas (precio, volumen y capitalización), enero de 2014 a junio de 2021. CRSP: S\&P 500 y bono del Tesoro a 10 años. Kenneth French: letra a un mes (tasa libre de riesgo). GSCI y REIT Ziman para la prueba de robustez.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Desde Markowitz (1952) se buscan activos que diversifiquen una cartera de acciones y bonos. El mercado cripto valía cerca de \cifra{1 billón de US\$} en septiembre de 2022, pero la mayoría de estudios solo mira Bitcoin y Ethereum, cuya participación cayó de cerca del \cifra{90~\%} en enero de 2014 al \cifra{63~\%} en junio de 2021.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    No se sabía si el mercado cripto en conjunto, organizado en «factores» como en las acciones (tamaño, momento, volumen, volatilidad), mejora fuera de muestra una cartera de acciones y bonos, ni cómo reducir los errores de estimación de activos tan volátiles.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Evaluar fuera de muestra los beneficios de diversificación de 28 factores cripto añadidos a una cartera de acciones y bonos, para inversionistas agresivos, moderados y conservadores, con y sin aprendizaje automático.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Factores cripto:} el mercado, el tamaño y el momento explican los retornos cripto (Liu et al., 2022).
+      \item \textbf{Bitcoin en carteras:} mejora el riesgo-retorno (Brière et al., 2015; Platanakis y Urquhart, 2020).
+      \item \textbf{Factores de acciones:} diversifican mejor que otros activos por su baja correlación (Eun et al., 2010).
+      \item \textbf{Errores de estimación:} la cartera 1/N suele vencer a la optimizada fuera de muestra (DeMiguel et al., 2009).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Usa más de 2\,000 criptos, evalúa fuera de muestra con pruebas estadísticas y resiste costos, otro punto de referencia y ventana móvil.\par
+    \sub{Limitaciones}
+    Muestra semanal corta (\cifra{392} semanas) que termina en pleno auge cripto; las etiquetas de aversión al riesgo de las tablas 5 y 6 no coinciden con el texto; los factores exigen ventas en corto, difíciles para un pequeño inversionista.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & 392 semanas (enero de 2014 a junio de 2021): 100 para estimar, 100 para entrenar el pronóstico y el resto fuera de muestra \\
+      Factores & 28 factores cripto en 4 grupos (tamaño, momento, volumen y volatilidad): quintil 5 menos quintil 1, ponderados por capitalización \\
+      Carteras & 1/N, media-varianza, Bayes-Stein y Black-Litterman, más sus versiones con aprendizaje automático (red elástica combinada, C-ENet) \\
+      Inversionistas & Aversión al riesgo $\lambda$ = 1 (agresivo), 3 (moderado) y 5 (conservador); sin apalancamiento ni ventas en corto en la cartera \\
+      Medidas  & Ratio de Sharpe (prueba de Jobson-Korkie) y retorno equivalente cierto (CER) \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Ratios de Sharpe fuera de muestra en el tiempo: cartera de referencia (rojo) frente a la cartera con el factor de tamaño MARCAP (azul) y con el de momento RMOM3 (celeste), para inversionistas conservadores, moderados y agresivos.}{Fuente: Han et al. (2024), Figura 2. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} en todo el periodo, abril de 2018 a junio de 2021, las carteras con MARCAP y RMOM3 superan a la de acciones y bonos, también en el auge cripto de 2020-2021.\par}
+  \end{bloque}
+  \BloqueAporte{Respalda medir el aporte de las criptos a una cartera con el ratio de Sharpe y advierte que el beneficio cae cuanto más aversión al riesgo tiene el inversionista.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Tamaño y momento sí diversifican:} los factores MARCAP (tamaño) y RMOM3 (momento ajustado por riesgo a 3 semanas) superan de forma significativa a la cartera de referencia; los de volumen y volatilidad, no.
+      \item \textbf{MARCAP:} Sharpe promedio de \cifra{0.3833}, casi cuatro veces el de la referencia; añade en promedio más de \cifra{400~\%} al Sharpe y al CER.
+      \item \textbf{Menos beneficio con más aversión:} con media-varianza, el peso de MARCAP baja de \cifra{100~\%} (agresivo) a \cifra{73~\%} (moderado) y \cifra{46~\%} (conservador).
+      \item \textbf{Aprendizaje automático:} mejora el desempeño fuera de muestra en cerca de \cifra{4~\%}, sobre todo en los factores de momento.
+      \item \textbf{Robustez:} con costos de transacción, MARCAP mantiene un Sharpe de \cifra{0.3665}; con una referencia que incluye materias primas e inmuebles, \cifra{0.3524} frente a \cifra{0.0485}.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Añadir factores cripto de tamaño y momento a una cartera de acciones y bonos aporta beneficios de diversificación significativos.
+      \item Los inversionistas que toleran más riesgo se benefician más; los conservadores, poco.
+      \item El aprendizaje automático reduce los errores de estimación. A futuro: factores conductuales y macroeconómicos, y regulación con reportes estandarizados.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

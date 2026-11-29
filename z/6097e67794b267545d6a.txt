@@ -1,0 +1,80 @@
+% Póster 29 · Náñez Alonso, Jorge-Vázquez, Echarte Fernández y Sanz-Bas (2024) · Humanities and Social Sciences Communications
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{29}
+\renewcommand{\DatoTituloES}{Los comportamientos de burbuja de Bitcoin: ¿se parecen a otras burbujas financieras del pasado?}
+\renewcommand{\DatoTituloEN}{Bitcoin's bubbly behaviors: does it resemble other financial bubbles of the past?}
+\renewcommand{\DatoAutores}{Sergio Luis Náñez Alonso, Javier Jorge-Vázquez, Miguel Ángel Echarte Fernández y David Sanz-Bas}
+\renewcommand{\DatoRevista}{Humanities and Social Sciences Communications}
+\renewcommand{\DatoVolumen}{11, art. 715}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1057/s41599-024-03220-0}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Náñez Alonso, S. L., Jorge-Vázquez, J., Echarte Fernández, M. Á. y Sanz-Bas, D. (2024). Bitcoin's bubbly behaviors: Does it resemble other financial bubbles of the past? \textit{Humanities and Social Sciences Communications, 11}, 715. https://doi.org/10.1057/s41599-024-03220-0}
+\renewcommand{\DatoFuentesDatos}{Investing.com (Bitcoin y Nasdaq, diarios), Dow Jones (DJIA, mensual), Frehen et al. (2013) (Compañía del Mississippi, de los Mares del Sur y de las Indias Orientales) y Thompson (2006) (tulipanes). Base de 9\,967 registros en el repositorio de la Universidad Católica de Ávila.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Hay consenso en que Bitcoin ha tenido varias burbujas. Sus usuarios pasaron de unos \cifra{5 millones} en 2016 a cerca de \cifra{220 millones} en 2021, y hoy se estiman en \cifra{300 millones}. La literatura apunta a la especulación como su principal motivo de demanda.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Algunos estudios compararon a Bitcoin con una sola burbuja histórica (tulipanes, Mares del Sur o puntocom). Faltaba una comparación amplia con varias burbujas y saber si las medidas que se tomaron entonces servirían hoy.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Identificar a qué burbujas históricas se parecen las burbujas de Bitcoin (2011, 2013, 2017 y 2021) y evaluar si las medidas adoptadas tras ellas reducirían hoy el riesgo para el inversionista.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Tulipanes:} ambas burbujas crecieron con la llegada de productos nuevos: bulbos y \textit{altcoins} (Taskinsoy, 2019).
+      \item \textbf{Mares del Sur:} su evolución se parece estadísticamente a la de Bitcoin (Demmler y Fernández Domínguez, 2021).
+      \item \textbf{Diferencias:} Bitcoin es una tecnología nueva cuyo precio aún busca su valor real (Ncube y Neuhaus, 2023).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Compara muchas burbujas con cinco medidas y publica su base de datos.\par
+    \sub{Limitaciones}
+    Compara desviaciones de precios en monedas distintas (US\$, libras, \textit{livres}), que no son comparables. Cita valores (28.7 frente a 29.8) que no aparecen en su Tabla 2. Rechaza la igualdad de varianzas y concluye que no hay heterocedasticidad. Dice usar el modelo JLS, pero no lo estima.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Muestra  & 6 burbujas de Bitcoin (2011, 2013A, 2013B, 2017, 2021A y 2021B) frente a tulipanes (1634-1637), Mississippi (1719-1720), Mares del Sur (1720), crac de 1929 y puntocom (1997-2001) \\
+      Medidas  & Desviación estándar del precio, tasa de crecimiento anual compuesta (CAGR), índice de burbuja (precio máximo / precio medio) y tamaño de la burbuja (\% del mínimo al máximo) \\
+      Similitud & Correlación de Pearson entre burbujas (SPSS v.28); pruebas de VIF y de Levene \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.80}{Resultados por burbuja: desviación estándar, CAGR, índice de burbuja (BI) y tamaño de la burbuja (\%).}{Fuente: Náñez Alonso et al. (2024), Tabla 2. El artículo solo tiene un esquema metodológico; se reproduce su tabla de resultados. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} el índice de burbuja de Bitcoin 2021A (\cifra{1.76}) se parece al del Mississippi (\cifra{1.66}) y al de los tulipanes (\cifra{1.73}); la burbuja de 2011 subió \cifra{31\,900~\%}.\par}
+  \end{bloque}
+  \BloqueAporte{Explica por qué el precio de BTC tiene subidas y caídas extremas: se comporta como burbuja especulativa. Justifica medir su riesgo con VaR y no tratarlo como un activo estable.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Tulipanes:} 5 de las 6 burbujas de Bitcoin (todas menos 2011) se correlacionan con la de los tulipanes (\cifra{0.370} a \cifra{0.507}); la más fuerte, la de 2017.
+      \item \textbf{Mississippi:} se parece a las de 2013A, 2021A y 2021B (\cifra{0.108} a \cifra{0.805}); la más fuerte, 2021A.
+      \item \textbf{Otras:} 2017 con el DJIA de 1929 (\cifra{0.889}); 2021A y 2021B con el Nasdaq (\cifra{0.775} y \cifra{0.564}).
+      \item \textbf{Duración:} la caída de la primera burbuja de 2021 duró \cifra{85} días y la de los tulipanes, \cifra{87}.
+      \item \textbf{Tamaño:} las burbujas de Bitcoin tienen las mayores subidas del mínimo al máximo.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Las burbujas de Bitcoin se parecen sobre todo a las de los tulipanes y del Mississippi.
+      \item Las medidas del pasado no servirían por su carácter digital y descentralizado; sí se puede regular su uso a través de casas de cambio (como MiCA en la UE) y ETF.
+      \item Limitación: comparar burbujas de épocas muy distintas.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

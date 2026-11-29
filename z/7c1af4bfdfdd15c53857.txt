@@ -1,0 +1,80 @@
+% Póster 33 · Barkai, Hadad, Shushi y Yosef (2024) · Journal of Risk and Financial Management
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{33}
+\renewcommand{\DatoTituloES}{Capturar los riesgos de cola en los criptomercados: un nuevo enfoque de riesgo sistémico}
+\renewcommand{\DatoTituloEN}{Capturing Tail Risks in Cryptomarkets: A New Systemic Risk Approach}
+\renewcommand{\DatoAutores}{Itai Barkai, Elroi Hadad, Tomer Shushi y Rami Yosef}
+\renewcommand{\DatoRevista}{Journal of Risk and Financial Management}
+\renewcommand{\DatoVolumen}{17(9), art. 397}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.3390/jrfm17090397}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Barkai, I., Hadad, E., Shushi, T. y Yosef, R. (2024). Capturing tail risks in cryptomarkets: A new systemic risk approach. \textit{Journal of Risk and Financial Management, 17}(9), 397. https://doi.org/10.3390/jrfm17090397}
+\renewcommand{\DatoFuentesDatos}{CoinMarketCap (consultado el 28 de agosto de 2024): precios de cierre diarios de Bitcoin, Litecoin, Ripple y Stellar, del 5 de agosto de 2014 al 5 de marzo de 2019.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Hay más de \cifra{2\,237} criptomonedas, con un valor cercano a \cifra{2.57 billones de US\$}. Sus retornos son muy volátiles, asimétricos y de colas pesadas, y las criptos se contagian entre sí: una caída fuerte en una suele arrastrar a las demás.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    El VaR no es subaditivo y no capta la cola; el ES es muy sensible a los eventos extremos y puede exagerar el riesgo. Ninguno considera la correlación variable entre criptomonedas, ni siquiera en sus versiones de valores extremos.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Evaluar si el VaR y el ES son adecuados para el mercado cripto y proponer una medida de riesgo «sistémico» que incorpore los períodos de alza y caída y la correlación entre criptos.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{VaR violado:} la alta volatilidad de Bitcoin rompe una y otra vez el VaR (Stavroyiannis, 2018).
+      \item \textbf{Colas pesadas:} con valores extremos, las \textit{altcoins} tienen VaR y ES mayores que Bitcoin (Gkillas y Katsiampa, 2018).
+      \item \textbf{Alzas y caídas:} el método \textit{epsilon drawdown} anticipa caídas de Bitcoin (Gerlach et al., 2019).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Propone una medida nueva, la compara con VaR y ES y reporta error y fallas.\par
+    \sub{Limitaciones}
+    Su modelo falla de \cifra{56} a \cifra{66} veces en 1\,473 días (cerca de 4~\%), muy por encima del 1~\% esperado al 99~\%, y los autores restan peso a ese punto. Llama a estas cuatro «las más grandes» sin incluir a Ethereum. La muestra termina en marzo de 2019, pero la prueba llega a julio de 2019. Cita como próximo el lanzamiento de Libra, proyecto cerrado en 2022.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos diarios de Bitcoin, Litecoin, Ripple y Stellar \\
+      Regímenes & Método \textit{epsilon drawdown} (Johansen y Sornette, 2001): divide la serie en alzas y caídas con un umbral óptimo de los últimos 100 días \\
+      Medida   & ES modificado con cuantil dinámico ($q^-$ = mediana de retornos negativos, $q^+$ = 0.99) y factor de riesgo ponderado por la correlación al cuadrado con las otras criptos \\
+      Prueba   & 1\,473 días: número de fallas y errores medios (SAD y FAD) frente a VaR y ES históricos al 99~\% \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Pronóstico del precio con caída para Litecoin, septiembre de 2017 a marzo de 2018: precio real (negro), modelo sistémico (azul), VaR (naranja) y ES (rojo).}{Fuente: Barkai et al. (2024), Figura 4 (recorte: primer periodo y leyenda). Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} en la burbuja de diciembre de 2017, el ES (rojo) queda muy por debajo del precio real y exagera la caída; la línea azul sigue más de cerca al precio.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Contagio rápido:} tras un evento crítico en una cripto, otra llega a su máximo local casi siempre en menos de un mes y, en la mayoría de los casos, en dos semanas.
+      \item \textbf{Menor error:} en Litecoin, el ES sobreestima la caída en \cifra{8.61} puntos más que el modelo sistémico (SAD de \cifra{0.2050} frente a \cifra{0.1189}) y la subestima en \cifra{3.92} puntos más.
+      \item \textbf{Pero más fallas:} el ES falla de \cifra{11} a \cifra{14} veces y el modelo sistémico, de \cifra{56} a \cifra{66}.
+      \item \textbf{Excepción:} en Stellar, el ES tiene menor FAD (\cifra{0.0367} frente a \cifra{0.0508}).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item VaR y ES son representaciones imperfectas del riesgo cripto.
+      \item El modelo sistémico sirve a quien prioriza un menor margen de error sobre la tasa de fallas.
+      \item Limitaciones: solo cuatro criptos y sin datos de la pandemia.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Clave para el tema 72: compara VaR y ES al 99~\% en criptos y muestra que hay que reportar a la vez las fallas (tipo Kupiec) y el tamaño del error.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

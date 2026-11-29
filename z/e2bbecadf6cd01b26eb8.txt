@@ -1,0 +1,86 @@
+% Póster 04 · Maghyereh y Ziadat (2024) · Financial Innovation
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{04}
+\renewcommand{\DatoTituloES}{Patrón y determinantes de la transmisión del riesgo de cola entre mercados de criptomonedas: evidencia de crisis recientes}
+\renewcommand{\DatoTituloEN}{Pattern and determinants of tail-risk transmission between cryptocurrency markets: new evidence from recent crisis episodes}
+\renewcommand{\DatoAutores}{Aktham Maghyereh y Salem Adel Ziadat}
+\renewcommand{\DatoRevista}{Financial Innovation}
+\renewcommand{\DatoVolumen}{10, art. 77}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1186/s40854-023-00592-1}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Maghyereh, A. y Ziadat, S. A. (2024). Pattern and determinants of tail-risk transmission between cryptocurrency markets: New evidence from recent crisis episodes. \textit{Financial Innovation, 10}, Artículo 77. https://doi.org/10.1186/s40854-023-00592-1}
+\renewcommand{\DatoFuentesDatos}{Thomson Reuters Datastream (precios). Predictores: alternative.me (FGCI), Fed de Filadelfia (ADS), Caldara e Iacoviello (GPR) y policyuncertainty.com (EPU y TEU). Datos y códigos (MATLAB, R y Stata) a solicitud.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Las criptomonedas nacieron tras la crisis de 2008 y en octubre de 2022 el mercado valía \cifra{916.07 mil millones de US\$}. Sus retornos tienen colas más pesadas que los activos tradicionales y suelen moverse juntos, por lo que una caída extrema en una puede contagiar a las demás.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Los estudios previos miden el riesgo con la varianza (GARCH), que es simétrica y subestima los eventos extremos. Faltaba estudiar cómo se transmite el riesgo de cola entre criptomonedas y qué factores permiten predecirlo, con datos que cubran la COVID-19 y la guerra entre Rusia y Ucrania.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    \begin{enumerate}
+      \item Medir la conectividad del riesgo de cola entre seis grandes criptomonedas.
+      \item Determinar si el sentimiento del inversionista, las condiciones económicas y la incertidumbre predicen esa conectividad.
+    \end{enumerate}
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Teoría:} para Engle et al. (1990) los choques pueden quedarse en un mercado («ola de calor») o pasar a otros («lluvia de meteoritos»). Forbes y Rigobon (2002) definen el contagio como un aumento significativo de las correlaciones tras un choque.
+      \item \textbf{¿Quién domina?:} Yi et al. (2018) y Ji et al. (2019) ven a Bitcoin como transmisor neto; Katsiampa et al. (2019) no.
+      \item \textbf{Método:} los GARCH subestiman los eventos extremos (Han et al., 2016).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    El CAViaR no supone ninguna distribución; prueba la predicción dentro y fuera de la muestra y confirma con otros dos métodos.\par
+    \sub{Limitaciones}
+    Solo estudia criptos, sin activos tradicionales; trata a Tether (stablecoin) como una cripto más; rotula a Ethereum como «ETC», sigla que suele usarse para Ethereum Classic.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Cierres diarios de BTC, ETH, Tether, Binance, XRP y Cardano (\cifra{71.02~\%} del mercado cripto) \\
+      Periodo  & 11-09-2017 al 30-09-2022: \cifra{1\,786} observaciones \\
+      Paso 1   & Riesgo de cola de cada cripto con CAViaR de pendiente asimétrica (Engle y Manganelli, 2004) al 1~\% y 5~\% \\
+      Paso 2   & Conectividad TVP-VAR (Antonakakis et al., 2020), 1 rezago y horizonte de 20 pasos \\
+      Paso 3   & Causalidad de Granger variable en el tiempo; regresiones predictivas dentro y fuera de muestra (desde el 1-06-2021) con FGCI, ADS, GPR, EPU y TEU \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.98}{Conectividad total en el tiempo (TCI, \%) del riesgo de cola de las seis criptomonedas, medido con CAViaR al 1~\%.}{Fuente: Maghyereh y Ziadat (2024), Figura 5, panel A (recorte). Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} cerca de \cifra{80~\%} en 2018, más de \cifra{95~\%} en marzo de 2020, caída fuerte en 2021, promedio de \cifra{50~\%} en 2021-2022 y regreso a \cifra{70~\%} en 2022 con la guerra en Ucrania.\par}
+  \end{bloque}
+  \BloqueAporte{Muestra que el VaR de cada cripto no basta: el riesgo extremo se contagia entre ellas, sobre todo en crisis. Respalda medir VaR y CVaR de BTC y ETH y compararlos por periodos.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Conectividad alta:} TCI de \cifra{66.17~\%} (riesgo al 1~\%) y \cifra{65.19~\%} (al 5~\%); más de la mitad del riesgo de cola viene de las otras criptos.
+      \item \textbf{Ethereum domina:} es el mayor transmisor neto (\cifra{8.93} al 1~\%; \cifra{9.84} al 5~\%), seguido de XRP (\cifra{5.03}) y Cardano (\cifra{0.46}).
+      \item \textbf{Receptores netos:} Tether (\cifra{$-$11.38}), Bitcoin (\cifra{$-$1.79}) y Binance (\cifra{$-$1.26}). Bitcoin transmitía antes de 2020 y desde 2021 solo recibe.
+      \item \textbf{Par más unido:} BTC y ETH explican entre sí cerca de \cifra{17~\%} a \cifra{21~\%} de su variación.
+      \item \textbf{Predicción:} los cinco indicadores causan en sentido de Granger al TCI; fuera de muestra, FGCI, ADS, GPR y TEU mejoran el pronóstico a 10, 20 y 30 días (significancia del 1~\%).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item El contagio del riesgo extremo sube en periodos turbulentos (COVID-19 y guerra en Ucrania).
+      \item Ethereum es el principal influyente aunque vale menos que Bitcoin: conviene mucha cautela al combinar BTC y ETH en una cartera.
+      \item Los reguladores pueden usar estos indicadores para anticipar etapas de alto contagio.
+      \item Que el contagio sea predecible es evidencia de ineficiencia del mercado cripto.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

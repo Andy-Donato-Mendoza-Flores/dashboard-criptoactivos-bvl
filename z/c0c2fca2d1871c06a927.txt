@@ -1,0 +1,91 @@
+% Póster 01 · Bossman, Gubareva, Agyei y Vo (2024) · Financial Innovation
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{01}
+\renewcommand{\DatoTituloES}{Cuando más se necesitan, no están: la capacidad de cobertura de las criptomonedas desaparece en mercados bajistas}
+\renewcommand{\DatoTituloEN}{When you need them, they are not there: hedge capacities of cryptocurrencies disappear in downtrend markets}
+\renewcommand{\DatoAutores}{Ahmed Bossman, Mariya Gubareva, Samuel Kwaku Agyei y Xuan Vinh Vo}
+\renewcommand{\DatoRevista}{Financial Innovation}
+\renewcommand{\DatoVolumen}{10, art. 112}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1186/s40854-024-00638-y}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Bossman, A., Gubareva, M., Agyei, S. K. y Vo, X. V. (2024). When you need them, they are not there: Hedge capacities of cryptocurrencies disappear in downtrend markets. \textit{Financial Innovation, 10}, Artículo 112. https://doi.org/10.1186/s40854-024-00638-y}
+\renewcommand{\DatoFuentesDatos}{Bloomberg: S\&P 500, índice de retorno total del Tesoro de EE.\,UU. (ITRROV), BGCI, BTC, ETH y XBTUSD. Coinmetrics: emisiones de stablecoins (USDT, USDT\_ETH y las 8 monedas del índice ABMG). Datos diarios en US\$; los autores los entregan a solicitud.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Las criptomonedas son muy volátiles: según Harvey (2014), Bitcoin es más de ocho veces más volátil que el mercado de acciones. Las \textbf{stablecoins} nacieron como versión estable: su valor está atado a activos seguros (dólar, bonos del Tesoro, papel comercial). Ese respaldo las conecta con el mercado convencional: Kim (2022) halla que un alza de \cifra{330 millones de US\$} en sus emisiones eleva \cifra{11~\%} la emisión de papel comercial del día siguiente.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    No se sabía si, con las stablecoins en el sistema, las criptomonedas siguen cubriendo el riesgo de acciones y bonos cuando los mercados caen, ni cómo se transmiten los choques entre estos cuatro mercados.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Medir los derrames de choques entre mercados digitales y convencionales y probar:
+    \begin{enumerate}
+      \item \textbf{H1:} las criptomonedas están muy conectadas con los activos convencionales y amplifican el riesgo a la baja en crisis.
+      \item \textbf{H2:} las stablecoins reducen el riesgo a la baja en caídas fuertes y enlazan la inversión tradicional con la digital.
+      \item \textbf{H3:} el crecimiento conjunto de las emisiones de stablecoins sirve de cobertura frente a las criptomonedas.
+    \end{enumerate}
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Bitcoin como cobertura:} Bouri et al. (2018, 2020, 2022) y Shahzad et al. (2019) lo evalúan frente a acciones y materias primas.
+      \item \textbf{Stablecoins como refugio:} para Baur y Hoang (2021) son un refugio fuerte para Bitcoin; Wang et al. (2020) muestran que depende de las condiciones del mercado.
+      \item \textbf{Emisiones:} para Kristoufek (2021) siguen a las alzas del mercado cripto.
+      \item \textbf{Vacío:} Gubareva et al. (2023a) estudian a las stablecoins como puente, pero no si la cobertura cripto desaparece en caídas.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Nueve activos de ambos mercados, dos modelos (TVP-VAR y VAR por cuantiles) y tres ventanas móviles con las mismas conclusiones.\par
+    \sub{Limitaciones}
+    Solo mercado de EE.\,UU.; los siete periodos bajistas se identifican a simple vista; de las stablecoins mide emisiones, no precios; datos no públicos.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Diarios, en US\$; Bloomberg y Coinmetrics \\
+      Periodo  & 5 de enero de 2018 al 10 de noviembre de 2022 \\
+      Muestra  & 9 series: S\&P 500; Tesoro de EE.\,UU. (ITRROV); 4 criptos (BTC, ETH, índice BGCI y XBTUSD); emisiones de 3 stablecoins (índice ABMG de 8 monedas, USDT y USDT\_ETH) \\
+      Modelo   & Conectividad TVP-VAR de Antonakakis et al. (2020): ventana móvil de 200 días, 1 rezago, horizonte de 10 días \\
+      Pruebas  & VAR por cuantiles (colas 0.05 a 0.30 y 0.95); ventanas de 150 y 250 días con horizontes de 5 y 20 días \\
+    \end{ficha}
+    \vspace{0.3em}
+    El índice de conectividad total (TCI) indica qué porcentaje de la variación de cada activo se explica por choques de los demás. Además, cada activo se clasifica como \textbf{transmisor} o \textbf{receptor neto} de choques.
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.98}{Conectividad total en el tiempo (TCI, \%) entre acciones, Tesoro, criptomonedas y stablecoins (TVP-VAR, ventana de 200 días, horizonte de 10 días).}{Fuente: Bossman et al. (2024), Figura 5. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} el TCI se mueve entre \cifra{38~\%} y \cifra{78~\%} y sube en las fases de caída. Sus dos mayores picos fueron en enero de 2018 (\cifra{78~\%}) y julio de 2022 (\cifra{74~\%}).\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Conectividad alta:} el TCI promedio es \cifra{53.70~\%}; más de la mitad de la variación de los retornos viene de los otros activos.
+      \item \textbf{Las criptos transmiten choques:} BGCI (\cifra{82.96~\%}), BTC (\cifra{80.68~\%}), XBTUSD (\cifra{78.46~\%}) y ETH (\cifra{74.09~\%}) son los mayores emisores; todas son transmisoras netas.
+      \item \textbf{Receptores netos:} S\&P 500 (\cifra{$-$9.99}), Tesoro (\cifra{$-$6.15}), USDT (\cifra{$-$7.08}) y USDT\_ETH (\cifra{$-$5.18}). El índice ABMG es transmisor neto, pero el menor (\cifra{2.59}).
+      \item \textbf{En las caídas la conexión crece:} el TCI pasa de \cifra{49.47~\%} (cuantil 0.30) a \cifra{56.43~\%} (0.20), \cifra{67.57~\%} (0.10) y \cifra{76.58~\%} (0.05).
+      \item \textbf{Robustez:} con ventanas de 150 y 250 días los papeles de transmisor y receptor no cambian.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item En mercados bajistas las criptomonedas no diversifican: \textbf{amplifican el riesgo a la baja}, y su capacidad de cobertura desaparece.
+      \item Cuando caen las criptos, crece la inversión en stablecoins: los autores llaman a esto \textbf{«huida hacia la cripto-seguridad»} (\textit{flight-to-cryptosafety}).
+      \item Las stablecoins son el vínculo entre los mercados digital y convencional, por su respaldo en activos seguros.
+      \item Los reguladores pueden usar los cambios extremos como señal para regular las emisiones. Como trabajo futuro, proponen estudiar los derrames por frecuencias y probar la «huida» con otros métodos.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Sustenta comparar la conexión de BTC y ETH con la bolsa también en los periodos de caída, no solo en promedio: es justo cuando un inversionista peruano necesitaría la cobertura.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

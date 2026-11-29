@@ -1,0 +1,82 @@
+% Póster 22 · Terraza, Boru İpek y Rounaghi (2024) · Financial Innovation
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{22}
+\renewcommand{\DatoTituloES}{El nexo entre la volatilidad de Bitcoin, el oro y las bolsas de EE.\,UU. durante la pandemia de COVID-19: VAR-DCC-EGARCH y redes neuronales}
+\renewcommand{\DatoTituloEN}{The nexus between the volatility of Bitcoin, gold, and American stock markets during the COVID-19 pandemic: evidence from VAR-DCC-EGARCH and ANN models}
+\renewcommand{\DatoAutores}{Virginie Terraza, Aslı Boru İpek y Mohammad Mahdi Rounaghi}
+\renewcommand{\DatoRevista}{Financial Innovation}
+\renewcommand{\DatoVolumen}{10, art. 22}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1186/s40854-023-00520-3}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Terraza, V., Boru İpek, A. y Rounaghi, M. M. (2024). The nexus between the volatility of Bitcoin, gold, and American stock markets during the COVID-19 pandemic: Evidence from VAR-DCC-EGARCH and ANN models. \textit{Financial Innovation, 10}, 22. https://doi.org/10.1186/s40854-023-00520-3}
+\renewcommand{\DatoFuentesDatos}{Yahoo Finance: precios de cierre diarios de Bitcoin, oro, S\&P 500, Nasdaq y Dow Jones, 2018-2019 (antes de la pandemia) y 2020-2021 (durante). Gráficos de precios: koyfin.com. Minería: índice de Cambridge (CBECI).}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    La COVID-19, declarada pandemia por la OMS el 11 de marzo de 2020, hundió las bolsas y el petróleo. En cambio, Bitcoin pasó de \cifra{7\,149.44~US\$} a fines de 2019 a \cifra{65\,930.54~US\$} a fines de 2021. La minería se trasladó: China bajó de \cifra{73.46~\%} a \cifra{19.14~\%} del \textit{hashrate} y EE.\,UU. subió de \cifra{3.87~\%} a \cifra{37.45~\%}.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    No hay consenso sobre si Bitcoin fue refugio durante la COVID-19, ni sobre si Bitcoin, el oro y las bolsas de EE.\,UU. eran independientes antes de la pandemia y se volvieron interdependientes durante ella.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Comparar la correlación dinámica y la volatilidad de Bitcoin, el oro y tres índices de EE.\,UU. antes y durante la pandemia, y comparar un VAR-DCC-EGARCH con un modelo híbrido con redes neuronales para pronosticar la volatilidad.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Refugio débil:} en la COVID-19 el oro fue refugio débil y Bitcoin, cobertura débil (Bahloul et al., 2021).
+      \item \textbf{Sin refugio:} Bitcoin no protegió por su mayor volatilidad (Chemkha et al., 2021).
+      \item \textbf{Oro mejor:} el oro fue un refugio más sólido que Bitcoin (Shehzad et al., 2021).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Compara dos periodos de igual duración y cinco activos, y prueba no linealidad antes de modelar.\par
+    \sub{Limitaciones}
+    Concluye que Bitcoin diversificó mejor en la pandemia, pero su Tabla 6 muestra que su correlación con las bolsas subió de cerca de \cifra{0.01} a \cifra{0.27-0.36}. Además, un retorno medio diario de \cifra{$-$0.0055} en 2018-2019 implicaría una caída mucho mayor que la que el propio texto describe.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos diarios de Bitcoin, oro, S\&P 500, Nasdaq y Dow Jones \\
+      Periodos & Antes (2018-2019) y durante la pandemia (2020-2021) \\
+      Pruebas previas & Phillips-Perron, no linealidad BDS, Ljung-Box y multiplicador de Lagrange (ARCH) \\
+      Modelo   & VAR(1) para la media; DCC con EGARCH (asimetría) para la correlación dinámica \\
+      Híbrido  & Red neuronal \textit{feed-forward} (Levenberg-Marquardt) alimentada con el VAR-DCC-EGARCH; comparación con MSE, RMSE y MAE \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Correlación condicional dinámica (DCC) entre Bitcoin y el S\&P 500: periodo 1, antes de la pandemia (2018-2019), y periodo 2, durante la pandemia (2020-2021).}{Fuente: Terraza et al. (2024), Figura 7. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} antes de la pandemia la correlación oscila alrededor de cero; durante la pandemia se mantiene entre \cifra{0.2} y \cifra{0.4} y tiene su pico (cerca de \cifra{0.5}) en marzo de 2020.\par}
+  \end{bloque}
+  \BloqueAporte{Respalda el evento A del tema 72 (11-03-2020): la correlación de BTC con las bolsas sube justo en el choque. Sugiere medir el riesgo antes y durante el evento con periodos comparables.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Bitcoin, el más riesgoso:} desviación diaria de \cifra{0.051} en ambos periodos; en la pandemia su peor día fue \cifra{$-$0.4686} y su curtosis subió de \cifra{2.24} a \cifra{16.41}.
+      \item \textbf{Correlación con bolsas:} con el S\&P 500 pasa de \cifra{0.004} a \cifra{0.303} y con el Nasdaq, de \cifra{0.017} a \cifra{0.359}.
+      \item \textbf{Oro aparte:} su correlación con Bitcoin es la más baja (\cifra{0.054} y \cifra{0.028}); los índices entre sí superan \cifra{0.7}.
+      \item \textbf{Persistencia:} $\alpha_{DCC}+\beta_{DCC}$ mayor que \cifra{0.9} en ambos periodos.
+      \item \textbf{Pronóstico:} el modelo con redes neuronales baja el MSE de Bitcoin de \cifra{0.00117} a \cifra{0.000026} (antes) y de \cifra{0.00089} a \cifra{0.000029} (durante).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item En calma, Bitcoin casi no se correlaciona con las bolsas; desde 2020 el vínculo se fortalece, señal de contagio.
+      \item El oro sigue separado de los demás mercados.
+      \item El modelo híbrido pronostica mejor la volatilidad de Bitcoin. Limitación reconocida: la pandemia cubre poco tiempo.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

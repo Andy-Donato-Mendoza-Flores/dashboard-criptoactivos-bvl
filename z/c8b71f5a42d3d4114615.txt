@@ -1,0 +1,83 @@
+% Póster 24 · Kukacka y Kristoufek (2023) · Financial Innovation
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{24}
+\renewcommand{\DatoTituloES}{Componentes fundamentales y especulativos de la dinámica de precios de las criptomonedas}
+\renewcommand{\DatoTituloEN}{Fundamental and speculative components of the cryptocurrency pricing dynamics}
+\renewcommand{\DatoAutores}{Jiri Kukacka y Ladislav Kristoufek}
+\renewcommand{\DatoRevista}{Financial Innovation}
+\renewcommand{\DatoVolumen}{9, art. 61}
+\renewcommand{\DatoAnio}{2023}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1186/s40854-023-00465-7}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Kukacka, J. y Kristoufek, L. (2023). Fundamental and speculative components of the cryptocurrency pricing dynamics. \textit{Financial Innovation, 9}, 61. https://doi.org/10.1186/s40854-023-00465-7}
+\renewcommand{\DatoFuentesDatos}{CoinMarketCap (precios y volumen), Coin Metrics (actividad en la cadena), Google Trends, Wikipedia (visitas) y Yahoo Finance (S\&P 500, VIX y USD/EUR), consultados el 10 de agosto de 2022. Datos y código en R en GitHub (jirikukacka).}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    La capitalización del mercado cripto pasó de \cifra{1 mil millones de US\$} en 2013 a casi \cifra{3 billones} en 2021, y en 2022 osciló entre 1 y 2 billones. Se cree que sus precios dependen sobre todo de la especulación y de burbujas que estallan, y que los fundamentos pesan poco.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Los estudios analizan por separado los fundamentos, la especulación y las burbujas. Faltaba un modelo que los uniera y que comparara criptos de distinto tipo, no solo Bitcoin.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Explicar la dinámica de precios de Bitcoin, Ethereum, Litecoin, XRP y Dogecoin con el modelo de catástrofe en cúspide, que une un lado fundamental, uno especulativo y la posibilidad de colapsos bruscos.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Fundamentos y atención:} ambos mueven el precio de Bitcoin (Kristoufek, 2015).
+      \item \textbf{Costo de producción:} el costo marginal de minar explica el precio de Bitcoin (Hayes, 2019).
+      \item \textbf{Clasificación:} Bitcoin es más un producto tecnológico que una moneda o un valor (White et al., 2020).
+      \item \textbf{Crisis bursátiles:} la cúspide explica el colapso de 1987, no el de 2001 (Barunik y Vosvrda, 2009).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Publica datos y código, compara contra modelos lineal y logístico, y explica cada resultado con el protocolo de cada cripto.\par
+    \sub{Limitaciones}
+    Dice cubrir «más de siete años», pero enero de 2016 a enero de 2022 son seis. Retiene la comisión de ETH con p~=~0.1004, por encima de su propio umbral del 10~\%. Atribuye el VIX al lado fundamental cuando lo modeló como especulativo. Varios coeficientes valen exactamente $-$4.999, posible límite del optimizador, sin comentarlo.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & 2\,221 retornos diarios estandarizados por su volatilidad (Garman-Klass), de enero de 2016 a enero de 2022 \\
+      Modelo   & Catástrofe en cúspide estocástica en dos pasos (Barunik y Kukacka, 2015), máxima verosimilitud con el paquete \texttt{cusp} de R \\
+      Fundamental & Direcciones activas, comisiones, \textit{hashrate}, inflación, velocidad, S\&P 500 y USD/EUR \\
+      Especulativo & VIX, volumen en casas de cambio, razón de volumen, búsquedas en Google y visitas en Wikipedia \\
+      Validación & Eliminación paso a paso (10~\%); comparación con modelos lineal y logístico (verosimilitud, AIC y BIC) \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.74}{Superficie de equilibrio del modelo de catástrofe en cúspide y ciclo del mercado: $\alpha$ = demanda de los inversionistas fundamentales; $\beta$ = proporción de especuladores; $y$ = retorno estandarizado.}{Fuente: Kukacka y Kristoufek (2023), Figura 1 (ilustrativa). Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} cuando crece la proporción de especuladores, el mercado entra en la región de bifurcación; allí un cambio pequeño provoca un salto brusco del mercado alcista al bajista (flecha roja: colapso).\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{La cúspide gana en 4 de 5 criptos:} para Bitcoin, BIC de \cifra{6\,303.5} frente a \cifra{6\,824.1} del logístico y \cifra{6\,864.7} del lineal. Excepción: Dogecoin, donde gana el logístico (\cifra{5\,768.8}).
+      \item \textbf{Bitcoin tiene los fundamentos más sólidos:} 4 de 7 variables significativas; la comisión es la principal (\cifra{0.198}).
+      \item \textbf{S\&P 500} influye en BTC (\cifra{0.147}), LTC (\cifra{0.197}), ETH (\cifra{0.190}) y sobre todo XRP (\cifra{0.285}); no en DOGE.
+      \item \textbf{Especulación:} la mueven la atención en Google, el volumen en casas de cambio y el VIX.
+      \item \textit{Hashrate}, inflación y USD/EUR no son significativos en ninguna cripto.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Los precios cripto surgen de la interacción entre fundamentos y especulación, con episodios de colapso.
+      \item El mercado cripto no está separado de las bolsas.
+      \item Mantener «a medio plazo» es la peor estrategia. A futuro: innovaciones de colas pesadas.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Explica por qué los retornos de BTC tienen saltos y colas pesadas: los colapsos surgen de la propia dinámica especulativa. También muestra que el S\&P 500 y el VIX influyen en BTC.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

@@ -1,0 +1,82 @@
+% Póster 17 · Kuang (2025) · Humanities and Social Sciences Communications
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{17}
+\renewcommand{\DatoTituloES}{Carteras cripto más verdes: el potencial de diversificación y de refugio de las criptomonedas limpias}
+\renewcommand{\DatoTituloEN}{Greening crypto portfolios: the diversification and safe haven potential of clean cryptocurrencies}
+\renewcommand{\DatoAutores}{Wei Kuang}
+\renewcommand{\DatoRevista}{Humanities and Social Sciences Communications}
+\renewcommand{\DatoVolumen}{12, art. 850}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1057/s41599-025-04910-z}
+\renewcommand{\DatoLicencia}{CC BY-NC-ND 4.0}
+\renewcommand{\DatoReferencia}{Kuang, W. (2025). Greening crypto portfolios: The diversification and safe haven potential of clean cryptocurrencies. \textit{Humanities and Social Sciences Communications, 12}, 850. https://doi.org/10.1057/s41599-025-04910-z}
+\renewcommand{\DatoFuentesDatos}{Coincodex: índices diarios en dólares de 5 criptos «sucias» (BTC, ETH, BCH, ETC y LTC) y 5 «limpias» (ADA, XRP, MIOTA, XLM y NANO), del 2 de enero de 2018 al 8 de mayo de 2023. Cálculos en R (fPortfolio).}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    En 2024 se negociaban más de \cifra{20\,200} criptomonedas, con una capitalización superior a \cifra{2 billones de US\$}. Bitcoin consume cerca de \cifra{204.5 TWh} al año y Ethereum, \cifra{92.69 TWh}. Como respuesta surgieron las criptos «limpias», con mecanismos de bajo consumo como la prueba de participación (\textit{Proof-of-Stake}).
+  \end{bloque}
+  \begin{bloque}{Problema}
+    No se sabía si las criptos limpias diversifican, cubren o sirven de refugio frente a las criptos «sucias» (de alto consumo energético). Los estudios previos miran la diversificación con acciones, no dentro del propio mercado cripto.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Evaluar si añadir criptos limpias a una cartera de criptos sucias diversifica, reduce el riesgo de cola (CVaR) y mejora el retorno ajustado por riesgo.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Iguales:} limpias y sucias se mueven igual ante índices de incertidumbre cripto (Haq y Bouri, 2022).
+      \item \textbf{Sin refugio:} las criptos verdes diversifican, pero no cubren ni sirven de refugio (Husain et al., 2023).
+      \item \textbf{Menos integradas:} las limpias están menos ligadas al sistema financiero (Duan et al., 2023).
+      \item \textbf{Baja correlación} con BTC y ETH, salvo en alta volatilidad (Pham et al., 2022).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Combina pruebas de refugio, CVaR con cuatro momentos y cuatro estrategias de cartera fuera de muestra, con varias pruebas de robustez.\par
+    \sub{Limitaciones}
+    Define la razón de riesgo de dos formas opuestas (mayor que 1 = menos riesgo en el texto; menor que 1 = menos riesgo en las figuras). Además, la Tabla 4 da como periodo «2019, 2014 a 2022» y los subperiodos figuran como «2019, 2010, 2011 y 2022».
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos diarios de 10 criptos: \cifra{1\,345} observaciones (enero de 2018 a mayo de 2023) \\
+      Refugio  & Correlación dinámica DCC-GARCH regresada sobre caídas extremas de la cripto sucia (cuantiles 10~\%, 5~\% y 1~\%), según Baur y McDermott (2010) \\
+      Riesgo de cola & CVaR modificado (Cornish-Fisher, cuatro momentos) al 95~\% y 99~\%; razón CVaR mixta / CVaR sucia \\
+      Carteras & Mínima varianza (con y sin ventas en corto), media-varianza y tangente; ventana móvil de 250 días y rebalanceo diario; evaluación fuera de muestra desde enero de 2019 \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.74}{Razón de riesgo relativo (CVaR modificado al 95~\% y al 99~\%) de carteras de BTC, ETH y BCH al aumentar el peso de cada cripto limpia de 0 a 1. Debajo de 1: menos riesgo de cola que la cripto sucia sola.}{Fuente: Kuang (2025), Figura 3, sin modificaciones. Licencia CC BY-NC-ND 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} todas las curvas tienen forma de U: el riesgo baja hasta un peso óptimo (de cerca de 25~\% a más de 35~\%, según la cripto) y luego vuelve a subir. ADA y MIOTA (círculos) reducen más el riesgo; NANO, menos.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Mucha co-movilidad:} limpias y sucias tienen una correlación de cerca del \cifra{70~\%}; la correlación dinámica supera \cifra{0.9} y solo a veces es negativa (ETH-ADA: \cifra{$-$0.22} en 2018).
+      \item \textbf{Diversifican, pero no cubren:} todas las constantes $c_0$ son positivas y significativas; en caídas extremas (5~\% y 1~\%) las limpias actúan como refugio débil o fuerte según el par.
+      \item \textbf{Peso óptimo:} unos \cifra{25~\%} en NANO y más de \cifra{35~\%} en ADA y MIOTA.
+      \item \textbf{Fuera de muestra}, el CVaR99 baja con las limpias: de \cifra{0.507} a \cifra{0.432} (mínima varianza) y de \cifra{0.456} a \cifra{0.350} (con ventas en corto).
+      \item \textbf{Pero rinde menos:} el retorno baja en todas las estrategias (media-varianza: de \cifra{0.138} a \cifra{0.007}) y el ratio de Sharpe cae en las cinco (mínima varianza: de \cifra{0.357} a \cifra{0.306}).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Las criptos limpias son un refugio débil: reducen el riesgo de cola, pero no mejoran retornos ni Sharpe.
+      \item En la COVID-19 no redujeron las caídas de la cartera.
+      \item Sirven a quien busca controlar el riesgo y metas ASG. A futuro: cópulas y CVaR de alta frecuencia.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Muestra que el riesgo de una cartera cripto se debe medir en la cola (CVaR al 95~\% y 99~\%), no solo con la desviación estándar, y que la diversificación entre criptos es limitada en las crisis.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

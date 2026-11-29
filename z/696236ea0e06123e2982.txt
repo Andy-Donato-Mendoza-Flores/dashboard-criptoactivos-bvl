@@ -1,0 +1,81 @@
+% Póster 27 · He, Li, Wang y Shah (2024) · Humanities and Social Sciences Communications
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{27}
+\renewcommand{\DatoTituloES}{¿Son las criptomonedas una herramienta de cobertura ante la incertidumbre de política económica? Una investigación empírica}
+\renewcommand{\DatoTituloEN}{Is cryptocurrency a hedging tool during economic policy uncertainty? An empirical investigation}
+\renewcommand{\DatoAutores}{Chengying He, Yong Li, Tianqi Wang y Salman Ali Shah}
+\renewcommand{\DatoRevista}{Humanities and Social Sciences Communications}
+\renewcommand{\DatoVolumen}{11, art. 73}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1057/s41599-023-02532-x}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{He, C., Li, Y., Wang, T. y Shah, S. A. (2024). Is cryptocurrency a hedging tool during economic policy uncertainty? An empirical investigation. \textit{Humanities and Social Sciences Communications, 11}, 73. https://doi.org/10.1057/s41599-023-02532-x}
+\renewcommand{\DatoFuentesDatos}{CoinDesk: retornos mensuales de Bitcoin, Ethereum y Tether. policyuncertainty.com: índice de incertidumbre de política económica (EPU) global, de EE.\,UU. y de China. Oro como alternativa. Enero de 2021 a abril de 2023.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    La incertidumbre de política económica (índice EPU de Baker et al., 2016) creció con la guerra comercial China-EE.\,UU., la COVID-19 y el conflicto Rusia-Ucrania. Las decisiones de gobierno mueven a Bitcoin: cuando China reafirmó la prohibición de las criptos (24-09-2021), Bitcoin cayó \cifra{5.5~\%} al día siguiente.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Los estudios sobre Bitcoin y la incertidumbre dan resultados opuestos (unos lo ven como cobertura y otros no) y casi no miran a otras criptos, ni al periodo posterior a la COVID-19, ni el efecto asimétrico de la incertidumbre.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Examinar si Bitcoin, Ethereum y Tether cubren frente a la incertidumbre de política económica global, de EE.\,UU. y de China, a corto y largo plazo.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{EPU predice a Bitcoin:} relación negativa en promedio, pero positiva en los cuantiles altos (Demir et al., 2018).
+      \item \textbf{Por país:} la incertidumbre dañó a Bitcoin en EE.\,UU. y Japón (Shaikh, 2020).
+      \item \textbf{China:} su EPU tuvo un efecto favorable sobre Bitcoin (Chen et al., 2021).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Combina regresión cuantílica, Granger y NARDL, y separa EE.\,UU. y China.\par
+    \sub{Limitaciones}
+    Usa datos mensuales: solo \cifra{24} a \cifra{28} observaciones (22 en Granger), muy pocas para estos métodos. Las estrellas no cuadran con los errores (Tabla 8: ETH no es significativo, aunque el texto dice que lo es). Se presenta como el primero sobre EPU y criptos pese a citar a Demir et al. (2018).
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos mensuales de BTC, ETH y Tether, EPU global, oro y tasa de interés; enero de 2021 a abril de 2023 \\
+      Modelos  & Regresión cuantílica (cuantiles 0.10 a 0.90), causalidad de Granger y ARDL no lineal (NARDL) para efectos asimétricos \\
+      Robustez & Oro como alternativa, índice cripto por componentes principales y EPU de EE.\,UU. y de China \\
+      Pruebas  & Raíz unitaria, igualdad de pendientes y simetría de cuantiles \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.80}{Regresión cuantílica del efecto del EPU global sobre los retornos de BTC, ETH y Tether (errores estándar entre paréntesis).}{Fuente: He et al. (2024), Tabla 5. El artículo solo tiene mapas de minería; se reproduce su tabla principal. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} los coeficientes son muy pequeños y cambian de signo de un cuantil a otro; la mayoría no es significativa.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Corto plazo, poco efecto:} el EPU global casi no afecta a las criptos; en Bitcoin el efecto es positivo en cuantiles bajos y negativo en los altos (\cifra{$-$0.00234} en el 0.90).
+      \item \textbf{Granger:} el EPU causa a ETH (p~=~\cifra{0.031}) y ETH causa al EPU (p~=~\cifra{0.012}).
+      \item \textbf{Por país:} el EPU de China tiene efecto negativo y no significativo; el de EE.\,UU. se parece al global.
+      \item \textbf{Largo plazo (NARDL):} el aumento del EPU reduce el retorno de Bitcoin (\cifra{$-$5.34}); Tether reacciona en positivo (\cifra{0.86}).
+      \item \textbf{Asimetría:} la caída del EPU pesa más que su aumento.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Bitcoin y Ethereum sirven de cobertura a corto plazo, pero no a largo plazo.
+      \item Tether se comporta como refugio por estar atado al dólar.
+      \item Ninguna cripto cubre siempre: hacen falta reglas claras y cooperación entre reguladores y mercado.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Advierte que la relación de BTC con la incertidumbre cambia según el cuantil y el plazo. Lección para el tema 72: con muestras pequeñas (datos mensuales) los resultados son frágiles; conviene usar datos diarios.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

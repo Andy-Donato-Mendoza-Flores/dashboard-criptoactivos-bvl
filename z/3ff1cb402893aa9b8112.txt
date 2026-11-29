@@ -1,0 +1,82 @@
+% Póster 35 · Alsulami y Raza (2025) · International Journal of Financial Studies
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{35}
+\renewcommand{\DatoTituloES}{Efecto de los mercados financieros en la volatilidad de las criptomonedas: antes y después del colapso de FTX en EE.\,UU. y Japón}
+\renewcommand{\DatoTituloEN}{Financial Markets Effect on Cryptocurrency Volatility: Pre- and Post-Future Exchanges Collapse Period in USA and Japan}
+\renewcommand{\DatoAutores}{Faizah Alsulami y Ali Raza}
+\renewcommand{\DatoRevista}{International Journal of Financial Studies}
+\renewcommand{\DatoVolumen}{13(1), art. 24}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.3390/ijfs13010024}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Alsulami, F. y Raza, A. (2025). Financial markets effect on cryptocurrency volatility: Pre- and post-future exchanges collapse period in USA and Japan. \textit{International Journal of Financial Studies, 13}(1), 24. https://doi.org/10.3390/ijfs13010024}
+\renewcommand{\DatoFuentesDatos}{CoinMarketCap (Bitcoin y Ethereum), Yahoo Finance e Investing.com (NASDAQ, S\&P 500, Russell 2000, Nikkei 225, MSCI mundial, EUR/USD y GBP/USD). Datos semanales del 1 de enero de 2020 al 31 de diciembre de 2024. Los autores entregan los datos solo a pedido.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    En noviembre de 2022 quebró FTX, uno de los mayores \textit{exchanges} cripto, por controles de riesgo deficientes y fraude; su fundador fue arrestado. Bitcoin y Ethereum cayeron con fuerza y bajó la confianza en el mercado cripto.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    La mayoría de estudios usa modelos lineales, que suponen que el mercado cripto reacciona igual a las subidas que a las caídas de las bolsas y de las monedas.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Medir cómo afectan las bolsas de EE.\,UU. y Japón, el MSCI mundial y las monedas (euro y libra) a los precios de Bitcoin y Ethereum, antes y después del colapso de FTX, y si los efectos son simétricos o asimétricos.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Cobertura:} Bitcoin cubre frente al FTSE y a las acciones de EE.\,UU. (Dyhrberg, 2016).
+      \item \textbf{Sin vínculo:} no hay relación significativa entre Bitcoin y otros activos (Ji et al., 2018).
+      \item \textbf{NARDL en India:} a largo plazo, el precio cripto no afecta a la bolsa (Kumar et al., 2022).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Separa choques positivos y negativos e incluye el evento FTX.\par
+    \sub{Limitaciones}
+    Su prueba de límites da F de \cifra{2.406} (BTC) y \cifra{0.419} (ETH), bajo los valores críticos al 1~\% (3.25 y 3.592), pero declara cointegración al 1~\%. Sus pruebas dan p~=~0.000 en heterocedasticidad, autocorrelación y Ramsey, y aun así dice que no hay problemas. Hay asteriscos que no cuadran con la t (0.679* con t~=~1.318). Llama «volatilidad» al logaritmo del precio, con $R^2$ de 0.98 en niveles. Dice que las criptos se correlacionan poco con las bolsas, aunque su Figura 4 muestra de 0.81 a 0.92. Deja en el texto la frase «si necesita un análisis detallado\dots, infórmenos».
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Precios semanales en logaritmo, 2020-2024 \\
+      Variables & Bitcoin y Ethereum (dependientes); NASDAQ, S\&P 500, Russell 2000, Nikkei 225, MSCI, EUR/USD, GBP/USD y variable ficticia FTX \\
+      Pruebas  & ADF, Phillips-Perron, Zivot-Andrews y ARDL \textit{bootstrap} \\
+      Modelos  & ARDL (efectos simétricos) y NARDL (choques positivos y negativos) \\
+      Estabilidad & CUSUMQ \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.86}{Matriz de correlación entre Bitcoin, Ethereum, índices bursátiles y tipos de cambio.}{Fuente: Alsulami y Raza (2025), Figura 4. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} en niveles, Bitcoin se mueve casi igual que el NASDAQ (\cifra{0.92}) y el MSCI (\cifra{0.90}); con el euro, la correlación es casi nula (\cifra{0.01}).\par}
+  \end{bloque}
+  \BloqueAporte{Incluye el colapso de FTX (evento B del tema 72) y sugiere que Bitcoin reacciona más a las caídas del NASDAQ que a sus alzas; por sus fallas estadísticas, sirve como referencia y no como evidencia.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{ARDL, corto plazo:} el NASDAQ empuja a Bitcoin (\cifra{0.679}) y a Ethereum (\cifra{0.2543}); el S\&P 500, a Ethereum (\cifra{0.962}).
+      \item \textbf{ARDL, largo plazo:} S\&P 500 con Ethereum \cifra{0.774} y Bitcoin \cifra{0.694}; Nikkei, euro y libra con signo negativo; el MSCI no es significativo.
+      \item \textbf{FTX:} efecto positivo de \cifra{0.179} en Bitcoin y \cifra{0.133} en Ethereum; $R^2$ de \cifra{0.98} y \cifra{0.96}.
+      \item \textbf{NARDL:} una subida del NASDAQ mueve a Bitcoin \cifra{0.258}; una caída, \cifra{0.327}.
+      \item \textbf{Choque negativo de FTX:} \cifra{0.863} en Bitcoin y solo \cifra{0.088} en Ethereum.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Las bolsas de EE.\,UU. tienen efectos positivos y las de Japón y las monedas, negativos, sobre las criptos.
+      \item Los efectos son asimétricos: las criptos se integran a las bolsas y no actúan como refugio.
+      \item Recomiendan más supervisión de plataformas como FTX y pruebas de estrés con volatilidad cripto.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

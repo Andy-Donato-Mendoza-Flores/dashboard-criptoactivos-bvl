@@ -1,0 +1,82 @@
+% Póster 31 · Colombage, Jayawardhana y Oatley (2025) · Journal of Risk and Financial Management
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{31}
+\renewcommand{\DatoTituloES}{El estrés financiero global y su transmisión a los mercados de criptomonedas: un enfoque de cointegración y causalidad}
+\renewcommand{\DatoTituloEN}{Global Financial Stress and Its Transmission to Cryptocurrency Markets: A Cointegration and Causality Approach}
+\renewcommand{\DatoAutores}{Sisira Colombage, Asanga Jayawardhana y Giles Oatley}
+\renewcommand{\DatoRevista}{Journal of Risk and Financial Management}
+\renewcommand{\DatoVolumen}{18(10), art. 532}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.3390/jrfm18100532}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Colombage, S., Jayawardhana, A. y Oatley, G. (2025). Global financial stress and its transmission to cryptocurrency markets: A cointegration and causality approach. \textit{Journal of Risk and Financial Management, 18}(10), 532. https://doi.org/10.3390/jrfm18100532}
+\renewcommand{\DatoFuentesDatos}{Índice Bloomberg Galaxy Crypto (BGCI, 10 criptos principales), bolsas (Nasdaq, Euronext 100, S\&P/ASX 200, SSE y Nikkei 225), índice de bonos Bloomberg Barclays, índice de estrés OFR-FSI (Tesoro de EE.\,UU.), VIX, VVIX, VSTOXX, VVSTOXX, MOVE, oro, petróleo y cobre. Datos diarios del 1 de enero de 2017 al 31 de enero de 2025.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Las criptomonedas, antes vistas como separadas de las finanzas tradicionales, responden cada vez más a los choques macrofinancieros. Las billeteras cripto activas pasaron de \cifra{10 millones} (2016) a \cifra{106 millones} (2025), y la correlación del S\&P 500 con Bitcoin, que un estudio estimó en \cifra{0.36}, llegó a \cifra{0.68} en un reporte de 2021.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    No hay consenso sobre cuánto influye el estrés financiero global en las criptos ni sobre si siguen diversificando en las crisis, y pocos estudios consideran a la vez bolsas, bonos, índices de volatilidad y materias primas.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Analizar la relación de largo plazo y la causalidad entre el estrés financiero global y el mercado cripto, y su comportamiento en regímenes normales y de estrés.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Entre oro y acciones:} Bitcoin se comporta como uno u otro según el escenario (Dyhrberg, 2016).
+      \item \textbf{COVID-19:} su correlación con las bolsas subió al inicio de la crisis (Al-Nassar et al., 2023).
+      \item \textbf{Refugio inestable:} Bitcoin puede ser refugio en alta incertidumbre, pero no de forma constante (Baugi y Zhang, 2024).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Usa muchos índices de estrés y considera quiebres (COVID-19 y FTX).\par
+    \sub{Limitaciones}
+    Las Tablas 6 y 7 dicen que la causalidad es unidireccional y la 8, bidireccional, con los mismos $\chi^2$. Aplica cointegración a retornos estacionarios y declara cointegración con el S\&P/ASX 200 y los bonos aunque su F (4.08 y 3.95) queda bajo la cota superior, en la zona no concluyente. La probabilidad 0.76 de pasar de normal a estrés contradice que el modelo esté «casi siempre» en normal. Cita correlaciones de Bitcoin en la crisis de 2008, cuando Bitcoin aún no existía.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & 2\,921 observaciones diarias, 2017-2025 \\
+      Pruebas  & ADF, Phillips-Perron y quiebres de Gregory-Hansen \\
+      Largo plazo & Prueba de límites ARDL con corrección de errores \\
+      Causalidad & Toda-Yamamoto (Granger) \\
+      Regímenes & Markov de dos estados (normal y estrés) con transición según el OFR-FSI \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.90}{Coeficientes del modelo de cambio de régimen de Markov en régimen normal y de estrés, y probabilidades de transición.}{Fuente: Colombage et al. (2025), Tabla 9. El artículo no tiene figuras; se reproduce su tabla principal. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} en estrés, todos los coeficientes de los índices de volatilidad se multiplican (OFR-FSI de \cifra{0.15} a \cifra{0.50}; VIX de \cifra{0.10} a \cifra{0.42}): el contagio se intensifica en las crisis.\par}
+  \end{bloque}
+  \BloqueAporte{Confirma que el estrés de los mercados tradicionales se transmite a las criptos y se intensifica en las crisis; para el tema 72, el VaR de BTC debe estimarse por separado en periodos normales y de estrés.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Volatilidad:} el BGCI tiene un retorno medio diario de \cifra{0.15~\%} y una desviación de \cifra{4.5~\%} (Nasdaq: \cifra{0.08~\%} y \cifra{2.1~\%}).
+      \item \textbf{Quiebres:} marzo de 2020 (COVID-19) y noviembre de 2022 (FTX).
+      \item \textbf{Cointegración:} el BGCI se relaciona a largo plazo con los índices de estrés y las materias primas (F de \cifra{4.68} a \cifra{6.92}); según los autores, también con el S\&P/ASX 200 y los bonos; no con el Nasdaq (F~=~\cifra{2.88}).
+      \item \textbf{Causalidad:} el estrés y la volatilidad causan al BGCI (OFR-FSI: $\chi^2$~=~\cifra{6.21}; MOVE: \cifra{8.00}); el BGCI no causa al estrés al 5~\% (p~=~\cifra{0.08}).
+      \item \textbf{Oro:} relación en ambas direcciones con el BGCI, refugio condicional.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Las criptos están integradas al sistema financiero y reciben su estrés.
+      \item Incluir materias primas, sobre todo oro, atenúa la transmisión del estrés.
+      \item Limitaciones: datos diarios agregados y sin variables macro.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

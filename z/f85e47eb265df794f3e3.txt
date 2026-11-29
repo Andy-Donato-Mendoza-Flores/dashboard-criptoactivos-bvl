@@ -1,0 +1,81 @@
+% Póster 30 · Al-Mansouri, Aysan y Nagayev (2025) · Journal of Risk and Financial Management
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{30}
+\renewcommand{\DatoTituloES}{Más allá del ruido: una mirada mesurada a la viabilidad de Bitcoin como dinero}
+\renewcommand{\DatoTituloEN}{Beyond the Buzz: A Measured Look at Bitcoin's Viability as Money}
+\renewcommand{\DatoAutores}{Essa Hamad Al-Mansouri, Ahmet Faruk Aysan y Ruslan Nagayev}
+\renewcommand{\DatoRevista}{Journal of Risk and Financial Management}
+\renewcommand{\DatoVolumen}{18(1), art. 39}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.3390/jrfm18010039}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Al-Mansouri, E. H., Aysan, A. F. y Nagayev, R. (2025). Beyond the buzz: A measured look at Bitcoin's viability as money. \textit{Journal of Risk and Financial Management, 18}(1), 39. https://doi.org/10.3390/jrfm18010039}
+\renewcommand{\DatoFuentesDatos}{Thomson Reuters DataStream (Bitcoin, Ether, Brent, S\&P 500, SOFR e índice del dólar), S\&P Global (GSCI, Dow Jones Global e Islámico) y World Gold Council (oro). Datos diarios del 13 de agosto de 2015 al 29 de junio de 2024.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Nakamoto (2008) pensó Bitcoin como efectivo electrónico entre pares. El debate es si cumple las tres funciones del dinero (medio de cambio, unidad de cuenta y depósito de valor). Unos estimaron su valor fundamental en cero (Cheah y Fry, 2015), y El Salvador lo adoptó como moneda de curso legal en 2021.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Se suele decir que la volatilidad de Bitcoin le impide ser dinero, pero no se sabía qué parte de su riesgo responde a factores sistemáticos (bolsas, materias primas, dólar, tasas) y qué parte es propia.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Evaluar la viabilidad de Bitcoin como dinero, sobre todo como depósito de valor, midiendo cuánto de su riesgo se explica por factores sistemáticos y si esa relación crece en el tiempo.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Entre oro y dólar:} Bitcoin se ubica entre ambos (Dyhrberg, 2016a).
+      \item \textbf{Inflación:} cubre la inflación, pero no es refugio (Choi y Shin, 2022).
+      \item \textbf{Islámicos:} Bitcoin y el índice islámico mundial se mueven juntos tras la COVID-19 (Disli et al., 2021).
+      \item \textbf{Bolsas:} reacciona más a las bolsas desarrolladas (Jia et al., 2024).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Usa nueve años de datos, muchos factores de riesgo y cuatro técnicas de ondículas, con control de terceros factores.\par
+    \sub{Limitaciones}
+    Concluye que, si el riesgo de Bitcoin es más sistemático, es «más diversificable»; según el CAPM que cita, ocurre lo contrario. La coherencia no mide qué parte de la varianza es sistemática. La numeración de hipótesis no coincide con las preguntas, y llama al SOFR tasa «libre de interés».
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos diarios ($\times$100) de Bitcoin, materias primas (GSCI), oro, Brent, bolsas global, islámica y S\&P 500, Ether, índice del dólar y SOFR \\
+      Volatilidad & Retornos estandarizados, GARCH(1,1) y transformada de ondículas (Morlet) \\
+      Coherencia & Bivariada (WTC), múltiple (MWC) y parcial (PWC), con significancia por Monte Carlo al 5~\% \\
+      Horizontes & Corto (hasta 30 días), medio (30-180) y largo plazo (más de 180) \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Coherencia de ondículas entre Bitcoin y el S\&P 500, 2015-2024. Rojo: coherencia alta; contorno negro: significativo al 5~\%; flechas a la derecha: se mueven en la misma dirección.}{Fuente: Al-Mansouri et al. (2025), Figura 7. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} antes de 2019 casi todo es azul; desde la COVID-19 aparecen zonas rojas grandes en horizontes de 16 a 128 días y vuelven con fuerza en 2022: BTC se integra a la bolsa.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Volatilidad:} retorno medio diario de \cifra{0.234~\%} y desviación de \cifra{4.185~\%} (S\&P 500: \cifra{0.042~\%} y \cifra{1.131~\%}); curtosis en exceso de \cifra{5.059}.
+      \item \textbf{Correlación:} BTC-ETH \cifra{0.56}; moderada con las bolsas; el dólar se correlaciona en negativo con casi todo (oro: \cifra{$-$0.37}).
+      \item \textbf{Coherencia creciente} con materias primas, oro, petróleo y bolsas, sobre todo desde 2019-2020 y en la COVID-19.
+      \item \textbf{Combinaciones y controles:} la coherencia es alta con combinaciones de factores y persiste al controlar un tercer factor.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Buena parte del riesgo de Bitcoin es sistemática y su integración con los mercados crece.
+      \item Su volatilidad no impide por sí sola que funcione como dinero; la regulación debe considerar esa integración.
+      \item Limitación: no estudia monedas nacionales ni el riesgo propio en detalle.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Sustenta que el riesgo de BTC está cada vez más ligado a la bolsa. Para el tema 72: medir la parte sistemática (beta frente a un índice) además del VaR de BTC.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

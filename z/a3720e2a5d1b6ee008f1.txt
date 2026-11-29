@@ -1,0 +1,83 @@
+% Póster 11 · Iqbal, Zahid y Koutmos (2023) · Risks
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{11}
+\renewcommand{\DatoTituloES}{El comercio de criptomonedas y el riesgo a la baja}
+\renewcommand{\DatoTituloEN}{Cryptocurrency Trading and Downside Risk}
+\renewcommand{\DatoAutores}{Farhat Iqbal, Mamoona Zahid y Dimitrios Koutmos}
+\renewcommand{\DatoRevista}{Risks}
+\renewcommand{\DatoVolumen}{11(7), art. 122}
+\renewcommand{\DatoAnio}{2023}
+\renewcommand{\DatoCuartil}{Q1 (CiteScore)}
+\renewcommand{\DatoDOI}{10.3390/risks11070122}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Iqbal, F., Zahid, M. y Koutmos, D. (2023). Cryptocurrency trading and downside risk. \textit{Risks, 11}(7), 122. https://doi.org/10.3390/risks11070122}
+\renewcommand{\DatoFuentesDatos}{CoinMarketCap (consultado el 10 de enero de 2022): precios de cierre diarios de Bitcoin, Ethereum, Ripple, Stellar y Litecoin. Cálculos en R 3.5.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Las criptomonedas son una nueva clase de activo y su volatilidad es mucho mayor que la de los activos tradicionales. Bitcoin, Ethereum, Ripple, Stellar y Litecoin suman más del \cifra{75~\%} del mercado cripto. El valor en riesgo (VaR) resume en un solo número la pérdida que se puede esperar con cierta probabilidad.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Los estudios previos estiman el VaR cripto con GARCH, volatilidad estocástica, cambio de régimen o teoría de valores extremos. Los modelos de cuantiles (CAViaR y DQR) casi no se han probado, y elegir un solo modelo «ganador» es difícil porque varios pronostican igual de bien.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Encontrar el modelo que mejor pronostica el VaR de cinco criptomonedas y comprobar si combinar varios modelos con pesos mejora el pronóstico frente a usar uno solo.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Cambio de régimen:} el MSGARCH pronostica mejor el VaR que un GARCH de un régimen (Ardia et al., 2019).
+      \item \textbf{GAS:} con colas pesadas es el más preciso para Bitcoin (Troster et al., 2019).
+      \item \textbf{Valores extremos:} Bitcoin Cash es la más riesgosa; Bitcoin y Litecoin, las menos (Gkillas y Katsiampa, 2018).
+      \item \textbf{Combinar pronósticos} rinde más que elegir un modelo (Stock y Watson, 1999).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Compara 21 modelos con cuatro pruebas de validación y el conjunto de modelos de confianza (MCS).\par
+    \sub{Limitaciones}
+    Da como fecha final el «31 de junio de 2020», que no existe; las estadísticas de Ethereum y Ripple son casi idénticas; y el texto dice que Bitcoin tiene asimetría positiva, pero su tabla muestra $-$0.768.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos diarios de 5 criptos (CoinMarketCap) \\
+      Periodo  & Desde 2013-2015 (según la cripto) hasta junio de 2020: entre \cifra{1\,791} (Ethereum) y \cifra{2\,621} (Litecoin) observaciones \\
+      Modelos  & GARCH, EGARCH, GJR y GAS con distribución normal, normal asimétrica, t y t asimétrica; CAViaR (4 versiones) y DQR \\
+      Pronóstico & VaR a 1 día al 95~\% y 99~\%; último año fuera de muestra con ventana creciente \\
+      Validación & Razón real/esperado (AE), Kupiec, Christoffersen, prueba DQ y MCS; combinación con pesos uniformes y exponenciales \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Precios de cierre diarios (izquierda) y retornos logarítmicos (derecha) de Bitcoin y Ethereum.}{Fuente: Iqbal et al. (2023), Figura 1 (recorte: 2 de sus 5 criptomonedas). Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} los precios se disparan a inicios de 2018 y caen después de un año; los retornos muestran agrupamiento de volatilidad y caídas extremas aisladas.\par}
+  \end{bloque}
+  \BloqueAporte{Respalda medir el riesgo de BTC y ETH con VaR al 95~\% y 99~\% y validar el resultado; también recuerda que el VaR normal subestima las pérdidas cuando hay colas pesadas.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Mucha volatilidad y colas pesadas:} desviación diaria de \cifra{1.912} (Bitcoin) a \cifra{3.258} (Stellar); curtosis de \cifra{11.709} (Bitcoin) a \cifra{81.323} (Ethereum). Ninguna serie es normal.
+      \item \textbf{Ganan los modelos de cuantiles:} su razón AE va de \cifra{0.877} a \cifra{1.150}, más cerca de 1 que la de los GARCH y GAS (\cifra{0.603} a \cifra{1.986}).
+      \item \textbf{Al 99~\%}, solo CAViaR (SAV, AS e IG) pasa la prueba DQ en las cinco criptos.
+      \item \textbf{MCS:} el conjunto de mejores modelos tiene entre \cifra{8} y \cifra{21} modelos; el DQR rinde bien en todas las criptos y los EGARCH son los peores.
+      \item \textbf{Combinar mejora:} el VaR ponderado tiene menor desviación y una razón AE más cercana a 1, sobre todo con pesos exponenciales en Bitcoin, Ethereum y Stellar.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Los modelos de cuantiles (CAViaR y DQR) estiman mejor el riesgo a la baja: no necesitan suponer una distribución de los errores.
+      \item Combinar varios modelos de VaR corrige pronósticos demasiado optimistas o conservadores.
+      \item A futuro: mejores reglas de combinación y modelos multivariados.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

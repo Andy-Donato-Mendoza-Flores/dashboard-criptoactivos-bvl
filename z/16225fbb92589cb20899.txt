@@ -1,0 +1,82 @@
+% Póster 10 · Bespalova et al. (2025) · Latin American Journal of Central Banking
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{10}
+\renewcommand{\DatoTituloES}{Criptoactivos y monedas digitales de bancos centrales en América Latina y el Caribe: oportunidades y riesgos}
+\renewcommand{\DatoTituloEN}{Crypto assets and CBDCs in Latin America and the Caribbean: Opportunities and risks}
+\renewcommand{\DatoAutores}{Olga Bespalova, Maximiliano Appendino, Rina Bhattacharya y otros 8 autores (Fondo Monetario Internacional)}
+\renewcommand{\DatoRevista}{Latin American Journal of Central Banking}
+\renewcommand{\DatoVolumen}{6(2), 100157}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.1016/j.latcb.2024.100157}
+\renewcommand{\DatoLicencia}{CC BY-NC-ND 4.0}
+\renewcommand{\DatoReferencia}{Bespalova, O., Appendino, M., Bhattacharya, R., Clevy Aguilar, J. F., Geng, N., Komatsuzaki, T., Lesniak, J., Lian, W., Marcelino, S., Villafuerte, M. y Yakhshilikov, Y. (2025). Crypto assets and CBDCs in Latin America and the Caribbean: Opportunities and risks. \textit{Latin American Journal of Central Banking, 6}(2), 100157. https://doi.org/10.1016/j.latcb.2024.100157}
+\renewcommand{\DatoFuentesDatos}{Encuesta del FMI a 17 bancos centrales (2.º trimestre de 2022), Findex 2021 del Banco Mundial, Chainalysis (índice de adopción cripto), Google Trends, encuesta de Alvarez et al. (2022) en El Salvador y estadísticas de sistemas de pagos del Banco Mundial.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    En 2021, el \cifra{72~\%} de los adultos de la región tenía una cuenta financiera (\cifra{54~\%} en 2017), y solo el \cifra{22~\%} usaba dinero móvil aunque cerca del \cifra{90~\%} tenía celular. Seis países (Brasil, Venezuela, Argentina, Colombia, Ecuador y México) estuvieron entre los 20 con mayor adopción cripto del mundo en algún informe de 2021-2023. En Google, Perú figura entre los países con más interés en stablecoins y en monedas digitales de banco central (CBDC).
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Las criptos podrían abaratar remesas y ampliar la inclusión, pero en una región con inestabilidad macroeconómica, baja credibilidad institucional, informalidad y corrupción pueden acelerar la sustitución de la moneda, facilitar la evasión y debilitar los controles de capital.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Describir la naturaleza, ventajas y riesgos de los criptoactivos y las CBDC, documentar la experiencia de América Latina y el Caribe y proponer lecciones y recomendaciones de política.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{FMI (2023):} los riesgos son macroeconómicos, de estabilidad e integridad financiera, legales y de protección al consumidor.
+      \item \textbf{BIS (2022):} la multiplicación de criptos les impide reemplazar al dinero como mecanismo de coordinación social.
+      \item \textbf{Dolarización:} la evidencia favorece el enfoque de cartera sobre la inflación como explicación (Levy Yeyati, 2021).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Visión regional amplia del FMI, con encuesta propia a bancos centrales y casos de varios países, incluido el Perú.\par
+    \sub{Limitaciones}
+    Es una revisión de políticas, no un modelo de riesgo; sus regresiones son breves y explican poco; muchos datos corresponden a 2021-2022.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Tipo     & Revisión de políticas con estudios de caso (FMI) \\
+      Encuesta & 17 bancos centrales de la región, 2.º trimestre de 2022 \\
+      Análisis & Correlación y regresión entre el ranking de adopción cripto y la inflación, los controles de capital, las remesas y el peso en el PBI mundial \\
+      Panel    & Interés en Bitcoin en Google (2013-2019), con efectos fijos de país y año \\
+      Casos    & El Salvador, Guatemala, Venezuela, Paraguay, Bahamas, ECCU, Ecuador, Jamaica, Uruguay, Brasil, Chile, Colombia y Perú \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Participación mensual en el tráfico web hacia plataformas cripto entre pares (P2P), por región, abril de 2019 a junio de 2021.}{Fuente: Bespalova et al. (2025), Figura 4, reproducida sin cambios. Licencia CC BY-NC-ND 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} América Latina (celeste) concentra entre cerca del 20~\% y más del 30~\% de ese tráfico, solo comparable con Asia Central y del Sur: la demanda cripto entre personas es fuerte en la región.\par}
+  \end{bloque}
+  \BloqueAporte{Da el marco regional y peruano del tema 72: el BCRP advirtió que el «sol digital» de Anclap no lo respalda y en 2021 se presentó al Congreso el proyecto de ley 1042/2021-CR sobre criptoactivos.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{El Salvador:} con Bitcoin como moneda de curso legal, solo representó el \cifra{5~\%} de las ventas; lo aceptaba el \cifra{20~\%} de las empresas y el \cifra{88~\%} de ellas lo cambiaba de inmediato a dólares. Las remesas por la billetera Chivo fueron cerca del \cifra{1.6~\%}.
+      \item \textbf{Adopción cripto:} se correlaciona con la inflación (\cifra{0.53}), los controles de capital (\cifra{0.24}) y las remesas (\cifra{0.15}); estas variables explican cerca del \cifra{20~\%} de la variación, y el peso en el PBI mundial, dos tercios.
+      \item \textbf{CBDC:} solo 2 de 17 bancos centrales (Costa Rica y Panamá) no la estudian; ya operan en Bahamas, la ECCU y Jamaica.
+      \item \textbf{Perú:} el \cifra{48~\%} de la población no estaba bancarizada a mediados de 2021.
+      \item \textbf{Remesas:} enviar 200 US\$ cuesta cerca de \cifra{6~\%}, casi el doble de la meta de \cifra{3~\%}.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Los criptoactivos implican más riesgos que beneficios, pero seguirán en el sistema de pagos; no conviene darles curso legal.
+      \item Prohibirlos del todo no funcionaría a largo plazo: hay que atacar las causas de su demanda (inflación, pagos digitales insuficientes) y regularlos.
+      \item Las CBDC bien diseñadas pueden abaratar remesas y ampliar la inclusión, con coordinación regional.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

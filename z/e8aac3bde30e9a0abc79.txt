@@ -1,0 +1,83 @@
+% Póster 06 · Alamaren, Gokmenoglu y Taspinar (2024) · Financial Innovation
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{06}
+\renewcommand{\DatoTituloES}{Derrames de volatilidad entre las principales criptomonedas y las empresas de energía y tecnología de EE.\,UU.}
+\renewcommand{\DatoTituloEN}{Volatility spillovers among leading cryptocurrencies and US energy and technology companies}
+\renewcommand{\DatoAutores}{Amro Saleem Alamaren, Korhan K. Gokmenoglu y Nigar Taspinar}
+\renewcommand{\DatoRevista}{Financial Innovation}
+\renewcommand{\DatoVolumen}{10, art. 81}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1186/s40854-024-00626-2}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Alamaren, A. S., Gokmenoglu, K. K. y Taspinar, N. (2024). Volatility spillovers among leading cryptocurrencies and US energy and technology companies. \textit{Financial Innovation, 10}, Artículo 81. https://doi.org/10.1186/s40854-024-00626-2}
+\renewcommand{\DatoFuentesDatos}{Base Datastream: precios diarios de 4 criptomonedas y de 8 acciones de EE.\,UU., del 15 de noviembre de 2017 al 28 de octubre de 2022. La volatilidad se mide como el valor absoluto del retorno diario.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Los derrames de volatilidad miden cuánto riesgo pasa de un mercado a otro. La COVID-19 congeló la economía: en 2020 el consumo de energía cayó \cifra{7.5~\%} y el de petróleo \cifra{11.4~\%}. Al 9 de noviembre de 2022 existían \cifra{9\,310} criptomonedas. La energía, la tecnología y las criptos están ligadas: la minería usa energía y muchas tecnológicas invierten en \textit{blockchain}.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Los estudios previos usan índices sectoriales (por ejemplo, Symitsi y Chalvatzis, 2018). No se había analizado, en un solo sistema, el derrame de volatilidad entre las criptomonedas más grandes y las mayores empresas de energía y tecnología, ni en qué horizonte de tiempo ocurre.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Medir los derrames de volatilidad y la red de conexiones entre 4 criptos, 4 energéticas y 4 tecnológicas de EE.\,UU., identificar quién transmite y quién recibe riesgo, y separar el efecto de corto, mediano y largo plazo.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Crisis:} los índices de derrame alcanzan su máximo en las crisis financieras (Habibi y Mohammadi, 2022).
+      \item \textbf{Cripto:} los choques de Bitcoin afectan a otras criptos más rápido que al revés (Wang y Ngene, 2020).
+      \item \textbf{Energía y cripto:} los choques energéticos explican buena parte de la volatilidad cripto (Libo et al., 2021); Cagli y Mandaci (2023) ven potencial de diversificación a largo plazo.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Usa empresas concretas en vez de índices, combina el análisis en el tiempo y por frecuencias y prueba ventanas de 200 a 400 días.\par
+    \sub{Limitaciones}
+    Los autores reconocen pocos datos cripto (desde 2017) y que no calculan coberturas óptimas. Además, la conclusión invierte los roles de transmisor y receptor de su propia tabla de resultados.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Volatilidad diaria (retorno absoluto) de Bitcoin, Ethereum, Tether y BNB; ExxonMobil, Chevron, ConocoPhillips y NextEra; Apple, Microsoft, Alphabet y Amazon \\
+      Periodo  & 15-11-2017 al 28-10-2022 (COVID-19 y guerra en Ucrania) \\
+      Modelo 1 & Índice de derrames de Diebold y Yilmaz (2012): VAR con 1 rezago y ventana móvil de 200 días \\
+      Modelo 2 & Baruník y Křehlík (2018): corto (1-4 días), mediano (4-10) y largo plazo (más de 10), con horizonte de 100 días \\
+      Pruebas  & Ventanas de 200, 300 y 400 días; VAR de orden 2 a 6; horizontes de 4 a 10 días \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.98}{Derrame total de volatilidad (\%) entre las 4 criptomonedas y las 8 empresas de EE.\,UU., ventana móvil de 200 días.}{Fuente: Alamaren et al. (2024), Figura 1. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} el derrame se mueve entre \cifra{40~\%} y \cifra{85~\%}. Hasta 2019 estuvo entre 40~\% y 50~\%, superó el 50~\% a mediados de 2019 y llegó a \cifra{85~\%} con la COVID-19. Bajó en 2021 con las vacunas y volvió a subir en 2022 con la guerra.\par}
+  \end{bloque}
+  \BloqueAporte{Muestra que Bitcoin y Ethereum transmiten volatilidad a las acciones y que el contagio se concentra en pocos días. Respalda medir el riesgo cripto frente a la bolsa con datos diarios y por subperiodos.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Derrame total:} en promedio, \cifra{54~\%} de la variación de la volatilidad viene de los otros activos.
+      \item \textbf{Mayores transmisores:} Microsoft (\cifra{81.9~\%} a los demás) y Chevron (\cifra{67.4~\%}). El menor es Tether (\cifra{14.4~\%}).
+      \item \textbf{Saldo neto:} transmiten Microsoft (\cifra{15.9}), Ethereum (\cifra{9.4}), Bitcoin (\cifra{6.3}), Chevron, ConocoPhillips y Apple. Reciben Tether (\cifra{$-$12.6}), Amazon (\cifra{$-$12.3}), BNB (\cifra{$-$4.4}), ExxonMobil, NextEra y Alphabet.
+      \item \textbf{Por horizonte:} el derrame es mayor a corto plazo (\cifra{47.81~\%}) que a largo (\cifra{45.17~\%}) y a mediano plazo (\cifra{41.82~\%}).
+      \item \textbf{Energía:} Chevron aporta más a corto y mediano plazo (\cifra{7.16~\%} y \cifra{7.41~\%}); ExxonMobil, a largo plazo (\cifra{5.01~\%}).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item La COVID-19 amplificó los derrames y el contagio entre los tres sectores.
+      \item El contagio dura pocos días: los inversionistas deben vigilar sobre todo el corto plazo; a largo plazo la cobertura es más eficaz.
+      \item Bitcoin y Ethereum añaden riesgo a una cartera de acciones; quien tenga mucho en criptos puede cubrirse con derivados.
+      \item A futuro: incluir bonos y comparar con otros mercados.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

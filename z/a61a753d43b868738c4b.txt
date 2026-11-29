@@ -1,0 +1,81 @@
+% Póster 19 · Babalos, Bouri y Gupta (2025) · Quarterly Review of Economics and Finance
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{19}
+\renewcommand{\DatoTituloES}{¿La llegada de los ETF de Bitcoin al contado en EE.\,UU. afecta los retornos y la volatilidad de las principales criptomonedas?}
+\renewcommand{\DatoTituloEN}{Does the introduction of US spot Bitcoin ETFs affect spot returns and volatility of major cryptocurrencies?}
+\renewcommand{\DatoAutores}{Vassilios Babalos, Elie Bouri y Rangan Gupta}
+\renewcommand{\DatoRevista}{Quarterly Review of Economics and Finance}
+\renewcommand{\DatoVolumen}{102, art. 102006}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.1016/j.qref.2025.102006}
+\renewcommand{\DatoLicencia}{CC BY-NC-ND 4.0}
+\renewcommand{\DatoReferencia}{Babalos, V., Bouri, E. y Gupta, R. (2025). Does the introduction of US spot Bitcoin ETFs affect spot returns and volatility of major cryptocurrencies? \textit{Quarterly Review of Economics and Finance, 102}, 102006. https://doi.org/10.1016/j.qref.2025.102006}
+\renewcommand{\DatoFuentesDatos}{DataStream: precios de cierre diarios de Bitcoin, Ethereum, Ripple y Litecoin (BitStamp, en US\$), del ETF Grayscale Bitcoin Trust (GBTC) y de los futuros de Bitcoin de la CME, del 18 de diciembre de 2017 al 15 de marzo de 2024. Lista de ETF: etfdb.com.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    El 10 de enero de 2024 la SEC de EE.\,UU. aprobó \cifra{11} ETF de Bitcoin al contado (entre ellos los de BlackRock y Fidelity). Desde entonces se puede invertir en Bitcoin como en una acción, sin abrir cuenta en una casa de cambio cripto. En los primeros días entraron cerca de \cifra{1\,500 millones de US\$}.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    La literatura estudió la llegada de los futuros de Bitcoin (2017), con resultados mixtos, pero no sabía cómo afectó la llegada de los ETF al contado a los retornos y la volatilidad de Bitcoin y de otras criptos.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Medir el efecto de la aprobación de los ETF de Bitcoin al contado sobre los retornos y la volatilidad de Bitcoin, Ethereum, Ripple y Litecoin y de los futuros de Bitcoin, y si aumentó el derrame de volatilidad desde el ETF de Grayscale.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Futuros que estabilizan:} bajaron la volatilidad de Bitcoin a corto plazo, pero la subieron a largo plazo (Zhang et al., 2023a).
+      \item \textbf{Futuros que desestabilizan:} subieron la volatilidad y bajaron los retornos (Jalan et al., 2021).
+      \item \textbf{Eventos:} los eventos internos de EE.\,UU. elevan la volatilidad de Bitcoin (Li et al., 2021).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Es la primera evidencia sobre este evento, combina estudio de eventos, GARCH y ondículas, y estudia contado y futuros.\par
+    \sub{Limitaciones}
+    Los autores reconocen que no controlan otros eventos del periodo. Además, el resumen dice que el retorno de Bitcoin subió, pero en la ventana de \cifra{$\pm$1} día cayó; la Tabla 1 repite el ETF de Invesco Galaxy; y la muestra posterior al evento dura solo unos dos meses.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & \cifra{1\,630} retornos logarítmicos diarios (diciembre de 2017 a marzo de 2024) \\
+      Evento   & Aprobación de la SEC, 10 de enero de 2024 \\
+      Modelo   & Estudio de eventos dentro de un GARCH asimétrico (EGARCH en Ripple): variable ficticia del evento en la media y en la varianza, más la volatilidad del ETF Grayscale (ventana de 200 días) \\
+      Ventanas & Retorno anormal acumulado (CAR) a $\pm$1, $\pm$5, $\pm$10, $\pm$20 y $\pm$30 días \\
+      Derrames & Coherencia de ondículas (Morlet) de 2 a 256 días \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.55}{Coherencia de ondículas entre la volatilidad del ETF Grayscale y la de (de arriba abajo) Bitcoin al contado, Ethereum, Litecoin, Ripple y los futuros de Bitcoin. Rojo: movimiento conjunto alto; escala: horizonte en días.}{Fuente: Babalos et al. (2025), Figura 3, sin modificaciones. Licencia CC BY-NC-ND 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} el panel inferior (futuros de Bitcoin) es rojo en casi todos los horizontes: la volatilidad del ETF se transmite sobre todo a los futuros; con Ethereum, Litecoin y Ripple el vínculo de corto plazo es débil.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Colas pesadas:} curtosis de \cifra{15.30} en Bitcoin y \cifra{18.62} en Ripple, la más volátil (desviación diaria de \cifra{0.0678}).
+      \item \textbf{Retornos:} el CAR($\pm$1) fue \cifra{$-$0.0440} para Bitcoin, pero \cifra{0.0859} para Ethereum y \cifra{0.0323} para Litecoin; a $\pm$30 días Bitcoin pasa a \cifra{0.0481}. El ETF Grayscale cae en todas las ventanas (\cifra{$-$1.5718} a $\pm$30 días).
+      \item \textbf{Volatilidad:} baja de forma significativa en Bitcoin al contado (\cifra{$-$0.0004}) y en Ripple (\cifra{$-$3.6527}); no cambia en Ethereum, Litecoin ni en los futuros.
+      \item \textbf{Derrames:} desde el ETF hacia los futuros de Bitcoin y, en menor medida, hacia Bitcoin al contado.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Los ETF al contado estabilizaron el mercado de Bitcoin y de Ripple, al atraer inversionistas informados.
+      \item El ETF y los futuros comparten mucha información.
+      \item Los ETF pueden llevar riesgo cripto a las cuentas de jubilación. A futuro: saltos de volatilidad y ETF de Ethereum.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Es un estudio de eventos con GARCH, el mismo diseño que puede usar el tema 72: la aprobación de los ETF (10-01-2024) es un evento para comparar el VaR de BTC antes y después.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

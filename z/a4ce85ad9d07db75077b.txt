@@ -1,0 +1,83 @@
+% Póster 39 · Rubio, Alba, Velasquez y Ramos (2026) · Mathematics
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{39}
+\renewcommand{\DatoTituloES}{ML-GARCH apilado para pronosticar el riesgo de Bitcoin: un nuevo conjunto de modelos para estimar mejor el valor en riesgo}
+\renewcommand{\DatoTituloEN}{Stacked ML-GARCH for Bitcoin Risk Forecasting: A Novel Ensemble Approach for Superior Value-at-Risk Estimation}
+\renewcommand{\DatoAutores}{Lihki Rubio, Keyla V. Alba, Carlos E. Velasquez y Filipe R. Ramos}
+\renewcommand{\DatoRevista}{Mathematics}
+\renewcommand{\DatoVolumen}{14(4), art. 624}
+\renewcommand{\DatoAnio}{2026}
+\renewcommand{\DatoCuartil}{Q1 (JCR)}
+\renewcommand{\DatoDOI}{10.3390/math14040624}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Rubio, L., Alba, K. V., Velasquez, C. E. y Ramos, F. R. (2026). Stacked ML-GARCH for Bitcoin risk forecasting: A novel ensemble approach for superior value-at-risk estimation. \textit{Mathematics, 14}(4), 624. https://doi.org/10.3390/math14040624}
+\renewcommand{\DatoFuentesDatos}{Yahoo Finance (descarga con Python): precios de cierre diarios de Bitcoin del 14 de septiembre de 2014 al 30 de julio de 2020 (N~=~2\,137). Evaluación fuera de muestra: 2 de junio de 2019 a 30 de julio de 2020 (418 pronósticos).}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    El VaR depende de pronosticar bien la varianza condicional. En Bitcoin es difícil: hay agrupamiento de volatilidad, colas pesadas (curtosis en exceso de \cifra{13.431}) y quiebres bruscos, como la caída de marzo de 2020.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Los GARCH son interpretables pero rígidos ante choques; las redes neuronales captan no linealidades pero se sobreajustan y son poco transparentes. Falta un marco que combine precisión, interpretación y coherencia temporal.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Construir un conjunto «apilado» que combine GARCH y aprendizaje automático con un metamodelo XGBoost para pronosticar la varianza de Bitcoin y calcular su VaR.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Regímenes:} el BLGARCH con cambio de Markov capta saltos de volatilidad (Alraddadi, 2025).
+      \item \textbf{Proxy con ruido:} una medida imperfecta de volatilidad sirve para comparar modelos si es la misma para todos (Patton, 2011).
+      \item \textbf{Momentos altos:} el análisis biespectral revela no linealidades por régimen (Cavicchioli et al., 2025).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Validación temporal sin mirar al futuro y cinco pruebas de \textit{backtesting}.\par
+    \sub{Limitaciones}
+    Concluye que el conjunto supera a «todos» con significancia, pero frente a LSTM el p es 0.3448. Solo gana en RMSE: tiene el peor SMAPE (145.1~\%) y no el mejor QLIKE. Al 1~\% da los mismos resultados que GARCH-t, y al 5~\% la prueba DB lo rechaza (p~=~0.0000). En su Figura 11 subestima el pico de varianza de marzo de 2020 y a veces el VaR al 2.5~\% queda debajo del VaR al 1~\%. Llama «crisis COVID-19» a junio de 2019--julio de 2020, da un mínimo de $-$0.485 y en su Tabla 2, de $-$0.4647, y comenta hechos de 2021 que quedan fuera de la muestra.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Objetivo & Varianza realizada: promedio móvil de 7 días de retornos al cuadrado \\
+      Modelos base & GARCH-normal, GARCH-t, GJR-GARCH-t, EGARCH-t, APARCH-t, SVR, MLP, RNN y LSTM \\
+      Híbridos & Seis combinaciones en dos etapas (GARCH o red, luego residuos) \\
+      Apilado & Metamodelo XGBoost sobre los pronósticos base \\
+      Validación & 80~\% entrenamiento, 20~\% prueba; validación cruzada temporal \\
+      \textit{Backtesting} & Kupiec (UC), independencia, cobertura condicional, DQ y DB; Diebold-Mariano \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Modelo apilado: VaR al 1~\%, 2.5~\% y 5~\% con sus excesos (arriba, izquierda), varianza realizada frente a la pronosticada (arriba, derecha) e importancia de cada modelo base (abajo).}{Fuente: Rubio et al. (2026), Figura 11 (paneles reordenados en dos filas). Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} el MLP (\cifra{23.88~\%}) y el GARCH-t (\cifra{20.38~\%}) son los que más pesan; en marzo de 2020 la varianza pronosticada llega a cerca de 0.12 frente a una real cercana a 0.22.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Precisión:} el modelo apilado tiene el menor RMSE (\cifra{0.006420} frente a \cifra{0.009893} del mejor híbrido); BDS con p~=~\cifra{0.362}.
+      \item \textbf{Diebold-Mariano:} p de \cifra{0.00265} frente a SVR, MLP, RNN y los cinco GARCH.
+      \item \textbf{VaR al 1~\%:} \cifra{0.70~\%} de excesos (esperado 1~\%).
+      \item \textbf{VaR al 2.5~\%:} \cifra{2.33~\%}, sin rechazo en ninguna prueba.
+      \item \textbf{VaR al 5~\%:} \cifra{3.26~\%}; el mejor ahí es LSTM-GJR-GARCH-t (\cifra{4.91~\%}).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item El apilado mejora el pronóstico de varianza y la calibración del VaR.
+      \item Es aplicable a otros activos volátiles sin cambiar su estructura.
+      \item Limitaciones: costo de cómputo y solo Bitcoin.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Aplica a BTC las mismas pruebas que el tema 72 (Kupiec, Christoffersen) y muestra que los GARCH-t simples ya cubren bien el 1~\%: un buen punto de comparación para el VaR de BTC.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

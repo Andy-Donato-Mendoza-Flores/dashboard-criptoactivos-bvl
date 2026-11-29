@@ -1,0 +1,81 @@
+% Póster 40 · Baş, Özaydın y Dura (2023) · Economics (De Gruyter)
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{40}
+\renewcommand{\DatoTituloES}{¿Afecta Bitcoin a los depósitos a plazo? Evidencia de los países MINT}
+\renewcommand{\DatoTituloEN}{Does Bitcoin Affect Term Deposits? Evidence from MINT Countries}
+\renewcommand{\DatoAutores}{Tuğba Baş, Orhan Özaydın y Yahya Can Dura}
+\renewcommand{\DatoRevista}{Economics}
+\renewcommand{\DatoVolumen}{vol. 17, art. 20220056}
+\renewcommand{\DatoAnio}{2023}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.1515/econ-2022-0056}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Baş, T., Özaydın, O. y Dura, Y. C. (2023). Does Bitcoin affect term deposits? Evidence from MINT countries. \textit{Economics, 17}, 20220056. https://doi.org/10.1515/econ-2022-0056}
+\renewcommand{\DatoFuentesDatos}{Coin.dance (volumen mensual de Bitcoin en moneda local), FRED de la Reserva Federal de St. Louis (M1 y M2) e Investing.com (tipo de cambio frente al dólar) de México, Indonesia, Nigeria y Turquía, 2016-2021. Los autores entregan los datos a pedido.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Ante la inflación y las crisis cambiarias, muchos inversionistas usan Bitcoin como refugio o moneda sustituta. En 2018, con el desplome de la lira, en Turquía se pasó parte del ahorro a criptomonedas.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Si el ahorro sale de los depósitos a plazo hacia Bitcoin, los bancos pierden fondeo y crédito. Los estudios previos miran el precio o la capitalización cripto, no el volumen de Bitcoin frente a los depósitos.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Medir la relación de largo y corto plazo entre el volumen de Bitcoin y los depósitos a plazo (M2 menos M1) en México, Indonesia, Nigeria y Turquía (MINT).
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Depósitos:} al subir la capitalización cripto baja la variabilidad de los depósitos bancarios (Othman et al., 2019).
+      \item \textbf{Indonesia:} el alza de Bitcoin sube inflación y tipo de cambio y baja la velocidad del dinero (Narayan et al., 2019).
+      \item \textbf{Inflación:} las expectativas de inflación mueven el volumen de Bitcoin en 28 emergentes (Marmora, 2021).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Usa el volumen, no el precio, y compara cuatro países con el mismo modelo.\par
+    \sub{Limitaciones}
+    Aplica Johansen a variables que sus pruebas dan como estacionarias, y halla rango 3 con tres variables, que según su propia regla significa que no hay cointegración. Dice que sus resultados son robustos aunque en Turquía el coeficiente pierde significancia y cambia de signo. Lee como «sin autocorrelación» pruebas «significativas», y en Indonesia hay p~=~0.0473 en el rezago 2. Un ajuste de $-$1.1129 implica sobrecorrección. Llama «rupia india» a la rupia indonesia (IDR).
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Mensuales, 2016-2021; cambios mensuales del volumen de Bitcoin, M2--M1 y tipo de cambio \\
+      Quiebres & Prueba de Chow: octubre de 2016 (Turquía, Nigeria, Indonesia) y noviembre de 2017 (México) \\
+      Pruebas  & ADF y Phillips-Perron; rezagos por FPE, AIC y SC \\
+      Modelo   & Cointegración de Johansen y modelo de corrección de errores (VECM) con Bitcoin como dependiente \\
+      Robustez & VECM con M2 en lugar de M2--M1 \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.92}{Volumen de Bitcoin (logaritmo base 10) en Nigeria, Turquía, México e Indonesia, 2014-2021, con líneas de tendencia.}{Fuente: Baş et al. (2023), Figura 1. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} el volumen sube con fuerza entre 2016 y 2018 en Nigeria, Turquía e Indonesia, y menos en México; desde 2018 se estabiliza. Por eso la muestra empieza tras los quiebres de 2016--2017.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Volatilidad:} el volumen de Bitcoin cambia en promedio \cifra{7.51~\%} al mes en Turquía, \cifra{14.28~\%} en Nigeria y \cifra{35.75~\%} en Indonesia; los depósitos, solo de \cifra{0.48~\%} a \cifra{1.87~\%}.
+      \item \textbf{Largo plazo:} relación inversa entre Bitcoin y depósitos en Turquía (\cifra{85.6116}, t~=~\cifra{6.2640}), Nigeria e Indonesia (\cifra{67.5786}, t~=~\cifra{3.9470}); en México no es significativa.
+      \item \textbf{Ajuste:} Turquía \cifra{$-$0.1842} (unos 5.5 meses), Nigeria \cifra{$-$0.0719} (cerca de un año) e Indonesia \cifra{$-$1.1129} (menos de un mes).
+      \item \textbf{Robustez con M2:} se mantiene en Nigeria e Indonesia; en Turquía no es significativa.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item En economías inestables, el ahorro migra de depósitos a plazo hacia Bitcoin; el efecto aún es modesto.
+      \item Puede afectar el fondeo bancario, el crédito y el crecimiento.
+      \item Sugieren integrar las criptomonedas al sistema financiero.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Muestra un canal real del riesgo cripto en economías emergentes (sustitución de depósitos); para el tema 72, ayuda a explicar por qué el riesgo de BTC importa en Perú más allá del inversionista individual.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

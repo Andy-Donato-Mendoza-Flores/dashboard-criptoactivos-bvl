@@ -1,0 +1,82 @@
+% Póster 38 · Adelopo, Luo y Stephen (2025) · Cogent Economics & Finance
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{38}
+\renewcommand{\DatoTituloES}{Conexión entre las criptomonedas sectoriales y las acciones de su mismo sector}
+\renewcommand{\DatoTituloEN}{Connectedness between Sectoral Cryptos and Counterpart Stocks}
+\renewcommand{\DatoAutores}{Ismail Adelopo, Xiaojun Luo y Sony Stephen}
+\renewcommand{\DatoRevista}{Cogent Economics \& Finance}
+\renewcommand{\DatoVolumen}{13(1), art. 2549934}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.1080/23322039.2025.2549934}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Adelopo, I., Luo, X. y Stephen, S. (2025). Connectedness between sectoral cryptos and counterpart stocks. \textit{Cogent Economics \& Finance, 13}(1), 2549934. https://doi.org/10.1080/23322039.2025.2549934}
+\renewcommand{\DatoFuentesDatos}{Precios de cierre diarios de 72 criptomonedas sectoriales (1\,034 observaciones) y 70 acciones (711 observaciones) de 14 sectores, del 1 de enero de 2022 al 30 de octubre de 2024. El artículo solo indica «bases de datos públicas»; los datos se entregan a pedido.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    El \textit{blockchain} ya se usa en salud, cadena de suministro, bienes raíces y otros sectores, y cada uno emite sus propios \textit{tokens}. Estas criptos sectoriales se pueden invertir y negociar como Bitcoin.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Casi toda la literatura estudia las criptos más grandes frente a los mercados; solo dos estudios comparan criptos de un sector con las acciones del mismo sector (bienes raíces y salud).
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Medir cómo se mueven juntas las criptos sectoriales y las acciones de su sector a distintos horizontes de inversión, y si esos patrones difieren entre 14 sectores.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Bienes raíces:} sus \textit{tokens} se ligan a las acciones del sector en los extremos (Aharon et al., 2024).
+      \item \textbf{Salud:} \textit{tokens} y acciones casi no se relacionan en la mediana (Yousaf et al., 2023).
+      \item \textbf{Riesgo sistémico:} los índices sectoriales cripto tienen menos riesgo sistémico que Bitcoin y Ethereum (Gunay et al., 2023).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Gran muestra (360 pares) y método que separa horizontes de inversión.\par
+    \sub{Limitaciones}
+    El texto da conteos por sector que no coinciden con su Tabla~6 en 9 de 14 sectores. Describe el clúster 2 como de coherencia «débil» y «mayormente baja», pero su Figura~8 muestra una media de 0.80 a 0.92, casi igual a la del clúster 0. Dice que la nube tiene una coherencia de las «más vívidas» y luego la ubica en el grupo débil (25 de 30 pares). Numera los clústeres 0--2 en el texto y 1--3 en su declaración de impacto. No nombra la fuente de los datos.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Muestra  & 14 sectores; 5 acciones y 4 a 6 criptos por sector \\
+      Método   & Coherencia de \textit{wavelet} (de 0 a 1) en precios y retornos diarios \\
+      Horizontes & Corto (0--16 días), medio (16--64) y largo (64--128) \\
+      Robustez & Correlación múltiple local de \textit{wavelet} \\
+      Grupos   & \textit{K-means} sobre 360 mapas de coherencia; codo en $k$~=~3 \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Clúster 0: mapa de coherencia media, su desviación estándar, la media en el tiempo y la media por horizonte de inversión.}{Fuente: Adelopo et al. (2025), Figura 6. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} la coherencia media sube de cerca de \cifra{0.80} a corto plazo a cerca de \cifra{0.91} hacia los 64 días y vuelve a bajar a unos \cifra{0.80} a los 128 días.\par}
+  \end{bloque}
+  \BloqueAporte{Muestra que el vínculo entre criptos y acciones depende del horizonte; para el tema 72, el VaR de BTC y la relación con la bolsa deben mirarse a horizontes de 1 día y de varias semanas, no solo uno.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Volatilidad:} la desviación diaria de las criptos va de \cifra{2.87~\%} a \cifra{57.83~\%}; la de las acciones, de \cifra{1.04~\%} a \cifra{4.99~\%}.
+      \item \textbf{Horizonte:} la coherencia sube con el plazo: de \cifra{0.83}--\cifra{0.86} a corto plazo a \cifra{0.94}--\cifra{0.96} a largo plazo (salud: \cifra{0.84}, \cifra{0.91} y \cifra{0.95}).
+      \item \textbf{Correlación:} es más baja que la coherencia (retornos a corto plazo: \cifra{0.30}--\cifra{0.56}).
+      \item \textbf{Tres clústeres:} \cifra{94} pares persistentes, \cifra{125} episódicos y \cifra{141} débiles.
+      \item \textbf{Sectores:} nube (\cifra{25} de 30), \textit{gaming} y apuestas, sobre todo débiles; bienes raíces, entre persistentes y episódicos (12 y 12); seguros, ciberseguridad y viajes, episódicos.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item La conexión cripto-acción depende del sector y del horizonte; no es uniforme.
+      \item Sirve para gestionar riesgos y armar portafolios por sector.
+      \item Sugieren una supervisión regulatoria adaptada a cada sector.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

@@ -1,0 +1,84 @@
+% Póster 34 · Kumar, Ghanbari y Stauvermann (2025) · Journal of Risk and Financial Management
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{34}
+\renewcommand{\DatoTituloES}{¿Incluir criptomonedas junto con acciones en los portafolios mejora los retornos en economías pequeñas? Un análisis de la bolsa de Fiyi}
+\renewcommand{\DatoTituloEN}{Can Including Cryptocurrencies with Stocks in Portfolios Enhance Returns in Small Economies? An Analysis of Fiji's Stock Market}
+\renewcommand{\DatoAutores}{Ronald Ravinesh Kumar, Hossein Ghanbari y Peter Josef Stauvermann}
+\renewcommand{\DatoRevista}{Journal of Risk and Financial Management}
+\renewcommand{\DatoVolumen}{18(9), art. 484}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.3390/jrfm18090484}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Kumar, R. R., Ghanbari, H. y Stauvermann, P. J. (2025). Can including cryptocurrencies with stocks in portfolios enhance returns in small economies? An analysis of Fiji's stock market. \textit{Journal of Risk and Financial Management, 18}(9), 484. https://doi.org/10.3390/jrfm18090484}
+\renewcommand{\DatoFuentesDatos}{Bolsa del Pacífico Sur (SPX): precios de fin de mes de 18 empresas, agosto de 2019 a junio de 2025. Yahoo Finance (consultado el 9 de julio de 2025): precios de fin de mes en US\$ de BTC, ETH, ALGO, ADA, HBAR, QNT, XLM, XDC y XRP. Tasa libre de riesgo: bono público a 1 año (5~\%).}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    La bolsa de Fiyi funciona desde 1979, pero sigue poco desarrollada: opera con corredores tradicionales, con poco volumen y sin venta en corto. En el Pacífico, Vanuatu y Tuvalu se abrieron a las criptos, mientras que Fiyi declaró ilegal operarlas con fondos locales.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    Los estudios que hallan beneficios de sumar criptos a los activos tradicionales se centran en mercados desarrollados y emergentes; no hay análisis de portafolio con criptos en pequeñas economías insulares.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Comprobar si incluir criptomonedas junto con acciones de Fiyi da mejores resultados (retorno y riesgo) que un portafolio solo de acciones.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{1/N basta:} entre criptos, la diversificación ingenua rinde casi igual que la óptima (Platanakis et al., 2018).
+      \item \textbf{Bitcoin diversifica:} mejora portafolios de divisas, oro, petróleo y acciones (Symitsi y Chalvatzis, 2019).
+      \item \textbf{Ethereum:} diversifica mejor que Bitcoin junto a acciones (Ma et al., 2020).
+      \item \textbf{Pocas sirven:} solo 7 de 52 criptos mejoran el perfil riesgo-retorno (Petukhina et al., 2021).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Compara 12 métodos con los mismos supuestos y publica todos los pesos.\par
+    \sub{Limitaciones}
+    Estima 27 activos con solo 70 meses. Impone como restricción un Sharpe mínimo de 2.15, por eso casi todos los portafolios salen con 2.150. El «fuera de muestra» usa precios pronosticados en Excel, no datos nuevos. Dice que XRP pesa «entre 1 y 3~\%», pero su tabla va de 0.3~\% a 2.7~\%. Habla de 70 y de 71 meses para la misma muestra y en la Sección~4.3 invierte el orden de sus dos criterios. Anuncia 18 acciones pero lista 17 siglas (falta KGF).
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos mensuales: 18 acciones y 9 criptos \\
+      Métodos  & 12 portafolios: 1/N, MinVar, MaxSharpe, semivarianza, Sortino, equivalente cierto, Omega, volatilidad alcista/bajista, diversificación, decorrelación, RMD y Sharpe ajustado \\
+      Supuestos & Solo posiciones largas, pesos que suman 100~\%, aversión al riesgo $\gamma$~=~1 \\
+      Criterios & I: mayor retorno medio; II: mayor razón retorno/riesgo \\
+      Robustez & Pronóstico de 24 meses (T~=~94) y simulaciones de Monte Carlo con Cholesky \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Razón retorno/riesgo por método: solo acciones (punteado) frente a acciones con criptos (verde).}{Fuente: Kumar et al. (2025), Figura 6. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} con criptos, la razón sube en 8 de 12 métodos (por ejemplo, MinVar de \cifra{2.84} a \cifra{2.97}); baja en los cuatro métodos que buscan más retorno (MaxSort, MaxCEQ, MaxOmega y MaxUDVol).\par}
+  \end{bloque}
+  \BloqueAporte{Muestra que, con pocos datos y alta volatilidad, la cripto entra al portafolio óptimo solo con un peso pequeño; para el tema 72, el riesgo de BTC debe medirse también dentro de un portafolio, no solo aislado.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{1/N solo acciones:} retorno anual de \cifra{4~\%}, desviación de \cifra{9.3~\%} y Sharpe de \cifra{$-$0.112}, por debajo de la tasa libre de riesgo.
+      \item \textbf{1/N con criptos:} retorno de \cifra{14.1~\%}, Sharpe de \cifra{0.321} y razón retorno/riesgo de \cifra{0.497} frente a \cifra{0.426}.
+      \item \textbf{Optimizados:} solo acciones rinden entre \cifra{20.6~\%} y \cifra{24.7~\%}; con criptos, MaxCEQ llega a \cifra{33.8~\%} (desviación de \cifra{13.4~\%}).
+      \item \textbf{Una sola cripto:} XRP aparece en los 12 métodos, con pesos de \cifra{0.3~\%} a \cifra{2.7~\%}; en la muestra real, Bitcoin y Ethereum no entran en ningún portafolio optimizado.
+      \item \textbf{Ambos criterios:} solo 1/N y MaxSharpe (\cifra{23.5~\%} frente a \cifra{22.4~\%}).
+      \item \textbf{Robustez:} el pronóstico y las simulaciones repiten casi las mismas acciones y XRP, con pequeñas exposiciones a XDC y QNT.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Una exposición pequeña a ciertas criptos puede mejorar la diversificación y los retornos.
+      \item Fiyi debería revisar su política sobre activos digitales y educar en criptofinanzas.
+      \item Limitaciones: sin Treynor ni alfa de Jensen y prohibición legal en Fiyi.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

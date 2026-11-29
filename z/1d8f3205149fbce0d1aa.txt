@@ -1,0 +1,87 @@
+% Póster 13 · Bonga-Bonga y Khalique (2025) · International Journal of Financial Studies
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{13}
+\renewcommand{\DatoTituloES}{La relación dinámica entre la moneda digital y otros activos financieros en mercados desarrollados y emergentes}
+\renewcommand{\DatoTituloEN}{The Dynamic Relationship Between Digital Currency and Other Financial Assets in Developed and Emerging Markets}
+\renewcommand{\DatoAutores}{Lumengo Bonga-Bonga y Muhammad Khalique}
+\renewcommand{\DatoRevista}{International Journal of Financial Studies}
+\renewcommand{\DatoVolumen}{13(4), art. 205}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.3390/ijfs13040205}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Bonga-Bonga, L. y Khalique, M. (2025). The dynamic relationship between digital currency and other financial assets in developed and emerging markets. \textit{International Journal of Financial Studies, 13}(4), 205. https://doi.org/10.3390/ijfs13040205}
+\renewcommand{\DatoFuentesDatos}{Thomson Reuters Eikon y Yahoo Finance: precios diarios de Bitcoin, Ethereum y Ripple, del índice ALSI y el tipo de cambio rand/dólar (Sudáfrica), y del S\&P 500 y el índice del dólar USDX (EE.\,UU.). Datos y códigos a solicitud.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Las criptomonedas nacieron como medio de pago, pero hoy se usan para invertir, cubrirse y especular. La mayoría de estudios sobre su vínculo con acciones y divisas se hizo en países desarrollados, y los mercados en distinta etapa de desarrollo pueden comportarse de forma diferente (Mensah y Alagidede, 2017).
+  \end{bloque}
+  \begin{bloque}{Problema}
+    No se sabía si el contagio entre criptos, acciones y divisas es igual en una economía emergente y en una desarrollada, ni si cambia entre el corto y el largo plazo. Tampoco se había estudiado con análisis de redes basado en teoría de grafos.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    \begin{enumerate}
+      \item Medir el derrame de choques entre criptos, acciones y divisas en Sudáfrica (emergente) y EE.\,UU. (desarrollado).
+      \item Comparar el corto y el largo plazo.
+      \item Identificar los activos más influyentes con análisis de redes.
+    \end{enumerate}
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Divisas:} hay un flujo de información considerable entre tipos de cambio y criptos (Park et al., 2021).
+      \item \textbf{Aislamiento:} Bitcoin, Litecoin y Ripple estaban aislados de bonos, VIX y oro (Corbet et al., 2018).
+      \item \textbf{Asimetría:} el derrame entre Bitcoin y activos tradicionales es débil y mayor con retornos negativos (Zeng et al., 2020).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Compara un país emergente con uno desarrollado, separa corto y largo plazo y añade redes.\par
+    \sub{Limitaciones}
+    Los autores reconocen que un país no representa a todos los emergentes. El resumen menciona solo BTC y ETH, aunque también analiza XRP; y en la Figura 1 el salto aparece antes de 2020 en el eje, aunque el texto lo atribuye a la COVID-19.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos diarios (×100) de BTC, ETH y XRP; ALSI y USDZAR (Sudáfrica); S\&P 500 y USDX (EE.\,UU.) \\
+      Periodo  & Noviembre de 2017 a septiembre de 2022 \\
+      Modelo   & Índice de derrames de Diebold y Yilmaz (2012, 2014), VAR(4) elegido con AIC; ventana móvil de 200 días \\
+      Plazos   & Filtro de Hodrick-Prescott: tendencia (largo plazo) y ciclo (corto plazo) \\
+      Redes    & Centralidad de vector propio, intermediación y comunidades; robustez con horizontes de 2, 5 y 10 días y ventanas de 200 y 250 días \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.84}{Índice de derrame total en el tiempo (\%), ventana móvil de 200 días: EE.\,UU. (rojo) y Sudáfrica (negro).}{Fuente: Bonga-Bonga y Khalique (2025), Figura 1. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} ambas economías siguen la misma tendencia; el derrame salta con fuerza en el episodio que los autores asocian a la COVID-19, y EE.\,UU. queda casi siempre por encima de Sudáfrica.\par}
+  \end{bloque}
+  \BloqueAporte{Compara un mercado emergente con uno desarrollado usando acciones y tipo de cambio locales: es el mismo diseño del tema 72 con la BVL y el sol. Sugiere separar corto y largo plazo.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Derrame total:} \cifra{35.91~\%} en Sudáfrica y \cifra{37.88~\%} en EE.\,UU.
+      \item \textbf{El contagio ocurre sobre todo entre criptos:} ETH aporta \cifra{46.06~\%} de la varianza de pronóstico de BTC, pero solo \cifra{4.90~\%} a la del ALSI y \cifra{2.77~\%} a la del rand.
+      \item \textbf{Transmisores netos:} BTC (\cifra{3.09}) y ETH (\cifra{10.62}) en Sudáfrica; BTC (\cifra{4.56}) y ETH (\cifra{11.60}) en EE.\,UU. Receptores: XRP, las bolsas (ALSI \cifra{$-$6.42}; S\&P 500 \cifra{$-$5.35}) y las divisas.
+      \item \textbf{Bolsa desarrollada más integrada:} el S\&P 500 transmite \cifra{17.53~\%} al sistema; el ALSI, \cifra{11.09~\%}.
+      \item \textbf{Largo plazo en EE.\,UU.:} el S\&P 500 y el USDX también pasan a ser transmisores netos.
+      \item \textbf{Redes:} ETH es el activo más central (vector propio \cifra{1.00} en todos los casos).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item A corto plazo, BTC y ETH transmiten choques a acciones y divisas en ambos países.
+      \item A largo plazo, los inversionistas aversos al riesgo se refugian en acciones y divisas, que se vuelven transmisoras en EE.\,UU.
+      \item Use el largo plazo para estrategias de comprar y mantener, y el corto plazo para rebalancear carteras. A futuro: más países, materias primas y bonos.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

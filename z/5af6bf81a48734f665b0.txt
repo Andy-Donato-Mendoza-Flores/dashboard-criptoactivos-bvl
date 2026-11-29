@@ -1,0 +1,249 @@
+% ==========================================================================
+% plantilla_poster.tex  ·  Plantilla común de los 40 pósteres de literatura
+% Finanzas I (055D) · UNCP · Unidad II · Tema 72
+% Elaborador: Andy Donato Mendoza Flores (2024200509B)
+%
+% Uso: cada poster.tex declara \documentclass{article}, hace
+%      \input{plantilla_poster}, redefine los datos con \Dato... y escribe las tres columnas con
+%      \ColumnaUno{...} \ColumnaDos{...} \ColumnaTres{...} dentro de \Poster.
+% Requiere en Colab: texlive-latex-extra texlive-fonts-recommended
+%                    texlive-pictures
+% ==========================================================================
+% (La clase \documentclass{article} se declara en cada poster.tex)
+
+% ---------- Página: mismo tamaño que los pósteres de la Unidad I ----------
+\usepackage[paperwidth=109.2cm,paperheight=88.9cm,
+            left=3.4cm,right=3.4cm,top=2.0cm,bottom=2.0cm]{geometry}
+
+% ---------- Fuente sans-serif escalable ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{anyfontsize}
+\usepackage{textcomp}
+
+% ---------- Paquetes ----------
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{qrcode}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{eso-pic}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{./}{../comun/}}
+\urlstyle{same}
+
+% ---------- Colores tomados de los logos ----------
+\definecolor{verde}{RGB}{31,86,17}       % verde UNCP
+\definecolor{verdeosc}{RGB}{20,58,11}
+\definecolor{verdeclaro}{RGB}{236,243,232}
+\definecolor{dorado}{RGB}{238,202,25}    % dorado UNCP (solo filetes)
+\definecolor{rojoeco}{RGB}{215,22,22}    % rojo Facultad de Economía (acento mínimo)
+\definecolor{texto}{RGB}{30,30,30}
+\definecolor{gris}{RGB}{95,95,95}
+\definecolor{grisclaro}{RGB}{245,245,245}
+\definecolor{fondoA}{RGB}{233,241,228}    % fondo arriba (verde muy claro)
+\definecolor{fondoB}{RGB}{252,249,236}    % fondo abajo (marfil)
+
+% ---------- Fondo con textura y relieve ----------
+\AddToShipoutPictureBG{%
+\begin{tikzpicture}[remember picture,overlay]
+  % degradado general
+  \shade[top color=fondoA,bottom color=fondoB]
+    (current page.south west) rectangle (current page.north east);
+  \begin{scope}[shift={(current page.south west)}]
+  % rejilla de puntos (textura)
+  \foreach \x in {1,3,...,109}{\foreach \y in {1,3,...,89}{
+    \fill[verde,opacity=0.07] (\x,\y) circle (1.6mm);}}
+  % ondas tipo serie financiera (relieve de fondo)
+  \foreach \k/\op in {0/0.10,1/0.07,2/0.05}{
+    \draw[verde,line width=9pt,opacity=\op,line cap=round]
+      plot[smooth,domain=0:109.2,samples=90]
+      (\x,{9+3.2*\k+2.6*sin(0.52*\x r)+1.4*sin(1.3*\x r)});}
+  \foreach \k/\op in {0/0.12,1/0.08}{
+    \draw[dorado,line width=7pt,opacity=\op,line cap=round]
+      plot[smooth,domain=0:109.2,samples=90]
+      (\x,{4+2.5*\k+2*sin((0.4*\x+1) r)+1.1*sin(1.1*\x r)});}
+  \end{scope}
+  % anillos suaves en las esquinas
+  \foreach \r/\op in {34/0.06,26/0.07,18/0.08}{
+    \draw[verde,line width=26pt,opacity=\op] (current page.north east) circle (\r cm);
+    \draw[dorado,line width=20pt,opacity=\op] (current page.south west) circle (\r cm);}
+  % franjas laterales
+  \fill[verde] (current page.north west) rectangle ($(current page.south west)+(0.9cm,0)$);
+  \fill[dorado] ($(current page.north west)+(0.9cm,0)$) rectangle ($(current page.south west)+(1.3cm,0)$);
+  \fill[verde] (current page.north east) rectangle ($(current page.south east)+(-0.9cm,0)$);
+  \fill[dorado] ($(current page.north east)+(-0.9cm,0)$) rectangle ($(current page.south east)+(-1.3cm,0)$);
+\end{tikzpicture}}
+
+% ---------- Tamaños de letra ----------
+\newcommand{\cuerpo}{\fontsize{27}{35}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000 }
+\newcommand{\pequena}{\fontsize{23}{29}\selectfont}
+\newcommand{\minima}{\fontsize{20}{26}\selectfont}
+
+% ---------- Texto: alineado a la izquierda, sin cortar palabras ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\pagestyle{empty}
+\color{texto}
+
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.25em,topsep=0.2em,parsep=0pt,
+                  label={\color{verde}\rule[0.18em]{0.42em}{0.42em}}}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0.25em,topsep=0.2em,parsep=0pt,
+                    label={\color{verde}\bfseries\arabic*.}}
+
+% ---------- Datos del artículo (cada poster.tex los redefine) ----------
+\newcommand{\DatoNumero}{00}
+\newcommand{\DatoTituloES}{Título en español}
+\newcommand{\DatoTituloEN}{Original title in English}
+\newcommand{\DatoAutores}{Autores del artículo}
+\newcommand{\DatoRevista}{Revista}
+\newcommand{\DatoAnio}{2024}
+\newcommand{\DatoVolumen}{Vol.}
+\newcommand{\DatoCuartil}{Q1}
+\newcommand{\DatoDOI}{10.0000/xxxx}
+\newcommand{\DatoLicencia}{CC BY 4.0}
+\newcommand{\DatoReferencia}{Referencia APA 7}
+\newcommand{\DatoFuentesDatos}{Fuentes de datos del artículo}
+
+% ---------- Bloques de contenido ----------
+% \begin{bloque}{TÍTULO} ... \end{bloque}
+\newtcolorbox{bloque}[1]{enhanced,breakable=false,
+  colback=white,colframe=verde!70!black,boxrule=1.6pt,arc=12pt,
+  drop fuzzy shadow={black!55},
+  colbacktitle=verde,coltitle=white,
+  title style={left color=verdeosc,right color=verde!80!white},
+  fonttitle=\bfseries\fontsize{36}{42}\selectfont,
+  title={\MakeUppercase{#1}},
+  toptitle=0.45cm,bottomtitle=0.40cm,lefttitle=0.9cm,
+  left=0.9cm,right=0.9cm,top=0.6cm,bottom=0.6cm,
+  overlay={\draw[dorado,line width=6pt]
+           ([xshift=1.1pt]title.south west)--([xshift=-1.1pt]title.south east);},
+  before upper={\cuerpo\raggedright},
+  after={\par\vspace{0.7cm plus 1fill}}}
+
+% Resaltado de cifras del artículo
+\newcommand{\cifra}[1]{{\bfseries\color{verdeosc}#1}}
+% Subtítulo dentro de un bloque
+\newcommand{\sub}[1]{{\bfseries\color{verde}#1}\par}
+
+% Ficha de metodología: \begin{ficha} Datos & ... \\ \end{ficha}
+\newenvironment{ficha}{%
+  \par\rowcolors{1}{verdeclaro}{white}%
+  \renewcommand{\arraystretch}{1.35}%
+  \tabularx{\linewidth}{@{\hspace{0.4em}}>{\bfseries\leavevmode\color{verde}\raggedright}p{0.22\linewidth}>{\leavevmode\raggedright\arraybackslash}X@{\hspace{0.4em}}}}%
+  {\endtabularx\par}
+
+% Figura destacada del artículo
+% \FiguraDestacada{archivo}{ancho relativo}{Título en español}{Fuente: ...}
+\newcommand{\FiguraDestacada}[4]{%
+  \begin{center}
+    \includegraphics[width=#2\linewidth,keepaspectratio]{#1}
+  \end{center}
+  \vspace{-0.3em}
+  {\pequena\textbf{\color{verde}Figura.} #3\par}
+  {\minima\color{gris}#4\par}}
+
+% Recuadro final: fuente de datos + QR al DOI + referencia APA 7
+\newcommand{\BloqueFuenteQR}{%
+  \begin{bloque}{Fuente de datos y código QR}
+    \begin{minipage}[t]{0.66\linewidth}\vspace{0pt}
+      \pequena\raggedright
+      \sub{Datos usados por el artículo}
+      \DatoFuentesDatos\par\vspace{0.5em}
+      \sub{Referencia (APA 7)}
+      \DatoReferencia\par
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.30\linewidth}\vspace{0pt}\centering
+      \href{https://doi.org/\DatoDOI}{%
+        \qrcode[height=0.92\linewidth,level=M]{https://doi.org/\DatoDOI}}\par
+      \vspace{0.3em}
+      {\minima\color{gris} Escanee para abrir el artículo\par
+       \url{https://doi.org/\DatoDOI}\par}
+    \end{minipage}
+  \end{bloque}}
+
+% ---------- Encabezado ----------
+\newsavebox{\cajaencabezado}
+\newcommand{\Encabezado}{%
+  \begin{tcolorbox}[enhanced,colback=white,opacityback=0.88,colframe=white,
+      opacityframe=0.88,arc=18pt,boxrule=0pt,drop fuzzy shadow={black!45},
+      left=1.2cm,right=1.2cm,top=0.9cm,bottom=0.9cm,
+      overlay={\draw[dorado,line width=6pt]
+        ([xshift=40cm]frame.north west)--([xshift=-40cm]frame.north east);}]
+  \begin{minipage}[c]{0.11\linewidth}\centering
+    \includegraphics[width=\linewidth]{logo_uncp.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.74\linewidth}\centering
+    {\fontsize{25}{30}\selectfont\color{gris}\bfseries
+      REVISIÓN DE LITERATURA · PÓSTER N.\textordmasculine\ \DatoNumero\ DE 40\par}
+    \vspace{0.55cm}
+    {\fontsize{66}{78}\selectfont\bfseries\color{verde}\DatoTituloES\par}
+    \vspace{0.45cm}
+    {\fontsize{33}{41}\selectfont\itshape\color{gris}\DatoTituloEN\par}
+    \vspace{0.55cm}
+    {\fontsize{33}{41}\selectfont\bfseries\DatoAutores\par}
+    \vspace{0.25cm}
+    {\fontsize{27}{34}\selectfont \textit{\DatoRevista}, \DatoVolumen\ (\DatoAnio)
+      \enspace·\enspace \DatoCuartil
+      \enspace·\enspace DOI: \href{https://doi.org/\DatoDOI}{\DatoDOI}\par}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.11\linewidth}\centering
+    \includegraphics[width=0.96\linewidth]{logo_economia.png}
+  \end{minipage}
+  \end{tcolorbox}
+  \vspace{0.6cm}
+  \begin{tcolorbox}[enhanced,colback=verde,colframe=verde,arc=8pt,boxrule=0pt,
+      interior style={left color=verdeosc,right color=verde!85!white},
+      drop fuzzy shadow={black!55},
+      left=1cm,right=1cm,top=0.45cm,bottom=0.45cm,
+      overlay={\draw[dorado,line width=7pt]
+               (frame.south west)--(frame.south east);}]
+    \centering\color{white}\fontsize{25}{31}\selectfont
+    \textbf{Elaborado por: Andy Donato Mendoza Flores} (código 2024200509B)
+    \enspace·\enspace Escuela Profesional de Economía, UNCP
+    \enspace·\enspace Finanzas I (055D), 2026-II
+    \enspace·\enspace Docente: Dr. Ciro Iván Machacuay Meza
+  \end{tcolorbox}}
+
+% ---------- Columnas con control de desborde ----------
+\newlength{\anchocol}
+\newlength{\separacion}
+\setlength{\separacion}{2.0cm}
+\newlength{\altocol}
+\newsavebox{\cajacol}
+\newcommand{\ColumnaGenerica}[2]{% #1 nombre, #2 contenido
+  \sbox{\cajacol}{\begin{minipage}[t]{\anchocol}#2\end{minipage}}%
+  \ifdim\dimexpr\ht\cajacol+\dp\cajacol\relax>\altocol
+    \typeout{^^J!!! DESBORDE en la columna #1: ocupa
+      \the\dimexpr\ht\cajacol+\dp\cajacol\relax\space y caben \the\altocol^^J}%
+  \else
+    \typeout{^^JOK columna #1: ocupa
+      \the\dimexpr\ht\cajacol+\dp\cajacol\relax\space de \the\altocol^^J}%
+  \fi
+  \begin{minipage}[t][\altocol][t]{\anchocol}\vspace{0pt}#2\par\vspace{-0.7cm plus -1fill}\end{minipage}}
+\newcommand{\ColumnaUno}[1]{\ColumnaGenerica{1}{#1}\hspace{\separacion}}
+\newcommand{\ColumnaDos}[1]{\ColumnaGenerica{2}{#1}\hspace{\separacion}}
+\newcommand{\ColumnaTres}[1]{\ColumnaGenerica{3}{#1}}
+
+% \Poster{columnas}: arma la página y calcula el alto disponible
+\newcommand{\Poster}[1]{%
+  \sbox{\cajaencabezado}{\begin{minipage}{\textwidth}\Encabezado\end{minipage}}%
+  \setlength{\anchocol}{\dimexpr(\textwidth-2\separacion)/3-2pt\relax}%
+  \setlength{\altocol}{\dimexpr\textheight-\ht\cajaencabezado-\dp\cajaencabezado-2.6cm\relax}%
+  \noindent\usebox{\cajaencabezado}\par
+  \vspace{1.2cm}%
+  \noindent#1\par}
+
+% Bloque breve: cómo usa el estudiante el artículo en su tema
+\newcommand{\BloqueAporte}[1]{%
+  \begin{bloque}{Aporte al tema 72}
+    {\pequena\textit{Riesgo de los criptoactivos frente a los activos financieros peruanos.}\par}
+    #1
+  \end{bloque}}

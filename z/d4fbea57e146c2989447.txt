@@ -1,0 +1,81 @@
+% Póster 21 · Kang, Ryu y Webb (2025) · Financial Innovation
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{21}
+\renewcommand{\DatoTituloES}{Bitcoin como activo financiero: una revisión de la literatura}
+\renewcommand{\DatoTituloEN}{Bitcoin as a financial asset: a survey}
+\renewcommand{\DatoAutores}{Daeyun Kang, Doojin Ryu y Robert I. Webb}
+\renewcommand{\DatoRevista}{Financial Innovation}
+\renewcommand{\DatoVolumen}{11, art. 101}
+\renewcommand{\DatoAnio}{2025}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1186/s40854-025-00773-0}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Kang, D., Ryu, D. y Webb, R. I. (2025). Bitcoin as a financial asset: A survey. \textit{Financial Innovation, 11}, 101. https://doi.org/10.1186/s40854-025-00773-0}
+\renewcommand{\DatoFuentesDatos}{Web of Science (Clarivate): 2\,349 artículos de 2014 a 2024 sobre el tema «Bitcoin», en las categorías Business, Finance; Business \& Economics y Economics. Análisis en R (bibliometrix 4.2.1) y VOSviewer 1.6.20.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Bitcoin nació como dinero electrónico entre pares, sin bancos ni gobiernos, pero no cumple bien las funciones del dinero (medio de cambio, depósito de valor y unidad de cuenta) y se le clasifica sobre todo como activo financiero. La SEC de EE.\,UU. aprobó \cifra{11} ETF de Bitcoin al contado.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    La investigación sobre Bitcoin es tan amplia y dispersa (ingeniería, economía y finanzas) que no se puede revisar a mano. Además, la literatura lo describe de dos formas que parecen opuestas: como activo especulativo y como refugio.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Identificar las tendencias de la investigación sobre Bitcoin en finanzas con bibliometría y ordenar los hallazgos sobre sus dos caras: activo especulativo y activo refugio.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Ineficiente:} el mercado de Bitcoin fue ineficiente de 2010 a 2013 y luego tendió a ser eficiente (Urquhart, 2016).
+      \item \textbf{Refugio débil:} solo ante caídas extremas de las bolsas asiáticas (Bouri et al., 2017b).
+      \item \textbf{Divisas:} refugio solo para algunas monedas, como CAD, CHF y GBP (Urquhart y Zhang, 2019).
+      \item \textbf{Atención:} las búsquedas en Google se correlacionan con su precio (Kristoufek, 2013).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Combina cifras bibliométricas con una lectura directa de los estudios clave, ordenados en seis tablas por tema.\par
+    \sub{Limitaciones}
+    No explica cómo eligió los estudios de las tablas. En la Tabla 1, Platanakis y Urquhart (2020) aparece con el mismo título que Elsayed et al. (2022). El panel B de la Figura 1 parece acumulado (unos 730 artículos de Bitcoin en 2023 frente a unos 525 en el panel A), sin que la nota lo aclare.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Tipo     & Revisión bibliométrica complementada con revisión cualitativa de los estudios clave \\
+      Muestra  & 2\,349 artículos de Web of Science (2014-2024) \\
+      Análisis & Publicaciones por año y por tema, nube de palabras, coocurrencia de palabras clave, coautoría y cocitación \\
+      Umbrales & De 5\,087 palabras clave, 527 aparecen 5 o más veces y 259, 10 o más; 144 de 4\,043 autores con 5 o más artículos; 201 referencias citadas 50 o más veces \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{(A) Artículos sobre Bitcoin en finanzas publicados por año, 2014-2023. (B) Artículos por tema: Bitcoin, volatilidad, oro, cobertura, ineficiencia, retornos, riesgo, refugio, mercados y economía, 2015-2023.}{Fuente: Kang et al. (2025), Figura 1 (paneles A y B uno al lado del otro). Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} la producción despega en 2018 y supera los 500 artículos al año en 2023. «Volatilidad», «oro» y «cobertura» son los temas que más crecen.\par}
+  \end{bloque}
+  \BloqueAporte{Da el marco teórico del tema 72: Bitcoin tiene dos caras, especulativo (alta volatilidad y saltos) y refugio (solo en algunos mercados y en caídas extremas). Ambas justifican medir su riesgo con VaR.}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Cuatro grupos de temas:} (1) criptos, volatilidad, retornos e incertidumbre; (2) ineficiencia y \textit{blockchain}; (3) oro, cobertura y refugio; (4) conectividad y derrames.
+      \item \textbf{Más citados:} Dyhrberg (2016a), con \cifra{770} citas; Corbet et al. (2018), con \cifra{717}; y Urquhart (2016), con \cifra{698}.
+      \item \textbf{Cara especulativa:} alta volatilidad, saltos de precio, memoria larga (mercado ineficiente) y fuerte relación con la atención y el sentimiento de los inversionistas.
+      \item \textbf{Cara de refugio:} correlación negativa con algunos activos y dependencia asimétrica en las colas; pero en varios estudios es solo refugio débil o en ciertos mercados.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Bitcoin es un activo paradójico: especulativo y, a la vez, refugio en ciertas condiciones; puede ser una clase de activo propia.
+      \item Inversionistas: aprovechar su volatilidad y usarlo para diversificar. Reguladores: proteger al inversionista.
+      \item A futuro: enfoque ASG y factores externos de su volatilidad.
+    \end{itemize}
+  \end{bloque}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

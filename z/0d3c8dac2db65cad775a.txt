@@ -1,0 +1,80 @@
+% Póster 26 · Ben Ameur, Jamaani y Abu Alfoul (2024) · Heliyon
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{26}
+\renewcommand{\DatoTituloES}{Capacidad de refugio y cobertura del oro y las criptomonedas: GARCH y regresión cuantílica en extremos geopolíticos y de mercado}
+\renewcommand{\DatoTituloEN}{Examining the safe-haven and hedge capabilities of gold and cryptocurrencies: A GARCH and regression quantiles approach in geopolitical and market extremes}
+\renewcommand{\DatoAutores}{Hanen Ben Ameur, Fouad Jamaani y Mohammed N. Abu Alfoul}
+\renewcommand{\DatoRevista}{Heliyon}
+\renewcommand{\DatoVolumen}{10(22), e40400}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q1}
+\renewcommand{\DatoDOI}{10.1016/j.heliyon.2024.e40400}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Ben Ameur, H., Jamaani, F. y Abu Alfoul, M. N. (2024). Examining the safe-haven and hedge capabilities of gold and cryptocurrencies: A GARCH and regression quantiles approach in geopolitical and market extremes. \textit{Heliyon, 10}(22), e40400. https://doi.org/10.1016/j.heliyon.2024.e40400}
+\renewcommand{\DatoFuentesDatos}{Investing.com: precios diarios en dólares del oro y Bitcoin (2 de enero de 2013 al 30 de noviembre de 2021) y de Ethereum (desde el 10 de marzo de 2016). Índice de volatilidad bursátil por enfermedades infecciosas (IDEMV) de Baker et al. e índice de riesgo geopolítico (GPR) de Caldara et al.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    La COVID-19 sometió a los sistemas financieros a una presión sin precedentes. El riesgo geopolítico (guerras, terrorismo y crisis internacionales) también mueve los mercados. En esos momentos los inversionistas buscan refugios, y se discute si las criptos pueden ocupar el lugar del oro.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    La evidencia sobre el oro y Bitcoin como refugio es contradictoria, y casi siempre se mide frente a otros activos (acciones o energía), no frente a las crisis mismas. Ethereum casi no se ha estudiado.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Evaluar si el oro, Bitcoin y Ethereum sirven de cobertura o refugio frente a la incertidumbre por pandemias (IDEMV) y el riesgo geopolítico (GPR), en mercados bajistas, normales y alcistas.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Oro frente a Bitcoin:} según el artículo, Bouri et al. (2020) hallan que el oro no fue mejor refugio que Bitcoin; Kinateder et al. (2021), lo contrario.
+      \item \textbf{Oro en pandemia:} no siempre fue refugio en la COVID-19 (Będowska-Sójka y Kliber, 2021).
+      \item \textbf{Bitcoin:} su papel de refugio es limitado, sobre todo en ciertas condiciones de mercado (Corbet et al., 2020).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Usa índices de crisis (no solo activos) y separa mercados bajistas y alcistas con regresión cuantílica.\par
+    \sub{Limitaciones}
+    Ubica el SARS en 2017 (fue en 2002-2003). En la Tabla 3 las estrellas no cuadran con los errores estándar (0.196 con error 0.142 marcado como significativo). Y un retorno diario máximo de Bitcoin de 147.4~\% es poco plausible y sugiere un error en los datos.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Retornos logarítmicos diarios ($\times$100) del oro, Bitcoin y Ethereum; cambios diarios del IDEMV y del GPR, 2013-2021 \\
+      GARCH    & Retorno con variables binarias para cambios extremos del índice (percentiles 90, 95 y 99) \\
+      Cuantiles & Regresión cuantílica (cuantiles 0.10 a 0.95) para mercado bajista, normal y alcista \\
+      Criterio & Cobertura si el activo sube cuando sube el índice ($\beta_0>0$); refugio si sube en sus cambios extremos; fuerte si es significativo, débil si no lo es \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.99}{Coeficientes de cobertura ($\beta_0$) y de refugio (sumas de $\beta$ en los percentiles 90, 95 y 99 del IDEMV) de Bitcoin por cuantil de su retorno, con bandas de confianza al 95~\%.}{Fuente: Ben Ameur et al. (2024), Figura 1 (recorte: paneles de Bitcoin). Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} $\beta_0$ es positivo solo en los cuantiles bajos y negativo en los altos, y las bandas incluyen el cero casi siempre: la protección de Bitcoin ante pandemias es débil e inestable.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Volatilidad:} desviación diaria de \cifra{1.62} (oro), \cifra{5.76} (Bitcoin) y \cifra{5.75} (Ethereum); curtosis de Bitcoin, \cifra{168.36}.
+      \item \textbf{Pandemias (GARCH):} ninguno es cobertura fuerte; Ethereum es refugio fuerte en los percentiles 90 y 95; oro y Bitcoin, refugios débiles.
+      \item \textbf{Riesgo geopolítico (GARCH):} solo el oro es cobertura fuerte ($\beta_0$~=~\cifra{0.0026}, significativo al 1~\%); Bitcoin es cobertura débil y Ethereum no lo es; los tres, refugios débiles.
+      \item \textbf{Por cuantiles:} el oro es refugio fuerte en mercados bajistas y alcistas; Bitcoin y Ethereum, solo ante choques pequeños de pandemia en mercados muy bajistas.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item El oro es el refugio más confiable frente a pandemias y tensiones geopolíticas.
+      \item No se recomienda usar criptos como cobertura o refugio en épocas turbulentas: reaccionan más a choques grandes como la COVID-19.
+      \item Limitaciones: datos y periodo específico.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Confirma que BTC no es un refugio confiable en crisis, a diferencia del oro. Para el tema 72, sugiere comparar el riesgo de BTC con un activo refugio y separar mercados bajistas y alcistas.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}

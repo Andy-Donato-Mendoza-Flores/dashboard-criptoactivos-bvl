@@ -1,0 +1,83 @@
+% Póster 32 · Saleem, Doumenis, Katsikas, Izadi y Koufopoulos (2024) · Journal of Risk and Financial Management
+% Elaborado por Andy Donato Mendoza Flores (UNCP). Todo el contenido sale del artículo.
+\documentclass{article}
+\input{plantilla_poster}
+
+\renewcommand{\DatoNumero}{32}
+\renewcommand{\DatoTituloES}{Descifrando las criptomonedas: una exploración de su impacto en la estabilidad financiera}
+\renewcommand{\DatoTituloEN}{Decrypting Cryptocurrencies: An Exploration of the Impact on Financial Stability}
+\renewcommand{\DatoAutores}{Mohamed Nihal Saleem, Yianni Doumenis, Epameinondas Katsikas, Javad Izadi y Dimitrios Koufopoulos}
+\renewcommand{\DatoRevista}{Journal of Risk and Financial Management}
+\renewcommand{\DatoVolumen}{17(5), art. 186}
+\renewcommand{\DatoAnio}{2024}
+\renewcommand{\DatoCuartil}{Q2}
+\renewcommand{\DatoDOI}{10.3390/jrfm17050186}
+\renewcommand{\DatoLicencia}{CC BY 4.0}
+\renewcommand{\DatoReferencia}{Saleem, M. N., Doumenis, Y., Katsikas, E., Izadi, J. y Koufopoulos, D. (2024). Decrypting cryptocurrencies: An exploration of the impact on financial stability. \textit{Journal of Risk and Financial Management, 17}(5), 186. https://doi.org/10.3390/jrfm17050186}
+\renewcommand{\DatoFuentesDatos}{TradingView (capitalización cripto), Investing.com (Dow Jones e índice del dólar) y FRED (IPC y depósitos bancarios), datos mensuales de enero de 2019 a diciembre de 2022; reportes de operaciones sospechosas. Casos FTX y Binance con noticias y documentos públicos.}
+
+\begin{document}
+\Poster{%
+\ColumnaUno{%
+  \begin{bloque}{Contexto}
+    Se esperaba que el mercado cripto superara los \cifra{2 billones de US\$} a fines de 2024. En EE.\,UU., los adultos con al menos una criptomoneda subieron \cifra{19~\%} entre 2021 y 2022, hasta \cifra{33.7 millones}. Las finanzas descentralizadas (DeFi) y los NFT amplían su uso, y la quiebra de FTX mostró sus riesgos.
+  \end{bloque}
+  \begin{bloque}{Problema}
+    La literatura es fragmentada y contradictoria sobre cómo afectan las criptos a la bolsa, al dólar, a la inflación, a la banca y a los delitos financieros en EE.\,UU.
+  \end{bloque}
+  \begin{bloque}{Objetivo}
+    Examinar la relación entre la capitalización del mercado cripto y la estabilidad financiera de EE.\,UU.: bolsa (Dow Jones), dólar, inflación, depósitos bancarios y reportes de operaciones sospechosas.
+  \end{bloque}
+  \begin{bloque}{Qué dicen otros autores}
+    \begin{itemize}
+      \item \textbf{Bolsa:} la correlación cripto-bolsa es significativa desde 2017 (Sharma, 2022).
+      \item \textbf{Dólar:} correlación débil o nula (Erdaş y Caglar, 2018).
+      \item \textbf{Inflación:} se duda de las criptos como cobertura (Conlon et al., 2021).
+      \item \textbf{Banca:} podrían debilitar a la banca tradicional (Berentsen y Schär, 2018).
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Apreciación crítica}
+    \sub{Fortalezas}
+    Combina regresión, Granger y dos casos reales (FTX y Binance).\par
+    \sub{Limitaciones}
+    Regresa niveles en logaritmo con tendencia (riesgo de regresión espuria). Los «coeficientes» (9.518 para el Dow Jones) no coinciden con las pendientes de su Figura 1 (alrededor de 0.12) y parecen interceptos. Para los depósitos da $R^2$ de 0.802 y luego 19.8~\%. Presenta a Binance como caso de cumplimiento, aunque en noviembre de 2023 se declaró culpable en EE.\,UU. por violar normas contra el lavado.
+  \end{bloque}
+}%
+\ColumnaDos{%
+  \begin{bloque}{Metodología}
+    \begin{ficha}
+      Datos    & Mensuales, enero de 2019 a diciembre de 2022; todas las variables en logaritmo natural \\
+      Variable explicativa & Capitalización total del mercado cripto \\
+      Modelos  & Regresión lineal simple por hipótesis, causalidad de Granger y corrección de Newey-West \\
+      Hipótesis & H1 Dow Jones, H2 índice del dólar, H3 IPC, H4 depósitos bancarios; además, reportes de operaciones sospechosas \\
+      Casos    & Quiebra de FTX y crecimiento de Binance (análisis temático) \\
+    \end{ficha}
+  \end{bloque}
+  \begin{bloque}{Gráfico destacado}
+    \FiguraDestacada{figura.png}{0.74}{Diagramas de dispersión de la capitalización cripto (en logaritmo) frente al Dow Jones, el índice del dólar, el IPC, los depósitos bancarios y los reportes de operaciones sospechosas.}{Fuente: Saleem et al. (2024), Figura 1. Licencia CC BY 4.0.}
+    \vspace{0.3em}
+    {\pequena\textbf{Lectura:} el Dow Jones y los depósitos suben junto con la capitalización cripto; con el dólar la recta es casi plana e incluso negativa.\par}
+  \end{bloque}
+}%
+\ColumnaTres{%
+  \begin{bloque}{Resultados}
+    \begin{itemize}
+      \item \textbf{Bolsa:} $R^2$~=~\cifra{0.841}; la capitalización cripto causa (Granger) al Dow Jones (F~=~\cifra{6.485}), no al revés.
+      \item \textbf{Dólar:} $R^2$~=~\cifra{0.034}; el dólar causa a las criptos (F~=~\cifra{3.296}, p~=~\cifra{0.047}).
+      \item \textbf{Inflación:} $R^2$ cercano a \cifra{0.47}; las criptos causan al IPC (F~=~\cifra{5.712}, p~=~\cifra{0.007}).
+      \item \textbf{Banca:} relación positiva con los depósitos, sin causalidad de Granger.
+      \item \textbf{Delitos:} la capitalización media explica \cifra{79.2~\%} de los reportes de operaciones sospechosas.
+    \end{itemize}
+  \end{bloque}
+  \begin{bloque}{Conclusiones}
+    \begin{itemize}
+      \item Hoy las criptos tienen un efecto limitado en la estabilidad financiera de EE.\,UU., pero su integración exige vigilancia.
+      \item El caso FTX muestra el riesgo; Binance, según los autores, la integración posible.
+      \item Recomiendan marcos regulatorios sólidos contra el uso ilícito.
+    \end{itemize}
+  \end{bloque}
+  \BloqueAporte{Muestra el evento FTX (evento B del tema 72) y advierte, con sus propias fallas, que una correlación entre niveles con tendencia no prueba riesgo compartido: en el tema 72 conviene trabajar con retornos.}
+  \BloqueFuenteQR
+}%
+}
+\end{document}
