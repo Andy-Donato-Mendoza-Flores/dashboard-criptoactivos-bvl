@@ -151,14 +151,14 @@ button { font: inherit; color: inherit; }
   .cover-readout { display: none; }
   .boot { font-size: 12px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .cover-title { animation: flicker 2.4s ease-out 1; }
-  .boot li { animation: bootin 0.5s ease both; }
-  .boot li:nth-child(2) { animation-delay: 0.12s; } .boot li:nth-child(3) { animation-delay: 0.24s; }
-  .boot li:nth-child(4) { animation-delay: 0.36s; } .boot li:nth-child(5) { animation-delay: 0.48s; }
-  @keyframes flicker { 0% { opacity: 0.2; } 8% { opacity: 1; } 10% { opacity: 0.35; } 14% { opacity: 1; } 100% { opacity: 1; } }
-  @keyframes bootin { from { opacity: 0.15; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
-}
+:root:not([data-mov="off"]) .cover-title { animation: flicker 2.4s ease-out 1; }
+:root:not([data-mov="off"]) .boot li { animation: bootin 0.5s ease both; }
+:root:not([data-mov="off"]) .boot li:nth-child(2) { animation-delay: 0.12s; }
+:root:not([data-mov="off"]) .boot li:nth-child(3) { animation-delay: 0.24s; }
+:root:not([data-mov="off"]) .boot li:nth-child(4) { animation-delay: 0.36s; }
+:root:not([data-mov="off"]) .boot li:nth-child(5) { animation-delay: 0.48s; }
+@keyframes flicker { 0% { opacity: 0.2; } 8% { opacity: 1; } 10% { opacity: 0.35; } 14% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes bootin { from { opacity: 0.15; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 
 /* ----------------------------- Barra superior ------------------------------ */
 .app { position: relative; z-index: 1; }
@@ -213,10 +213,8 @@ main {
 }
 .load-err { border: 1px solid var(--bad); color: var(--bad); padding: 10px 14px; margin: 0 0 18px; font-family: var(--font-data); }
 .view { display: grid; gap: 26px; }
-@media (prefers-reduced-motion: no-preference) {
-  .view.enter { animation: rise 0.55s ease both; }
-  @keyframes rise { from { opacity: 0.35; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-}
+:root:not([data-mov="off"]) .view.enter { animation: rise 0.55s ease both; }
+@keyframes rise { from { opacity: 0.35; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .sec-head { display: grid; gap: 6px; }
 .sec-head h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 3vw, 34px); letter-spacing: 0.03em; text-wrap: balance; text-shadow: 0 0 14px rgba(63, 227, 255, 0.35); }
 .sec-head p { margin: 0; color: var(--fg-2); max-width: 75ch; }
@@ -255,12 +253,11 @@ main {
 .dial .d-big { font-family: var(--font-display); font-size: 17px; font-weight: 700; fill: #eafcff; }
 .dial .d-big2 { font-family: var(--font-display); font-size: 14px; font-weight: 600; fill: var(--fg-2); }
 .dial-wrap figcaption { font-size: 13.5px; color: var(--fg-3); }
-@media (prefers-reduced-motion: no-preference) {
-  .dial .spin-slow { transform-box: view-box; transform-origin: 160px 138px; animation: spin 40s linear infinite; }
-  .dial .d-arc { stroke-dasharray: var(--len) 1000; animation: draw 1.6s ease-out both; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes draw { from { stroke-dasharray: 0 1000; } }
-}
+:root:not([data-mov="off"]) .dial .spin-slow { transform-box: view-box; transform-origin: 160px 138px; animation: spin 40s linear infinite; }
+.dial .d-arc { stroke-dasharray: var(--len) 1000; }
+:root:not([data-mov="off"]) .dial .d-arc { animation: draw 1.6s ease-out both; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes draw { from { stroke-dasharray: 0 1000; } }
 .ficha { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 1100px) { .ficha { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .ficha { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -388,7 +385,8 @@ input[type="range"] { width: 100%; accent-color: var(--amber); min-width: 0; }
 .pipe .node.alt rect { stroke: var(--amber); }
 .pipe .flow { fill: none; stroke: var(--cyan); stroke-width: 1.6; stroke-dasharray: 6 8; opacity: 0.85; }
 .pipe .flow.alt { stroke: var(--amber); }
-@media (prefers-reduced-motion: no-preference) { .pipe .flow { animation: dash 1.6s linear infinite; } @keyframes dash { to { stroke-dashoffset: -28; } } }
+:root:not([data-mov="off"]) .pipe .flow { animation: dash 1.6s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -28; } }
 .formulas { display: grid; gap: 10px; margin-bottom: 12px; }
 .formulas span { font-size: 13px; color: var(--fg-2); }
 .formula { font-family: var(--font-data); font-size: 15px; color: #eafcff; background: rgba(3, 14, 24, 0.75); border: 1px solid var(--line); padding: 8px 12px; overflow-x: auto; white-space: nowrap; margin-top: 3px; }
@@ -556,12 +554,10 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
 .down { color: var(--down); }
 .tape { position: relative; overflow: hidden; height: 30px; border-top: 1px solid var(--line); background: #01060b; }
 .tape-track { display: flex; width: max-content; height: 100%; align-items: center; }
-@media (prefers-reduced-motion: no-preference) {
-  .tape-track { animation: cinta 110s linear infinite; }
-  .tape:hover .tape-track { animation-play-state: paused; }
-  @keyframes cinta { to { transform: translateX(-50%); } }
-}
-@media (prefers-reduced-motion: reduce) { .tape { overflow-x: auto; } }
+:root:not([data-mov="off"]) .tape-track { animation: cinta 110s linear infinite; }
+:root:not([data-mov="off"]) .tape:hover .tape-track { animation-play-state: paused; }
+@keyframes cinta { to { transform: translateX(-50%); } }
+:root[data-mov="off"] .tape { overflow-x: auto; }
 .tape-seq { display: flex; align-items: center; gap: 26px; padding-right: 26px; white-space: nowrap; font-family: var(--font-data); font-size: 12.5px; }
 .tape-tag { color: #021018; background: var(--amber); padding: 1px 8px; font-size: 11px; letter-spacing: 0.08em; }
 .tape-it { display: inline-flex; gap: 7px; align-items: center; color: var(--fg-2); }
@@ -614,7 +610,8 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
 .pl-speed { display: inline-flex; gap: 4px; }
 .pl-badge { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-data); font-size: 11px; letter-spacing: 0.12em; color: var(--amber); border: 1px solid var(--amber); padding: 4px 8px; }
 .pl-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
-@media (prefers-reduced-motion: no-preference) { .pl-badge i { animation: blink 1.2s steps(2) infinite; } @keyframes blink { 50% { opacity: 0.2; } } }
+:root:not([data-mov="off"]) .pl-badge i { animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.2; } }
 @media (max-width: 640px) { .player.big .pl-time { font-size: 18px; min-width: 0; } .pl-badge { display: none; } }
 
 .boards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -629,12 +626,10 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
 .b-id span { font-size: 12.5px; color: var(--fg-2); }
 .b-max { margin-left: auto; font-family: var(--font-data); font-size: 10.5px; color: #021018; background: var(--up); padding: 1px 6px; letter-spacing: 0.08em; }
 .b-price { font-size: clamp(20px, 2vw, 26px); color: #eafcff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; }
-@media (prefers-reduced-motion: no-preference) {
-  .b-price.fl-up { animation: flup 0.5s ease; }
-  .b-price.fl-down { animation: fldown 0.5s ease; }
-  @keyframes flup { from { color: var(--up); text-shadow: 0 0 12px var(--up); } }
-  @keyframes fldown { from { color: var(--down); text-shadow: 0 0 12px var(--down); } }
-}
+:root:not([data-mov="off"]) .b-price.fl-up { animation: flup 0.5s ease; }
+:root:not([data-mov="off"]) .b-price.fl-down { animation: fldown 0.5s ease; }
+@keyframes flup { from { color: var(--up); text-shadow: 0 0 12px var(--up); } }
+@keyframes fldown { from { color: var(--down); text-shadow: 0 0 12px var(--down); } }
 .b-sub { font-size: 12.5px; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .b-chg { font-size: 14px; color: var(--fg-2); }
 .b-chg.up { color: var(--up); }
@@ -645,7 +640,8 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
 .b-stats dd { margin: 0; font-size: 13.5px; color: var(--fg); }
 .breaking { position: absolute; z-index: 4; left: 50%; top: 14px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; max-width: calc(100% - 28px); background: rgba(2, 10, 18, 0.96); border: 1px solid var(--amber); box-shadow: 0 0 26px rgba(255, 190, 92, 0.35); padding: 8px 14px; font-size: 14px; color: var(--fg); }
 .breaking b { font-family: var(--font-data); background: var(--amber); color: #021018; padding: 2px 8px; letter-spacing: 0.1em; font-size: 12px; white-space: nowrap; font-weight: 400; }
-@media (prefers-reduced-motion: no-preference) { .breaking.show { animation: brk 0.45s ease; } @keyframes brk { from { opacity: 0; transform: translate(-50%, -10px); } } }
+:root:not([data-mov="off"]) .breaking.show { animation: brk 0.45s ease; }
+@keyframes brk { from { opacity: 0; transform: translate(-50%, -10px); } }
 
 /* Sala de proyección de las figuras: escenario + lista de reproducción */
 .figs3d { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
@@ -675,6 +671,91 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
   .teatro .hp-tools { gap: 5px; }
   .teatro .hp-tools .tool { padding: 6px 9px; font-size: 12px; }
 }
+
+/* ----------------------------- Botón global de animación ------------------------------ */
+.mov-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); background: transparent; color: var(--fg-2); font-family: var(--font-data); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+.mov-btn:hover { color: var(--fg); border-color: var(--line-2); }
+.mov-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.mov-btn[aria-pressed="true"] { color: var(--amber); border-color: rgba(255, 190, 92, 0.6); }
+.mov-i { font-size: 10px; letter-spacing: -0.1em; }
+@media (max-width: 1500px) { .mov-t { display: none; } .mov-btn { padding: 6px 9px; } }
+@media (max-width: 1120px) { .mov-btn { order: 2; margin-left: auto; } }
+
+/* ----------------------------- Terminal de bolsa (sala de mercado) ------------------------------ */
+.term { display: grid; gap: 10px; }
+.term-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; padding: 7px 12px; border: 1px solid #16324a; background: #030b14; font-family: var(--font-data); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); }
+.term-status b { color: var(--fg); font-weight: 400; letter-spacing: 0.04em; }
+.ts-mk { display: inline-flex; align-items: center; gap: 8px; color: var(--amber); }
+.ts-mk i { width: 8px; height: 8px; border-radius: 50%; background: var(--up); box-shadow: 0 0 8px var(--up); }
+:root:not([data-mov="off"]) .ts-mk i { animation: blink 1.2s steps(2) infinite; }
+.ts-src { margin-left: auto; }
+@media (max-width: 760px) { .ts-src { margin-left: 0; } }
+.term-grid { display: grid; grid-template-columns: minmax(0, 1fr) 312px; grid-template-areas: "piz piz" "chart tys"; gap: 10px; align-items: start; }
+.t-piz { grid-area: piz; } .t-chart { grid-area: chart; } .t-tys { grid-area: tys; }
+@media (max-width: 1100px) { .term-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "piz" "chart" "tys"; } }
+.tpanel { min-width: 0; border: 1px solid #16324a; background: #040d17; }
+.tp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 7px 12px; background: #071726; border-bottom: 1px solid #16324a; }
+.tp-head h3 { margin: 0; font-family: var(--font-data); font-weight: 400; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+.tp-head > span { font-size: 12.5px; color: var(--fg-3); }
+.tp-scroll { overflow-x: auto; }
+/* pizarra */
+.pizarra { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.pizarra th, .pizarra td { padding: 7px 12px; border-bottom: 1px solid #0f2436; text-align: left; white-space: nowrap; }
+.pizarra thead th { font-family: var(--font-data); font-weight: 400; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-3); background: #050f1a; padding-block: 6px; }
+.pizarra .num { text-align: right; }
+.pizarra tbody tr { cursor: pointer; }
+.pizarra tbody tr:hover { background: rgba(63, 227, 255, 0.05); }
+.pizarra tbody tr.sel { background: rgba(255, 190, 92, 0.07); box-shadow: inset 3px 0 0 var(--c); }
+.pizarra tbody th { font-weight: 400; padding-left: 9px; }
+.pz-sel { display: inline-flex; align-items: center; gap: 9px; border: 0; background: transparent; color: inherit; font: inherit; padding: 0; cursor: pointer; text-align: left; }
+.pz-sel:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.pz-ico { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #04070b; font-weight: 700; font-size: 15px; flex: 0 0 auto; }
+.pz-ico.txt { font-size: 8.5px; font-family: var(--font-data); }
+.pz-id { display: grid; line-height: 1.15; }
+.pz-id b { font-family: var(--font-data); font-weight: 400; font-size: 14px; color: var(--fg); letter-spacing: 0.04em; }
+.pz-id small { font-size: 12px; color: var(--fg-3); }
+.pz-p { display: block; font-size: 15px; color: #eafcff; }
+.pz-usd { display: block; font-size: 11.5px; color: var(--fg-3); }
+.pizarra .pz-c { font-size: 14px; }
+.pizarra td.mono { font-family: var(--font-data); }
+.pizarra .spk { width: 132px; padding-block: 4px; }
+.pz-spark { display: block; width: 120px; height: 34px; }
+:root:not([data-mov="off"]) .fl-up { animation: celUp 0.7s ease-out; }
+:root:not([data-mov="off"]) .fl-down { animation: celDown 0.7s ease-out; }
+@keyframes celUp { from { background-color: rgba(63, 193, 104, 0.42); } }
+@keyframes celDown { from { background-color: rgba(237, 74, 73, 0.42); } }
+@media (max-width: 760px) { .pizarra .opt { display: none; } }
+@media (max-width: 520px) {
+  .pizarra .opt2, .pizarra .spk { display: none; }
+  .pizarra th, .pizarra td { padding: 7px 7px; }
+  .pizarra .spk { width: 70px; }
+  .pz-spark { width: 62px; height: 30px; }
+  .pz-id small { display: none; }
+  .pz-p { font-size: 13.5px; }
+}
+/* gráfico */
+.tc-tabs { display: inline-flex; gap: 2px; }
+.tc-tab { border: 1px solid #16324a; background: #050f1a; color: var(--fg-2); font-family: var(--font-data); font-size: 12px; padding: 4px 9px; cursor: pointer; letter-spacing: 0.04em; }
+.tc-tab:hover { color: var(--fg); border-color: var(--line-2); }
+.tc-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.tc-tab[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: #021018; }
+.tc-ohlc { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 7px 12px 2px; font-family: var(--font-data); font-size: 12.5px; color: var(--fg-3); min-height: 30px; }
+.tc-ohlc b { color: var(--fg); font-weight: 400; }
+.tc-ohlc em { font-style: normal; color: var(--fg); }
+.tc-ohlc .ma { color: var(--m); }
+.tc-ohlc .ma em { color: var(--fg); }
+.tc-host { position: relative; padding: 2px 0 0; }
+.tc-host canvas { display: block; width: 100%; touch-action: pan-y; }
+.tc-note { margin: 0; padding: 4px 12px 10px; font-size: 13px; color: var(--fg-3); }
+/* últimos cierres */
+.tys { width: 100%; border-collapse: collapse; font-family: var(--font-data); font-size: 12.5px; }
+.tys th, .tys td { padding: 5px 12px; border-bottom: 1px solid #0d2133; text-align: left; white-space: nowrap; }
+.tys thead th { font-weight: 400; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-3); background: #050f1a; }
+.tys .num { text-align: right; }
+.tys tbody tr:first-child td { color: #eafcff; }
+.tys tbody tr:first-child td.up { color: var(--up); }
+.tys tbody tr:first-child td.down { color: var(--down); }
+
 </style>
 </head>
 <body>
@@ -741,6 +822,7 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
         <a href="#entregables" data-view="entregables"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 16v4h16v-4"/></svg>Entregables</a>
         <a href="#repositorio" data-view="repositorio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11 7"/></svg>Repositorio</a>
       </nav>
+      <button class="mov-btn" id="movBtn" type="button" aria-pressed="false" title="Pausar las animaciones" aria-label="Pausar las animaciones"><span class="mov-i" aria-hidden="true">❚❚</span><span class="mov-t">Pausar</span></button>
     </div>
     <div class="tape" aria-label="Cotizaciones de la muestra"><div class="tape-track" id="tapeTop"></div></div>
   </header>
@@ -790,18 +872,43 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
       <div class="sec-head">
         <p class="kicker">Sala de mercado · reproducción histórica</p>
         <h2 id="h-mer">Bitcoin, ether y la bolsa de Lima, día por día</h2>
-        <p>Los 2 205 días hábiles de la muestra, del 03-01-2018 al 30-10-2026, se reproducen como un video. Precios de cierre en soles (y en dólares para BTC y ETH); el índice S&amp;P/BVL Perú General, en puntos. No son datos en tiempo real.</p>
+        <p>Una terminal de bolsa con la pizarra de cotizaciones, el gráfico de velas y los últimos cierres. Los 2 205 días hábiles de la muestra, del 03-01-2018 al 30-10-2026, se reproducen como un video. Precios de cierre en soles (y en dólares para BTC y ETH); el índice S&amp;P/BVL Perú General, en puntos. No son datos en tiempo real.</p>
       </div>
-      <div class="sala-top">
+      <div class="sala-top term" id="terminal">
+        <div class="term-status" role="group" aria-label="Sesión que se reproduce">
+          <span class="ts-mk"><i aria-hidden="true"></i>BVL · Lima</span>
+          <span class="ts-k">Sesión <b id="tsDia">—</b></span>
+          <span class="ts-k">Hora de Lima <b class="mono" id="tsReloj">—</b></span>
+          <span class="ts-src">Cierres diarios · no es tiempo real</span>
+        </div>
         <div class="sala-player" id="salaPlayer"></div>
-        <div class="boards" id="boards"></div>
+        <div class="term-grid">
+          <section class="tpanel t-piz" aria-labelledby="h-piz">
+            <header class="tp-head"><h3 id="h-piz">Pizarra</h3><span>Cotización al cierre del día · toca una fila para verla en el gráfico</span></header>
+            <div class="tp-scroll"><table class="pizarra" id="pizarra"></table></div>
+          </section>
+          <section class="tpanel t-chart" aria-labelledby="h-graf">
+            <header class="tp-head">
+              <h3 id="h-graf">Gráfico</h3>
+              <div class="tc-tabs" id="tcSym" role="group" aria-label="Activo del gráfico"></div>
+              <div class="tc-tabs" id="tcInt" role="group" aria-label="Intervalo del gráfico"></div>
+            </header>
+            <p class="tc-ohlc" id="tcOhlc"></p>
+            <div class="tc-host"><canvas id="tcCv" role="img" aria-label="Gráfico de precios"></canvas><div class="breaking" id="breaking" role="status" hidden></div></div>
+            <p class="tc-note">1S: velas semanales armadas con los cierres diarios (la apertura es el cierre de la semana anterior), con medias móviles de 10 y 40 semanas. 1D: cierre de cada día, con medias de 50 y 200 días. Abajo, la volatilidad anualizada de 63 días.</p>
+          </section>
+          <section class="tpanel t-tys" aria-labelledby="h-tys">
+            <header class="tp-head"><h3 id="h-tys">Últimos cierres</h3><span id="tysSym"></span></header>
+            <div class="tp-scroll"><table class="tys" id="tys"></table></div>
+          </section>
+        </div>
       </div>
       <figure class="hud holo-panel" data-holo="velas">
         <div class="hp-head">
-          <div class="titles"><p class="hud-label">Velas semanales · escala logarítmica · S/ 100 del 03-01-2018</p><h3>El mercado en movimiento</h3></div>
+          <div class="titles"><p class="hud-label">Vista 3D · velas semanales · escala logarítmica · S/ 100 del 03-01-2018</p><h3>El mercado en movimiento, en tres dimensiones</h3></div>
           <div class="hp-tools"><button class="tool" type="button" data-act="reset">Vista inicial</button></div>
         </div>
-        <div class="holo" id="h-velas"><div class="breaking" id="breaking" role="status" hidden></div><span class="holo-hint">Verde: la semana cerró arriba · rojo: cerró abajo · arrastra para girar</span></div>
+        <div class="holo" id="h-velas"><span class="holo-hint">Verde: la semana cerró arriba · rojo: cerró abajo · arrastra para girar</span></div>
         <figcaption class="read"><p class="note">Cada vela resume una semana con los cierres diarios: la apertura es el cierre anterior, y luego el máximo, el mínimo y el cierre de la semana. Los tres carriles comparten la escala, por eso se comparan directamente.</p></figcaption>
       </figure>
       <div class="grid-2">
@@ -1295,7 +1402,9 @@ const ZIPS = {"journal":{"name":"Journal - Andy Donato Mendoza Flores.zip","size
      PTS nube {pts,c,cols,size,al}        T  texto {p,s,c,size,bold,align,base,dx,dy,bg,border}
      K  zona de selección invisible {p,info,key}
    ========================================================================== */
-const REDUCED = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+// Movimiento: el panel se anima siempre, salvo que la persona lo pause con el botón de la barra superior
+// (la elección se recuerda en este navegador). Los botones Girar y ▶ funcionan en ambos casos.
+let REDUCED = (() => { try { return localStorage.getItem('panel-mov') === 'off'; } catch (e) { return false; } })();
 
 class Holo {
   constructor(host, opts = {}) {
@@ -1427,7 +1536,7 @@ class Holo {
     this.cv.remove(); this.tip.remove();
   }
   zoom(f) { this.dist = Math.min(this.maxDist, Math.max(this.minDist, this.dist * f)); this.lastInteract = performance.now(); this.kick(); }
-  setAuto(v) { this.autoRotate = v && !REDUCED; this.kick(); }
+  setAuto(v) { this.autoRotate = v; if (v) this.lastInteract = 0; this.kick(); }
   setActive(v) { this.active = v; if (!v && this._raf) { cancelAnimationFrame(this._raf); this._raf = null; } else this.kick(); }
   rebuild() { this.dirty = true; this.kick(); }
   replay() { this.grow = REDUCED ? 1 : 0; this._growStart = null; this.dirty = true; this.kick(); }
@@ -1449,10 +1558,10 @@ class Holo {
       this.grow = 1 - Math.pow(1 - g, 3);
       this.dirty = true; animating = true;
     }
-    const idle = t - this.lastInteract > 4500 && !this.hover;
-    if (this.autoRotate && idle) { this.yaw += this.spin * dt; animating = true; }
+    const idle = t - this.lastInteract > 2500;
+    if (this.autoRotate && idle) { this.yaw += this.spin * dt * (this.hover ? 0.35 : 1); animating = true; }
     const anim = typeof this.opts.animate === 'function' ? this.opts.animate() : this.opts.animate;
-    if (anim && !REDUCED) { this.dirty = true; animating = true; }
+    if (anim) { this.dirty = true; animating = true; }
     if (this.dirty || !this.model) { this.model = this.builder(this, this.grow); this.dirty = false; }
     this._draw();
     if (animating || t - this.lastInteract < 400) this.kick();
@@ -2182,7 +2291,7 @@ function wireTools(fig, holo) {
   const ab = $('[data-act="auto"]', fig);
   if (ab) {
     if (REDUCED) ab.setAttribute('aria-pressed', 'false');
-    holo.setAuto(ab.getAttribute('aria-pressed') === 'true');
+    holo.autoRotate = ab.getAttribute('aria-pressed') === 'true';
   }
   for (const b of $$('[data-act]', fig)) b.addEventListener('click', () => {
     const a = b.dataset.act;
@@ -3040,6 +3149,7 @@ async function iniciar() {
   Q2.idx = DATA.ev.A;
   $('#q2dia').max = S.length - 1; $('#q2dia').value = Q2.idx;
   DATA.ready = true;
+  armarMovimiento();
   prepararMercado();
   armarCinta([$('#tapeTop'), $('#tapeCover')]);
   actualizarCinta(MK.N - 1, false);
@@ -3061,6 +3171,34 @@ function makeSharpeRamp() {
     DATA.surfExt = ext;
   }
   rampa();
+}
+
+/* ---------------------------- botón global de animación ---------------------------- */
+function aplicarMovimiento() {
+  document.documentElement.dataset.mov = REDUCED ? 'off' : 'on';
+  const b = document.getElementById('movBtn');
+  if (!b) return;
+  b.setAttribute('aria-pressed', String(REDUCED));
+  b.title = REDUCED ? 'Reanudar las animaciones' : 'Pausar las animaciones';
+  b.setAttribute('aria-label', b.title);
+  b.querySelector('.mov-i').textContent = REDUCED ? '▶' : '❚❚';
+  b.querySelector('.mov-t').textContent = REDUCED ? 'Animar' : 'Pausar';
+}
+function armarMovimiento() {
+  aplicarMovimiento();
+  const b = document.getElementById('movBtn');
+  if (!b) return;
+  b.addEventListener('click', () => {
+    REDUCED = !REDUCED;
+    try { localStorage.setItem('panel-mov', REDUCED ? 'off' : 'on'); } catch (e) { /* sin almacenamiento */ }
+    if (REDUCED) {
+      if (typeof MKP !== 'undefined' && MKP.p) MKP.p.pause();
+      if (typeof SALA !== 'undefined' && SALA.pl) SALA.pl.pause();
+      for (const c of Object.values(CHARTS)) if (c) c.autoRotate = false;
+      for (const x of $$('[data-act="auto"]')) x.setAttribute('aria-pressed', 'false');
+    } else if (typeof MKP !== 'undefined' && MKP.p && !$('#v-mercado').hidden) MKP.p.play();
+    aplicarMovimiento();
+  });
 }
 </script>
 <script>
@@ -3436,7 +3574,9 @@ function makeTorresVivo(host) {
 /* ---------------------------- sala de mercado ---------------------------- */
 const MKP = { p: null, prev: -1, ban: null };
 function armarSala() {
-  armarTableros($('#boards'));
+  armarPizarra();
+  armarTerminal();
+  armarSesion();
   const marks = EVENTS.map((e) => [MK.ev[e.k], `${e.k} · ${fecha(e.f)} · ${e.t}`, e.k]);
   MKP.p = new Player($('#salaPlayer'), {
     n: MK.N, segs: 110, speeds: [1, 3, 10], speed: 3, start: MK.N - 1, big: true, badge: 'REPRODUCCIÓN 2018-2026', marks,
@@ -3448,12 +3588,13 @@ function armarSala() {
       if (i !== MKP.prev) {
         for (const e of EVENTS) { const ie = MK.ev[e.k]; if (MKP.prev >= 0 && MKP.prev < ie && i >= ie && i - MKP.prev < 40) aviso(e); }
         MKP.prev = i;
-        actualizarTableros(i);
+        actualizarTerminal(i);
         actualizarCinta(i, i !== MK.N - 1);
       }
       for (const k of ['velas', 'carrera', 'torresVivo']) if (CHARTS[k]) CHARTS[k].rebuild();
     },
   });
+  actualizarTerminal(MK.N - 1);
   MKP.p.vigilar($('#v-mercado .sala-top'), true);
 }
 function aviso(e) {
@@ -3482,6 +3623,361 @@ function armarTrio() {
         h('div', null, h('dt', null, 'Volatilidad anual'), h('dd', { class: 'mono' }, pct(R0.vol))),
         h('div', null, h('dt', null, 'Peor caída'), h('dd', { class: 'mono' }, pct(R0.mdd))))));
   }
+}
+</script>
+<script>
+'use strict';
+/* ==========================================================================
+   Terminal de bolsa: pizarra de cotizaciones, gráfico de velas con medias
+   móviles y panel de volatilidad, últimos cierres y barra de sesión.
+   Todo sale de los cierres diarios de la muestra (no hay datos intradía:
+   las velas semanales se arman con esos cierres).
+   ========================================================================== */
+const PAR = { BTC: 'BTC/PEN', ETH: 'ETH/PEN', BVL: 'S&P/BVL', TC: 'USD/PEN' };
+const NOMBRE_PAR = { BTC: 'Bitcoin', ETH: 'Ether', BVL: 'Perú General', TC: 'Tipo de cambio' };
+const MA_COL = ['#ffbe5c', '#d7e4f0'];
+const MESES_C = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
+const DIAS_SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const TERM = { sym: 'BTC', int: 'S', hover: null, i: -1, cv: null, raf: null, cs: {}, csW: {}, piz: {}, tysLast: null };
+
+const fmtP = (a, v) => (a === 'TC' ? num(v, 4) : num(v, 2));
+const fmtPU = (a, v) => (a === 'BVL' ? num(v, 2) + NB + 'pts' : 'S/' + NB + fmtP(a, v));
+const fmtEje = (a, v, paso) => (a === 'TC' ? num(v, 3) : num(v, paso < 1 ? 2 : paso < 10 ? 1 : 0));
+const flecha = (c) => (c > 0 ? '▲ ' : c < 0 ? '▼ ' : '■ ');
+function pasoBonito(rango, n) {
+  const raw = rango / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  return (f < 1.5 ? 1 : f < 2.25 ? 2 : f < 3.5 ? 2.5 : f < 7.5 ? 5 : 10) * p;
+}
+function rango52(a, i) {
+  const p = MK.P[a];
+  let hi = -Infinity, lo = Infinity;
+  for (let k = Math.max(0, i - 251); k <= i; k++) { if (p[k] > hi) hi = p[k]; if (p[k] < lo) lo = p[k]; }
+  return [hi, lo];
+}
+function diaSemana(iso) { return DIAS_SEM[new Date(iso + 'T12:00:00Z').getUTCDay()]; }
+function flash(el, c) {
+  if (REDUCED || !el) return;
+  const t = performance.now();
+  if (el._fl && t - el._fl < 260) return;  // a velocidad alta, un destello cada cuarto de segundo basta
+  el._fl = t;
+  el.classList.remove('fl-up', 'fl-down'); void el.offsetWidth; el.classList.add(c >= 0 ? 'fl-up' : 'fl-down');
+}
+
+/* ---------------------------- pizarra ---------------------------- */
+function armarPizarra() {
+  const tb = $('#pizarra');
+  if (!tb) return;
+  tb.append(h('thead', null, h('tr', null,
+    h('th', { scope: 'col' }, 'Símbolo'), h('th', { scope: 'col', class: 'num' }, 'Último'), h('th', { scope: 'col', class: 'num' }, 'Var. día'),
+    h('th', { scope: 'col', class: 'num opt' }, 'Máx. 52 sem.'), h('th', { scope: 'col', class: 'num opt' }, 'Mín. 52 sem.'),
+    h('th', { scope: 'col', class: 'num opt2' }, 'Vol. 63 d'), h('th', { scope: 'col', class: 'num opt' }, 'Caída'), h('th', { scope: 'col', class: 'spk' }, '120 días'))));
+  const body = h('tbody');
+  for (const a of ASSETS) {
+    const T0 = TICK[a];
+    const sel = h('button', { class: 'pz-sel', type: 'button', 'aria-pressed': String(a === TERM.sym), title: 'Ver ' + PAR[a] + ' en el gráfico' },
+      h('span', { class: 'pz-ico' + (T0.sym ? '' : ' txt') }, T0.sym || (a === 'BVL' ? 'BVL' : 'FX')),
+      h('span', { class: 'pz-id' }, h('b', null, PAR[a]), h('small', null, NOMBRE_PAR[a])));
+    const row = h('tr', { 'data-a': a, style: `--c:${COL[a]}`, class: a === TERM.sym ? 'sel' : '' },
+      h('th', { scope: 'row' }, sel),
+      h('td', { class: 'num' }, h('span', { class: 'pz-p mono' }, '—'), a === 'BTC' || a === 'ETH' ? h('small', { class: 'pz-usd mono' }, '') : null),
+      h('td', { class: 'num mono pz-c' }, '—'),
+      h('td', { class: 'num mono opt pz-hi' }, '—'), h('td', { class: 'num mono opt pz-lo' }, '—'),
+      h('td', { class: 'num mono opt2 pz-vol' }, '—'), h('td', { class: 'num mono opt pz-dd' }, '—'),
+      h('td', { class: 'spk' }, h('canvas', { class: 'pz-spark', 'aria-hidden': 'true' })));
+    sel.addEventListener('click', () => elegirSimbolo(a));
+    row.addEventListener('click', (e) => { if (!e.target.closest('button')) elegirSimbolo(a); });
+    body.append(row);
+    TERM.piz[a] = { row, sel, p: $('.pz-p', row), usd: $('.pz-usd', row), c: $('.pz-c', row), hi: $('.pz-hi', row), lo: $('.pz-lo', row), vol: $('.pz-vol', row), dd: $('.pz-dd', row), cv: $('.pz-spark', row), last: null };
+  }
+  tb.append(body);
+}
+function actualizarPizarra(i) {
+  for (const a of ASSETS) {
+    const t = TERM.piz[a]; if (!t) continue;
+    const c = cambio(a, i), [hi, lo] = rango52(a, i), v = MK.VOL[a][i];
+    t.p.textContent = fmtPU(a, MK.P[a][i]);
+    if (t.usd) t.usd.textContent = 'US$' + NB + num(MK.USD[a][i], 2);
+    t.c.textContent = flecha(c) + signed(c) + NB + '%';
+    t.c.className = 'num mono pz-c ' + (c > 0 ? 'up' : c < 0 ? 'down' : '');
+    t.hi.textContent = fmtPU(a, hi);
+    t.lo.textContent = fmtPU(a, lo);
+    t.vol.textContent = Number.isNaN(v) ? '—' : pct(v, 1);
+    t.dd.textContent = pct(MK.DD[a][i], 1);
+    if (t.last !== null && t.last !== i) flash(t.p.parentElement, c);
+    t.last = i;
+    chispa(t.cv, a, i);
+  }
+}
+function elegirSimbolo(a) {
+  TERM.sym = a;
+  for (const x of ASSETS) {
+    const t = TERM.piz[x]; if (!t) continue;
+    t.row.classList.toggle('sel', x === a); t.sel.setAttribute('aria-pressed', String(x === a));
+  }
+  for (const b of $$('#tcSym button')) b.setAttribute('aria-pressed', String(b.dataset.a === a));
+  TERM.tysLast = null;
+  actualizarCierres(Math.floor(MK.idx));
+  dibujarTerminal();
+}
+
+/* ---------------------------- últimos cierres ---------------------------- */
+function actualizarCierres(i) {
+  const tb = $('#tys'), a = TERM.sym;
+  if (!tb) return;
+  $('#tysSym').textContent = PAR[a];
+  const filas = [];
+  for (let k = i; k >= Math.max(0, i - 13); k--) {
+    const c = cambio(a, k);
+    filas.push(h('tr', null, h('td', { class: 'mono' }, fecha(MK.F[k])), h('td', { class: 'num mono' }, fmtP(a, MK.P[a][k])),
+      h('td', { class: 'num mono ' + (c > 0 ? 'up' : c < 0 ? 'down' : '') }, flecha(c) + signed(c) + NB + '%')));
+  }
+  if (!tb.tHead) tb.append(h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Fecha'), h('th', { scope: 'col', class: 'num' }, a === 'BVL' ? 'Puntos' : 'Cierre'), h('th', { scope: 'col', class: 'num' }, 'Var.'))), h('tbody'));
+  tb.tHead.rows[0].cells[1].textContent = a === 'BVL' ? 'Puntos' : a === 'TC' ? 'S/ por US$' : 'Cierre S/';
+  tb.tBodies[0].replaceChildren(...filas);
+  if (TERM.tysLast !== null && TERM.tysLast !== i && filas[0]) flash(filas[0], cambio(a, i));
+  TERM.tysLast = i;
+}
+
+/* ---------------------------- barra de sesión ---------------------------- */
+let RELOJ = null;
+function armarSesion() {
+  const el = $('#tsReloj');
+  if (!el) return;
+  let fmt;
+  try { fmt = new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); } catch (e) { fmt = null; }
+  const tick = () => { if (!document.hidden) el.textContent = fmt ? fmt.format(new Date()) : new Date().toLocaleTimeString(); };
+  tick();
+  clearInterval(RELOJ);
+  RELOJ = setInterval(tick, 1000);
+}
+function actualizarSesion(i) {
+  const d = $('#tsDia');
+  if (d) d.textContent = diaSemana(MK.F[i]) + ' ' + fecha(MK.F[i]);
+}
+
+/* ---------------------------- gráfico tipo terminal ---------------------------- */
+function sumasTerm() {
+  for (const a of ASSETS) {
+    const p = MK.P[a], cs = new Float64Array(p.length + 1);
+    for (let k = 0; k < p.length; k++) cs[k + 1] = cs[k] + p[k];
+    TERM.cs[a] = cs;
+    const C = MK.V[a].C, cw = new Float64Array(C.length + 1);
+    for (let k = 0; k < C.length; k++) cw[k + 1] = cw[k] + C[k];
+    TERM.csW[a] = cw;
+  }
+}
+// media móvil: diaria (n días hasta k) o semanal (n semanas hasta la semana k vista el día i)
+function mediaD(a, k, n) { return k + 1 < n ? null : (TERM.cs[a][k + 1] - TERM.cs[a][k + 1 - n]) / n; }
+function mediaS(a, k, n, i) {
+  if (k + 1 < n) return null;
+  const cw = TERM.csW[a];
+  if (k < MK.weekOf[i]) return (cw[k + 1] - cw[k + 1 - n]) / n;
+  return (cw[k] - cw[k + 1 - n] + MK.P[a][i]) / n;
+}
+function serieTerm(a, i) {
+  const pts = [];
+  if (TERM.int === 'S') {
+    const n = 78, j = MK.weekOf[i];
+    for (let k = Math.max(0, j - n + 1); k <= j; k++) {
+      const [o, hi, lo, c] = vela(a, k, i), iEnd = Math.min(MK.W[k].i1, i);
+      pts.push({ k, f: MK.F[MK.W[k].i0], iEnd, o, hi, lo, c, m1: mediaS(a, k, 10, i), m2: mediaS(a, k, 40, i), vol: MK.VOL[a][iEnd] });
+    }
+    return { n, pts, ma: ['MA 10', 'MA 40'] };
+  }
+  const n = 260;
+  for (let k = Math.max(0, i - n + 1); k <= i; k++) pts.push({ k, f: MK.F[k], iEnd: k, c: MK.P[a][k], m1: mediaD(a, k, 50), m2: mediaD(a, k, 200), vol: MK.VOL[a][k] });
+  return { n, pts, ma: ['MA 50', 'MA 200'] };
+}
+function armarTerminal() {
+  const cv = $('#tcCv');
+  if (!cv) return;
+  TERM.cv = cv;
+  sumasTerm();
+  const sym = $('#tcSym'), itv = $('#tcInt');
+  for (const a of ASSETS) {
+    const b = h('button', { class: 'tc-tab', type: 'button', 'data-a': a, 'aria-pressed': String(a === TERM.sym) }, PAR[a]);
+    b.addEventListener('click', () => elegirSimbolo(a));
+    sym.append(b);
+  }
+  for (const [k, t, ti] of [['D', '1D', 'Diario: cierres de cada día'], ['S', '1S', 'Semanal: velas armadas con los cierres diarios']]) {
+    const b = h('button', { class: 'tc-tab', type: 'button', 'data-i': k, 'aria-pressed': String(k === TERM.int), title: ti }, t);
+    b.addEventListener('click', () => { TERM.int = k; for (const x of $$('#tcInt button')) x.setAttribute('aria-pressed', String(x.dataset.i === k)); dibujarTerminal(); });
+    itv.append(b);
+  }
+  const pedir = () => { if (!TERM.raf) TERM.raf = requestAnimationFrame(() => { TERM.raf = null; dibujarTerminal(); }); };
+  cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); TERM.hover = { x: e.clientX - r.left, y: e.clientY - r.top }; pedir(); });
+  cv.addEventListener('pointerleave', () => { TERM.hover = null; pedir(); });
+  if ('ResizeObserver' in window) new ResizeObserver(pedir).observe(cv.parentElement);
+}
+function dibujarTerminal() {
+  const cv = TERM.cv;
+  if (!cv || !MK.ready) return;
+  const w = Math.round(cv.parentElement.clientWidth);
+  if (!w) return;
+  const hh = Math.round(clamp(w * 0.5, 300, 470)), dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (cv.width !== w * dpr || cv.height !== hh * dpr) { cv.width = w * dpr; cv.height = hh * dpr; cv.style.height = hh + 'px'; }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, hh);
+  const a = TERM.sym, i = Math.floor(MK.idx), S = serieTerm(a, i), P = S.pts, sem = TERM.int === 'S';
+  const AX = w < 520 ? 62 : 80, L0 = 4, T0 = 10, BOT = 24;
+  const plotW = w - L0 - AX, totH = hh - T0 - BOT, volH = Math.round(totH * 0.2), gap = 12, priceH = totH - volH - gap;
+  const slot = plotW / (S.n + 3), X = (m) => L0 + plotW - (P.length - m + 2.5) * slot;
+  // escala de precios
+  let lo = Infinity, hi = -Infinity;
+  for (const q of P) {
+    for (const v of sem ? [q.hi, q.lo, q.m1, q.m2] : [q.c, q.m1, q.m2]) if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  }
+  if (hi === lo) { hi += 1; lo -= 1; }
+  const pad = (hi - lo) * 0.08; hi += pad; lo -= pad;
+  const Y = (v) => T0 + priceH - ((v - lo) / (hi - lo)) * priceH;
+  const font = (s, wgt = 400) => `${wgt} ${s}px "Share Tech Mono", ui-monospace, monospace`;
+  // cuadrícula y eje de precios
+  const paso = pasoBonito(hi - lo, priceH > 260 ? 6 : 4);
+  ctx.font = font(11);
+  ctx.textBaseline = 'middle';
+  for (let v = Math.ceil(lo / paso) * paso; v <= hi; v += paso) {
+    const y = Math.round(Y(v)) + 0.5;
+    ctx.strokeStyle = 'rgba(120, 165, 200, 0.10)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(L0, y); ctx.lineTo(L0 + plotW, y); ctx.stroke();
+    ctx.fillStyle = '#7f97ab'; ctx.textAlign = 'left';
+    ctx.fillText(fmtEje(a, v, paso), L0 + plotW + 8, y);
+  }
+  // eje de fechas (trimestres en semanal, cada dos meses en diario)
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  let prevMes = null;
+  P.forEach((q, m) => {
+    const mm = q.f.slice(0, 7), mes = Number(q.f.slice(5, 7));
+    if (prevMes !== null && mm !== prevMes && (sem ? (mes - 1) % 3 === 0 : (mes - 1) % 2 === 0)) {
+      const x = Math.round(X(m)) + 0.5;
+      ctx.strokeStyle = 'rgba(120, 165, 200, 0.07)';
+      ctx.beginPath(); ctx.moveTo(x, T0); ctx.lineTo(x, T0 + totH); ctx.stroke();
+      ctx.fillStyle = '#7f97ab';
+      ctx.fillText(MESES_C[mes - 1] + '-' + q.f.slice(2, 4), x, hh - 7);
+    }
+    prevMes = mm;
+  });
+  // marca de agua
+  ctx.save();
+  ctx.font = `700 ${Math.round(clamp(w * 0.065, 26, 60))}px Orbitron, "Barlow", sans-serif`;
+  ctx.fillStyle = 'rgba(234, 252, 255, 0.045)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(PAR[a] + ' · ' + (sem ? '1S' : '1D'), L0 + plotW / 2, T0 + priceH / 2);
+  ctx.restore();
+  // eventos
+  for (const e of EVENTS) {
+    const ie = MK.ev[e.k];
+    if (ie > i) continue;
+    const m = P.findIndex((q) => (sem ? q.k === MK.weekOf[ie] : q.k === ie));
+    if (m < 0) continue;
+    const x = Math.round(X(m)) + 0.5;
+    ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(255, 190, 92, 0.55)';
+    ctx.beginPath(); ctx.moveTo(x, T0); ctx.lineTo(x, T0 + priceH); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#ffbe5c'; ctx.fillRect(x - 8, T0 + priceH - 17, 16, 16);
+    ctx.fillStyle = '#021018'; ctx.font = font(11); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(e.k, x, T0 + priceH - 8.5);
+  }
+  // precio: velas (semanal) o línea con área (diario)
+  if (sem) {
+    const bw = Math.max(1, Math.min(14, slot * 0.64));
+    P.forEach((q, m) => {
+      const x = X(m), up = q.c >= q.o, col = up ? UP : DOWN;
+      ctx.strokeStyle = col; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, Y(q.hi)); ctx.lineTo(Math.round(x) + 0.5, Y(q.lo)); ctx.stroke();
+      const y1 = Y(Math.max(q.o, q.c)), y2 = Y(Math.min(q.o, q.c));
+      ctx.fillStyle = col; ctx.fillRect(Math.round(x - bw / 2), Math.round(y1), Math.round(bw), Math.max(1, Math.round(y2 - y1)));
+    });
+  } else {
+    const col = COL[a];
+    ctx.beginPath();
+    P.forEach((q, m) => (m ? ctx.lineTo(X(m), Y(q.c)) : ctx.moveTo(X(m), Y(q.c))));
+    ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.lineTo(X(P.length - 1), T0 + priceH); ctx.lineTo(X(0), T0 + priceH); ctx.closePath();
+    const gr = ctx.createLinearGradient(0, T0, 0, T0 + priceH); gr.addColorStop(0, hexA(col, 0.28)); gr.addColorStop(1, hexA(col, 0));
+    ctx.fillStyle = gr; ctx.fill();
+  }
+  // medias móviles
+  ['m1', 'm2'].forEach((key, z) => {
+    ctx.beginPath(); let on = false;
+    P.forEach((q, m) => { const v = q[key]; if (v == null) { on = false; return; } if (on) ctx.lineTo(X(m), Y(v)); else { ctx.moveTo(X(m), Y(v)); on = true; } });
+    ctx.strokeStyle = MA_COL[z]; ctx.lineWidth = 1.3; ctx.stroke();
+  });
+  // línea y etiqueta del último precio
+  const ult = P[P.length - 1], cDia = cambio(a, i), colU = cDia >= 0 ? UP : DOWN, yU = Math.round(Y(ult.c)) + 0.5;
+  ctx.setLineDash([2, 3]); ctx.strokeStyle = colU; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(L0, yU); ctx.lineTo(L0 + plotW, yU); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = colU; ctx.fillRect(L0 + plotW + 1, yU - 10, AX - 2, 20);
+  ctx.fillStyle = '#04110a'; ctx.font = font(11.5, 700); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(a === 'TC' ? num(ult.c, 4) : num(ult.c, AX < 70 && ult.c >= 1000 ? 0 : 2), L0 + plotW + 6, yU);
+  // panel inferior: volatilidad de 63 días
+  const vy0 = T0 + priceH + gap, vmax = Math.max(20, ...P.map((q) => (Number.isNaN(q.vol) ? 0 : q.vol))) * 1.12;
+  const VY = (v) => vy0 + volH - (v / vmax) * volH;
+  ctx.strokeStyle = 'rgba(120, 165, 200, 0.22)'; ctx.beginPath(); ctx.moveTo(L0, vy0 - gap / 2); ctx.lineTo(L0 + plotW + AX, vy0 - gap / 2); ctx.stroke();
+  ctx.beginPath(); let empezo = false;
+  P.forEach((q, m) => { if (Number.isNaN(q.vol)) return; if (empezo) ctx.lineTo(X(m), VY(q.vol)); else { ctx.moveTo(X(m), VY(q.vol)); empezo = true; } });
+  if (empezo) {
+    ctx.strokeStyle = COL[a]; ctx.lineWidth = 1.4; ctx.stroke();
+    const mIni = P.findIndex((q) => !Number.isNaN(q.vol));
+    ctx.lineTo(X(P.length - 1), vy0 + volH); ctx.lineTo(X(mIni), vy0 + volH); ctx.closePath();
+    ctx.fillStyle = hexA(COL[a], 0.16); ctx.fill();
+  }
+  ctx.font = font(10.5); ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  const vlab = 'VOL. 63 D ' + (Number.isNaN(ult.vol) ? '—' : pct(ult.vol, 1));
+  ctx.fillStyle = 'rgba(4, 13, 23, 0.85)'; ctx.fillRect(L0 + 1, vy0, ctx.measureText(vlab).width + 8, 15);
+  ctx.fillStyle = '#9fb4c6'; ctx.fillText(vlab, L0 + 5, vy0 + 2);
+  const vtk = [100, 50, 20, 10, 5].find((v) => v <= vmax / 1.12) || 5;
+  ctx.textBaseline = 'middle'; ctx.fillStyle = '#7f97ab';
+  ctx.fillText(vtk + ' %', L0 + plotW + 8, VY(vtk));
+  ctx.strokeStyle = 'rgba(120, 165, 200, 0.10)'; ctx.beginPath(); ctx.moveTo(L0, Math.round(VY(vtk)) + 0.5); ctx.lineTo(L0 + plotW, Math.round(VY(vtk)) + 0.5); ctx.stroke();
+  // cruz del cursor
+  let q = ult, m = P.length - 1;
+  if (TERM.hover && TERM.hover.x >= L0 && TERM.hover.x <= L0 + plotW) {
+    m = Math.max(0, Math.min(P.length - 1, Math.round(P.length - 2.5 - (L0 + plotW - TERM.hover.x) / slot)));
+    q = P[m];
+    const x = Math.round(X(m)) + 0.5;
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(214, 232, 245, 0.55)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, T0); ctx.lineTo(x, T0 + totH); ctx.stroke();
+    const hy = TERM.hover.y;
+    if (hy >= T0 && hy <= T0 + priceH) {
+      ctx.beginPath(); ctx.moveTo(L0, Math.round(hy) + 0.5); ctx.lineTo(L0 + plotW, Math.round(hy) + 0.5); ctx.stroke();
+      ctx.setLineDash([]);
+      const v = lo + ((T0 + priceH - hy) / priceH) * (hi - lo);
+      ctx.fillStyle = '#d6e8f5'; ctx.fillRect(L0 + plotW + 1, hy - 10, AX - 2, 20);
+      ctx.fillStyle = '#04070b'; ctx.font = font(11.5); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(fmtEje(a, v, paso / 10), L0 + plotW + 6, hy);
+    }
+    ctx.setLineDash([]);
+    const lab = (sem ? 'sem. ' : '') + fecha(q.f);
+    ctx.font = font(11);
+    const tw = ctx.measureText(lab).width + 14, lx = clamp(x - tw / 2, L0, L0 + plotW - tw);
+    ctx.fillStyle = '#d6e8f5'; ctx.fillRect(lx, hh - BOT + 4, tw, 18);
+    ctx.fillStyle = '#04070b'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(lab, lx + tw / 2, hh - BOT + 13.5);
+  }
+  // encabezado con los valores (como en una terminal)
+  const oh = $('#tcOhlc');
+  if (oh) {
+    const parts = [h('b', null, PAR[a] + (sem ? ' · 1S' : ' · 1D'))];
+    if (sem) {
+      const cv2 = (q.c / q.o - 1) * 100;
+      parts.push(h('span', null, 'Sem. del ' + fecha(q.f)), h('span', null, 'A ', h('em', null, fmtP(a, q.o))), h('span', null, 'Máx ', h('em', null, fmtP(a, q.hi))),
+        h('span', null, 'Mín ', h('em', null, fmtP(a, q.lo))), h('span', null, 'C ', h('em', null, fmtP(a, q.c))),
+        h('span', { class: cv2 > 0 ? 'up' : cv2 < 0 ? 'down' : '' }, flecha(cv2) + signed(cv2) + NB + '% sem.'));
+    } else {
+      const cd = cambio(a, q.k);
+      parts.push(h('span', null, fecha(q.f)), h('span', null, 'Cierre ', h('em', null, fmtP(a, q.c))),
+        h('span', { class: cd > 0 ? 'up' : cd < 0 ? 'down' : '' }, flecha(cd) + signed(cd) + NB + '% día'));
+    }
+    parts.push(h('span', { class: 'ma', style: `--m:${MA_COL[0]}` }, S.ma[0] + ' ', h('em', null, q.m1 == null ? '—' : fmtP(a, q.m1))),
+      h('span', { class: 'ma', style: `--m:${MA_COL[1]}` }, S.ma[1] + ' ', h('em', null, q.m2 == null ? '—' : fmtP(a, q.m2))));
+    oh.replaceChildren(...parts);
+  }
+  cv.setAttribute('aria-label', `Gráfico ${sem ? 'semanal' : 'diario'} de ${PAR[a]} hasta el ${fecha(MK.F[i])}; último cierre ${fmtPU(a, MK.P[a][i])}.`);
+}
+function actualizarTerminal(i) {
+  actualizarPizarra(i);
+  actualizarCierres(i);
+  actualizarSesion(i);
+  dibujarTerminal();
 }
 </script>
 <script>
