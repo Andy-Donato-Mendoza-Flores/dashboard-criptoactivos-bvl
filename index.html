@@ -201,17 +201,17 @@ button { font: inherit; color: inherit; }
 .nav a svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; flex: 0 0 auto; }
 .nav a:hover { color: var(--fg); border-color: var(--line); }
 .nav a[aria-current="page"] { color: #021018; background: var(--cyan); box-shadow: 0 0 18px rgba(63, 227, 255, 0.45); }
-@media (max-width: 1480px) {
+@media (max-width: 1780px) {
   .topbar-in { gap: 14px; }
   .nav { gap: 2px; }
   .nav a { font-size: 12px; letter-spacing: 0.05em; padding: 8px 8px; gap: 6px; }
   .nav a svg { width: 14px; height: 14px; }
 }
-@media (max-width: 1300px) {
+@media (max-width: 1640px) {
   .nav a svg { display: none; }
   .brand-t span { display: none; }
 }
-@media (max-width: 1120px) {
+@media (max-width: 1240px) {
   .nav a svg { display: inline-block; }
   .brand-t span { display: block; }
   .topbar-in { flex-wrap: wrap; gap: 6px 12px; padding-block: 8px; }
@@ -341,7 +341,7 @@ table.t tr:hover td, table.t tr:hover th { background: rgba(63, 227, 255, 0.05);
 /* ----------------------------- Resultados ------------------------------ */
 .qnav, .subnav { display: flex; flex-wrap: wrap; gap: 8px; }
 .qnav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 92px); z-index: 10; padding: 8px 0; background: linear-gradient(180deg, rgba(2, 7, 13, 0.97), rgba(2, 7, 13, 0.82)); }
-@media (max-width: 1120px) { .qnav { position: static; } }
+@media (max-width: 1240px) { .qnav { position: static; } }
 .qbtn { border: 1px solid var(--line); background: rgba(3, 16, 28, 0.82); color: var(--fg-2); cursor: pointer; padding: 9px 14px; text-align: left; display: grid; min-width: 0; flex: 1 1 180px; }
 .qbtn b { font-family: var(--font-display); font-size: 13px; color: var(--cyan); letter-spacing: 0.05em; font-weight: 700; }
 .qbtn span { font-size: 13.5px; }
@@ -374,7 +374,7 @@ input[type="range"] { width: 100%; accent-color: var(--amber); min-width: 0; }
 .mix-row i { width: 11px; height: 11px; display: inline-block; flex: 0 0 auto; }
 .mix-row output, .mix-row b { font-family: var(--font-data); color: var(--amber); text-align: right; font-weight: 400; font-size: 15px; }
 .bar-bvl { height: 8px; border: 1px solid var(--line); background: rgba(43, 148, 223, 0.12); position: relative; overflow: hidden; }
-.bar-bvl i { position: absolute; inset: 0 auto 0 0; background: #2b94df; width: 95%; transition: width 0.2s ease; }
+.bar-bvl i { position: absolute; inset: 0 auto 0 0; background: #259ed6; width: 95%; transition: width 0.2s ease; }
 .presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .mix-out { margin: 0; display: grid; gap: 8px; }
 .mix-out div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: baseline; border-bottom: 1px solid rgba(80, 214, 255, 0.14); padding-bottom: 6px; }
@@ -693,7 +693,7 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
 .mov-btn[aria-pressed="true"] { color: var(--amber); border-color: rgba(255, 190, 92, 0.6); }
 .mov-i { font-size: 10px; letter-spacing: -0.1em; }
 @media (max-width: 1500px) { .mov-t { display: none; } .mov-btn { padding: 6px 9px; } }
-@media (max-width: 1120px) { .mov-btn { order: 2; margin-left: auto; } }
+@media (max-width: 1240px) { .mov-btn { order: 2; margin-left: auto; } }
 
 /* ----------------------------- Terminal de bolsa (sala de mercado) ------------------------------ */
 .term { display: grid; gap: 10px; }
@@ -774,11 +774,69 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
 .mk-wrap > .holo-panel, .mk-wrap > .grid-2 { margin-top: 16px; }
 .sala-player-wrap { position: relative; z-index: 8; }
 .sala-player-wrap .breaking { top: calc(100% + 8px); }
-@media (min-width: 1121px) and (min-height: 600px) {
+@media (min-width: 1241px) and (min-height: 600px) {
   .sala-player-wrap { position: sticky; top: var(--top-h, 92px); }
   .sala-player-wrap .player { background: #030b14; }
 }
 
+/* ----------------------------- Simulador ------------------------------ */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.calc { display: grid; gap: 12px; }
+.calc h3 { margin: 0; }
+.calc-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px 14px; align-items: end; }
+.calc-form label { display: grid; gap: 4px; min-width: 0; }
+.calc-form label span { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-3); font-family: var(--font-data); }
+.calc-form input, .calc-form select, .glos-buscar input { font: inherit; font-size: 15px; color: var(--fg); background: #030b14; border: 1px solid var(--line-2); padding: 8px 10px; min-width: 0; width: 100%; color-scheme: dark; }
+.calc-form input:focus-visible, .calc-form select:focus-visible, .glos-buscar input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.calc-quick { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.calc-dia { margin: 0; color: var(--fg-2); font-size: 14px; }
+.calc-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.calc-out .stat b { font-family: var(--font-data); font-weight: 400; font-size: 22px; }
+.calc-out .stat small { color: var(--fg-3); font-size: 12.5px; }
+.calc-out .stat.up b { color: var(--up); }
+.calc-out .stat.down b { color: var(--down); }
+.calc-out .calc-precio { grid-column: 1 / -1; }
+.calc-cv canvas { display: block; width: 100%; }
+@media (max-width: 760px) { .calc-form { grid-template-columns: minmax(0, 1fr); } .calc-out { grid-template-columns: repeat(2, minmax(0, 1fr)); } .calc-out .stat b { font-size: 18px; } }
+.mapa-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+@media (max-width: 960px) { .mapa-grid { grid-template-columns: minmax(0, 1fr); } }
+.mapa-cv canvas { display: block; width: 100%; touch-action: manipulation; }
+.mapa-cv .ramp { margin-top: 6px; }
+.mapa-side { display: grid; gap: 12px; align-content: start; }
+.mp-bar { display: flex; height: 12px; border: 1px solid var(--line); overflow: hidden; }
+.mp-bar i { display: block; height: 100%; transition: width 0.2s ease; }
+.mp-txt { margin: 6px 0 0; font-size: 14px; color: var(--fg); }
+/* ----------------------------- Conclusiones ------------------------------ */
+.concl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.concl li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; align-items: start; }
+.concl li:last-child { grid-column: 1 / -1; }
+.concl .cn { width: 42px; height: 42px; border: 1px solid var(--amber); color: var(--amber); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 19px; box-shadow: 0 0 12px rgba(255, 190, 92, 0.25); }
+.concl p { font-size: 15px; }
+@media (max-width: 860px) { .concl { grid-template-columns: minmax(0, 1fr); } }
+.sintesis { border-left: 3px solid var(--amber); }
+.sintesis p { font-size: 16px; color: var(--fg); max-width: 95ch; }
+.lim { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 6px; color: var(--fg-2); font-size: 14.5px; }
+.glos-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 20px; margin-bottom: 12px; }
+.glos-buscar { width: min(320px, 100%); }
+.glos-list { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 26px; }
+@media (max-width: 860px) { .glos-list { grid-template-columns: minmax(0, 1fr); } }
+.g-item { padding: 10px 0; border-bottom: 1px solid rgba(80, 214, 255, 0.12); min-width: 0; break-inside: avoid; }
+.g-item dt { font-family: var(--font-display); font-weight: 700; font-size: 14.5px; color: #eafcff; letter-spacing: 0.02em; margin-bottom: 3px; }
+.g-item dd { margin: 0; }
+.g-item dd p { margin: 0; font-size: 14px; }
+.g-item .formula { font-size: 14px; margin-top: 6px; }
+.ovl { text-decoration: overline; }
+.cita-list { display: grid; gap: 10px; margin-bottom: 18px; }
+.cita-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); background: rgba(3, 14, 24, 0.6); }
+.cita-item .hud-label { grid-column: 1 / -1; margin: 0; }
+.cita-txt { margin: 0 !important; color: var(--fg) !important; font-size: 14.5px; overflow-wrap: anywhere; }
+.cita-sub { margin-top: 6px !important; }
+.hash { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.hash code { font-family: var(--font-data); font-size: 13.5px; color: #eafcff; background: #030b14; border: 1px solid var(--line); padding: 8px 10px; overflow-wrap: anywhere; min-width: 0; }
+#tExtrac th, #tExtrac td { text-align: left; white-space: normal; }
+@media (min-width: 1241px) { .nav a svg { display: none; } .nav a { font-size: 12px; letter-spacing: 0.05em; padding: 8px 8px; } .brand-t span { display: none; } }
+
+.cita p code { overflow-wrap: anywhere; word-break: break-all; font-family: var(--font-data); }
 </style>
 </head>
 <body>
@@ -842,6 +900,8 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
         <a href="#datos" data-view="datos"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Datos</a>
         <a href="#resultados" data-view="resultados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M11 20V4M17 20v-7M2 20h20"/></svg>Resultados</a>
         <a href="#figuras" data-view="figuras"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Figuras 3D</a>
+        <a href="#simulador" data-view="simulador"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></svg>Simulador</a>
+        <a href="#conclusiones" data-view="conclusiones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9l2.5 2.5L16 7M8 15h8"/></svg>Conclusiones</a>
         <a href="#literatura" data-view="literatura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg>Literatura</a>
         <a href="#entregables" data-view="entregables"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 16v4h16v-4"/></svg>Entregables</a>
         <a href="#repositorio" data-view="repositorio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11 7"/></svg>Repositorio</a>
@@ -1200,9 +1260,9 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
           <div class="hud mix">
             <p class="hud-label">Arma tu cartera</p>
             <h3>Mueve los pesos y mira el resultado histórico</h3>
-            <div class="mix-row"><label for="wBTC"><i style="background:#dc6d0d"></i>Bitcoin (BTC)</label><input type="range" id="wBTC" min="0" max="100" value="5" step="1"><output id="oBTC" for="wBTC" class="mono">5 %</output></div>
-            <div class="mix-row"><label for="wETH"><i style="background:#2aaa6f"></i>Ether (ETH)</label><input type="range" id="wETH" min="0" max="100" value="0" step="1"><output id="oETH" for="wETH" class="mono">0 %</output></div>
-            <div class="mix-row fixed"><span><i style="background:#2b94df"></i>Índice BVL</span><span class="bar-bvl"><i id="barBVL"></i></span><b id="oBVL" class="mono">95 %</b></div>
+            <div class="mix-row"><label for="wBTC"><i style="background:#de7300"></i>Bitcoin (BTC)</label><input type="range" id="wBTC" min="0" max="100" value="5" step="1"><output id="oBTC" for="wBTC" class="mono">5 %</output></div>
+            <div class="mix-row"><label for="wETH"><i style="background:#816bd8"></i>Ether (ETH)</label><input type="range" id="wETH" min="0" max="100" value="0" step="1"><output id="oETH" for="wETH" class="mono">0 %</output></div>
+            <div class="mix-row fixed"><span><i style="background:#259ed6"></i>Índice BVL</span><span class="bar-bvl"><i id="barBVL"></i></span><b id="oBVL" class="mono">95 %</b></div>
             <div class="presets" role="group" aria-label="Carteras de referencia">
               <button class="tool" type="button" data-mix="0,0">100 % BVL</button>
               <button class="tool" type="button" data-mix="2,0">2 % BTC</button>
@@ -1236,6 +1296,115 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
         <p>Una sala de proyección: elige una figura en la lista o deja que corran una tras otra, como un video. Puedes pausar, llevar la barra a cualquier momento, cambiar la velocidad y girar la escena con el mouse o el dedo. «Figura original» muestra la versión del artículo.</p>
       </div>
       <div class="figs3d" id="figs3d"></div>
+    </section>
+
+    <!-- ============================ SIMULADOR ============================ -->
+    <section class="view" id="v-simulador" data-view="simulador" aria-labelledby="h-sim" hidden>
+      <div class="sec-head">
+        <p class="kicker">Simulador · con los datos del trabajo</p>
+        <h2 id="h-sim">Prueba tú mismo el riesgo y el retorno</h2>
+        <p>Dos herramientas con los mismos datos del artículo: cuánto valdría hoy una inversión hecha en cualquier día de la muestra y dónde queda tu cartera entre las 5 151 combinaciones del índice, bitcoin y ether. Son resultados históricos, sin comisiones ni impuestos; no son una recomendación de inversión.</p>
+      </div>
+
+      <div class="hud calc" id="calc">
+        <p class="hud-label">Calculadora · ¿y si hubiera invertido…?</p>
+        <h3>Elige el monto, el activo y el día de compra</h3>
+        <form class="calc-form" id="calcForm" novalidate>
+          <label><span>Monto (S/)</span><input type="number" id="cMonto" min="1" max="100000000" step="any" value="1000" inputmode="decimal"></label>
+          <label><span>Activo</span><select id="cActivo">
+            <option value="BTC">Bitcoin (BTC)</option><option value="ETH">Ether (ETH)</option>
+            <option value="BVL">Índice S&amp;P/BVL Perú General</option><option value="TC">Dólar (tipo de cambio)</option></select></label>
+          <label><span>Día de compra</span><input type="date" id="cFecha" min="2018-01-03" max="2026-10-29" value="2018-01-03"></label>
+          <div class="calc-quick" role="group" aria-label="Días de ejemplo">
+            <button class="tool" type="button" data-cf="2018-01-03">Inicio de la muestra</button>
+            <button class="tool" type="button" data-cf="2020-03-11">Pandemia (A)</button>
+            <button class="tool" type="button" data-cf="2021-11-09">Máximo de 2021</button>
+            <button class="tool" type="button" data-cf="2022-11-11">Quiebra de FTX (B)</button>
+            <button class="tool" type="button" data-cf="2024-01-10">ETF de bitcoin (C)</button>
+          </div>
+        </form>
+        <p class="calc-dia" id="cDia" aria-live="polite"></p>
+        <div class="calc-out" id="cOut" aria-live="polite"></div>
+        <div class="calc-cv"><canvas id="cCv" role="img" aria-label="Evolución del valor de la inversión"></canvas></div>
+        <p class="note">Precios de cierre en soles de la muestra común (días hábiles de la BVL, del 03-01-2018 al 30-10-2026). Bitcoin y ether se convierten a soles con el tipo de cambio del BCRP. El índice no se compra directamente: equivale a un fondo que lo replica. «Peor caída» es la mayor pérdida desde un máximo hasta un mínimo posterior mientras se mantuvo la inversión.</p>
+      </div>
+
+      <div class="hud mapa">
+        <p class="hud-label">Las 5 151 carteras del artículo · Tabla 11 y Figura 12</p>
+        <h3>Toca un punto del mapa para elegir tu cartera</h3>
+        <p>Cada punto es una combinación del índice, BTC y ETH en pasos de 1 % (rebalanceo diario, sin costos). Más a la derecha, más volatilidad; más arriba, más retorno; el color indica el ratio de Sharpe. La cartera elegida es la misma de la pregunta 4 en Resultados.</p>
+        <div class="mapa-grid">
+          <div class="mapa-cv"><canvas id="mCv" role="img" aria-label="Mapa riesgo-retorno de las 5 151 carteras"></canvas><div class="ramp" id="mRamp"></div></div>
+          <div class="mapa-side">
+            <div class="mapa-pesos" id="mPesos"></div>
+            <dl class="mix-out" id="mOut"></dl>
+            <div class="presets" role="group" aria-label="Carteras de referencia">
+              <button class="tool" type="button" data-mix="0,0">100 % BVL</button>
+              <button class="tool" type="button" data-mix="5,0">5 % BTC</button>
+              <button class="tool" type="button" data-mix="3,0">Mínima varianza</button>
+              <button class="tool" type="button" data-mix="21,1">Máximo Sharpe</button>
+              <button class="tool" type="button" data-mix="100,0">100 % BTC</button>
+              <button class="tool" type="button" data-mix="0,100">100 % ETH</button>
+            </div>
+            <a class="tool" href="#resultados" data-goq4="1">Ver la superficie 3D en Resultados ▸</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONCLUSIONES ============================ -->
+    <section class="view" id="v-conclusiones" data-view="conclusiones" aria-labelledby="h-con" hidden>
+      <div class="sec-head">
+        <p class="kicker">Cierre del artículo</p>
+        <h2 id="h-con">Lo que responde el trabajo</h2>
+        <p>Las conclusiones, las implicancias y las limitaciones del artículo; un glosario para leer el panel y la forma de citar el trabajo.</p>
+      </div>
+      <ol class="concl" id="concl"></ol>
+      <div class="hud sintesis">
+        <p class="hud-label">En síntesis</p>
+        <p>Para un inversionista peruano, los criptoactivos son mucho más riesgosos que la bolsa local cuando se miran solos, pero su riesgo se comparte poco con ella. Esto los convierte en una fuente potencial de diversificación en dosis pequeñas, siempre que se acepte la posibilidad de pérdidas extremas y se tenga en cuenta que el resultado es histórico. El trabajo muestra además que es posible construir una base de datos financieros verificable, sin descargas manuales, combinando API y web scraping.</p>
+      </div>
+      <div class="grid-2">
+        <div class="hud">
+          <p class="hud-label">Implicancias</p>
+          <h3>Qué significa para el inversionista y el regulador</h3>
+          <p><b>Para el inversionista</b>, el resultado no es que convenga invertir en criptoactivos, sino que su riesgo debe evaluarse dentro del portafolio y no de forma aislada: un activo muy volátil puede aportar diversificación si casi no se mueve con el resto, siempre que su peso sea pequeño y se acepte la posibilidad de pérdidas extremas.</p>
+          <p><b>Para el regulador y el sistema financiero</b>, la escala de los mercados de criptoactivos frente a la BVL y el interés que despiertan en la región justifican seguir de cerca su adopción local.</p>
+        </div>
+        <div class="hud">
+          <p class="hud-label">Limitaciones</p>
+          <h3>Lo que el estudio no puede afirmar</h3>
+          <ul class="lim">
+            <li>Los resultados son históricos y dependen del periodo elegido; no son una recomendación de inversión.</li>
+            <li>Los portafolios suponen rebalanceo diario sin costos de transacción ni impuestos, lo que sobreestima el beneficio alcanzable en la práctica.</li>
+            <li>El índice S&amp;P/BVL Perú General hace de cartera de mercado, pero no representa toda la riqueza invertible de un peruano.</li>
+            <li>Los retornos de los criptoactivos entre dos días hábiles acumulan lo ocurrido en fines de semana y feriados.</li>
+            <li>La API gratuita de CoinGecko solo permitió validar la ventana de 2026.</li>
+            <li>El análisis es de asociación y no establece relaciones causales.</li>
+          </ul>
+          <p class="note"><b>Futuras investigaciones:</b> modelos de correlación condicional dinámica, evaluaciones fuera de la muestra y otros activos peruanos, como bonos soberanos o el oro.</p>
+        </div>
+      </div>
+
+      <div class="hud glos">
+        <div class="glos-head">
+          <div><p class="hud-label">Glosario · cómo leer este panel</p><h3>Términos y fórmulas del artículo</h3></div>
+          <label class="glos-buscar"><span class="vh">Buscar un término</span><input type="search" id="gBuscar" placeholder="Buscar: beta, VaR, Sharpe…" autocomplete="off"></label>
+        </div>
+        <dl class="glos-list" id="glosario"></dl>
+        <p class="note" id="gVacio" hidden>No hay términos con esa palabra.</p>
+      </div>
+
+      <div class="hud cita">
+        <p class="hud-label">Cómo citar · fuentes · integridad</p>
+        <h3>Referencias en formato APA 7</h3>
+        <div class="cita-list" id="citas"></div>
+        <h3 class="cita-sub">Fuentes de los datos y fecha de extracción</h3>
+        <div class="tbl-wrap"><table class="t" id="tExtrac"></table></div>
+        <h3 class="cita-sub">Huella SHA-256 de la base procesada</h3>
+        <p>Si el archivo <code>datos_procesados/datos_procesados_2024200509B.csv</code> cambia en un solo carácter, esta huella cambia. Cualquiera puede recalcularla y compararla.</p>
+        <div class="hash"><code id="hashTxt">1292c6c170846f5991fb7ab0d76beef7692f38d3aa728f441d1d7646e76d8114</code><button class="tool" type="button" data-copiar="hashTxt">Copiar</button></div>
+      </div>
     </section>
 
     <!-- ============================ LITERATURA ============================ -->
@@ -2106,7 +2275,7 @@ function dlBtn(label, src, filename, cls = '') {
 }
 
 /* ---------------------------- navegación ---------------------------- */
-const VIEWS = ['inicio', 'mercado', 'datos', 'resultados', 'figuras', 'literatura', 'entregables', 'repositorio'];
+const VIEWS = ['inicio', 'mercado', 'datos', 'resultados', 'figuras', 'simulador', 'conclusiones', 'literatura', 'entregables', 'repositorio'];
 let current = null;
 let coverHolo = null;
 function show(v) {
@@ -2119,6 +2288,7 @@ function show(v) {
   }
   for (const a of $$('.nav a')) { if (a.dataset.view === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   if (v === 'entregables') abrirEnt(ENT.cur);
+  if (v === 'simulador') { if (typeof dibujarCalc === 'function') dibujarCalc(); if (typeof MAPA !== 'undefined') { MAPA.base = null; dibujarMapa(); } }
   window.scrollTo(0, 0);
 }
 function setCover(on) {
@@ -2871,6 +3041,7 @@ function mezclaUI() {
     fila('Máxima caída', r[6], r[6] - base[6], 'alto', (v) => pct(v), (d) => signed(d), NB + 'pp'),
   );
   $('#mixOut').setAttribute('aria-label', `Comparado con 100 % del índice BVL`);
+  if (typeof mapaCarteras === 'function') mapaCarteras();
   if (CHARTS.sharpe) CHARTS.sharpe.rebuild();
 }
 
@@ -3161,6 +3332,7 @@ async function cargar(path) {
 }
 async function iniciar() {
   armarTablas(); dial(); pipeline(); mezclaUI();
+  armarConclusiones();
   route();
   try {
     const [serie, capm, front, hist, papers, mercado, qq, valid] = await Promise.all(['data/serie_diaria.json', 'data/capm.json', 'data/frontera.json', 'data/histogramas.json', 'data/articulos.json', 'data/mercado.json', 'data/qq.json', 'data/validacion.json'].map(cargar));
@@ -3191,6 +3363,8 @@ async function iniciar() {
   q2Readout(); capmTexto(); mezclaUI();
   armarLiteratura();
   armarFiguras();
+  armarCalculadora();
+  armarMapa();
   coverHolo = makeCover($('#coverHolo'));
   if ($('#cover').classList.contains('gone')) coverHolo.setActive(false);
   armarPaneles();
@@ -4012,6 +4186,360 @@ function actualizarTerminal(i) {
   actualizarCierres(i);
   actualizarSesion(i);
   dibujarTerminal();
+}
+</script>
+<script>
+'use strict';
+/* ==========================================================================
+   Simulador (calculadora y mapa de las 5 151 carteras), conclusiones,
+   glosario y cómo citar. Todas las cifras salen de los datos del trabajo.
+   ========================================================================== */
+const ACT_NOM = { BTC: 'bitcoin', ETH: 'ether', BVL: 'el índice S&P/BVL Perú General', TC: 'dólares' };
+const soles = (v) => 'S/' + NB + num(v, 2);
+const conSigno = (v, d = 2) => (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v), d);
+
+/* ---------------------------- calculadora ---------------------------- */
+const CALC = { cv: null, res: null, raf: null };
+function idxDesde(iso) {
+  let lo = 0, hi = MK.N - 1;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (MK.F[m] < iso) lo = m + 1; else hi = m; }
+  return lo;
+}
+function armarCalculadora() {
+  const f = $('#calcForm');
+  if (!f) return;
+  CALC.cv = $('#cCv');
+  f.addEventListener('submit', (e) => e.preventDefault());
+  for (const id of ['#cMonto', '#cFecha']) $(id).addEventListener('input', calcular);
+  $('#cActivo').addEventListener('change', calcular);
+  for (const b of $$('[data-cf]')) b.addEventListener('click', () => { $('#cFecha').value = b.dataset.cf; calcular(); });
+  const pedir = () => { if (!CALC.raf) CALC.raf = requestAnimationFrame(() => { CALC.raf = null; dibujarCalc(); }); };
+  if ('ResizeObserver' in window) new ResizeObserver(pedir).observe(CALC.cv.parentElement);
+  calcular();
+}
+function calcular() {
+  const monto = Number($('#cMonto').value), a = $('#cActivo').value, iso = $('#cFecha').value;
+  const out = $('#cOut'), dia = $('#cDia');
+  if (!(monto > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+    out.replaceChildren(h('p', { class: 'note' }, 'Escribe un monto mayor que cero y elige un día de compra.'));
+    dia.textContent = ''; CALC.res = null; dibujarCalc(); return;
+  }
+  const i0 = Math.min(idxDesde(iso < MK.F[0] ? MK.F[0] : iso), MK.N - 2), N = MK.N, p = MK.P[a], p0 = p[i0];
+  const val = (k) => (monto * p[k]) / p0;
+  let maxV = -Infinity, pico = i0, peor = 0, kP = i0, kV = i0, minV = Infinity, kMin = i0, kMax = i0;
+  for (let k = i0; k < N; k++) {
+    const v = val(k);
+    if (v > maxV) { maxV = v; pico = k; kMax = k; }
+    if (v < minV) { minV = v; kMin = k; }
+    const dd = v / maxV - 1;
+    if (dd < peor) { peor = dd; kP = pico; kV = k; }
+  }
+  const fin = val(N - 1), gan = fin - monto, rend = (fin / monto - 1) * 100;
+  const anios = (Date.parse(MK.F[N - 1]) - Date.parse(MK.F[i0])) / (365.25 * 864e5);
+  const anual = anios >= 1 ? (Math.pow(fin / monto, 1 / anios) - 1) * 100 : null;
+  dia.textContent = MK.F[i0] === iso
+    ? `Compra el ${diaSemana(iso)} ${fecha(iso)} y venta al cierre del 30-10-2026 (${num(anios, 1)} años).`
+    : `El ${fecha(iso)} no hubo cotización en la muestra común; se usa el siguiente día hábil, ${diaSemana(MK.F[i0])} ${fecha(MK.F[i0])} (${num(anios, 1)} años hasta el 30-10-2026).`;
+  const precio = a === 'BVL' ? `${num(p0, 2)} puntos` : a === 'TC' ? `S/ ${num(p0, 4)} por dólar` : `${soles(p0)} por ${a === 'BTC' ? 'bitcoin' : 'ether'} (US$ ${num(MK.USD[a][i0], 2)})`;
+  const tarjeta = (lab, v, sub, cls = '') => h('div', { class: 'stat ' + cls }, h('span', null, lab), h('b', { class: 'mono' }, v), sub ? h('small', null, sub) : null);
+  out.replaceChildren(
+    tarjeta('Valor al 30-10-2026', soles(fin), `Invertiste ${soles(monto)}`, gan >= 0 ? 'up' : 'down'),
+    tarjeta('Ganancia o pérdida', (gan >= 0 ? '▲ ' : '▼ ') + 'S/' + NB + conSigno(gan), conSigno(rend, 1) + NB + '% en total', gan >= 0 ? 'up' : 'down'),
+    tarjeta('Retorno anual equivalente', anual == null ? '—' : conSigno(anual, 1) + NB + '%', anual == null ? 'Menos de un año: no se anualiza' : 'Tasa compuesta por año'),
+    tarjeta('Peor caída en el camino', peor < 0 ? '▼ ' + num(peor * 100, 1) + NB + '%' : 'Sin caídas', peor < 0 ? `Del ${fecha(MK.F[kP])} al ${fecha(MK.F[kV])}` : '', peor < -0.0005 ? 'down' : ''),
+    tarjeta('Valor más bajo', soles(minV), fecha(MK.F[kMin])),
+    tarjeta('Valor más alto', soles(maxV), fecha(MK.F[kMax])),
+  );
+  out.append(h('p', { class: 'note calc-precio' }, `Precio de compra: ${precio}. Al final: ${a === 'BVL' ? num(p[N - 1], 2) + ' puntos' : a === 'TC' ? 'S/ ' + num(p[N - 1], 4) + ' por dólar' : soles(p[N - 1])}.`));
+  CALC.res = { a, i0, monto, kP, kV, val };
+  dibujarCalc();
+}
+function dibujarCalc() {
+  const cv = CALC.cv;
+  if (!cv) return;
+  const w = Math.round(cv.parentElement.clientWidth);
+  if (!w) return;
+  const hh = Math.round(clamp(w * 0.3, 190, 270)), dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (cv.width !== w * dpr || cv.height !== hh * dpr) { cv.width = w * dpr; cv.height = hh * dpr; cv.style.height = hh + 'px'; }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, hh);
+  const R = CALC.res;
+  if (!R) return;
+  const { a, i0, monto, kP, kV, val } = R, N = MK.N, AX = 78, T = 10, B = 24, L = 4, pw = w - AX - L, ph = hh - T - B;
+  let lo = Infinity, hi = -Infinity;
+  for (let k = i0; k < N; k++) { const v = val(k); if (v < lo) lo = v; if (v > hi) hi = v; }
+  lo = Math.min(lo, monto); hi = Math.max(hi, monto);
+  const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const X = (k) => L + ((k - i0) / Math.max(1, N - 1 - i0)) * pw, Y = (v) => T + ph - ((v - lo) / (hi - lo)) * ph;
+  const fnt = (s) => `${s}px "Share Tech Mono", ui-monospace, monospace`;
+  ctx.font = fnt(11); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  const paso = pasoBonito(hi - lo, 4);
+  for (let v = Math.ceil(lo / paso) * paso; v <= hi; v += paso) {
+    const y = Math.round(Y(v)) + 0.5;
+    ctx.strokeStyle = 'rgba(120, 165, 200, 0.10)'; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke();
+    ctx.fillStyle = '#7f97ab'; ctx.fillText('S/ ' + num(v, paso < 1 ? 2 : 0), L + pw + 8, y);
+  }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  let prev = MK.F[i0].slice(0, 4);
+  for (let k = i0 + 1; k < N; k++) { const yy = MK.F[k].slice(0, 4); if (yy !== prev) { ctx.fillStyle = '#7f97ab'; ctx.fillText(yy, X(k), hh - 7); prev = yy; } }
+  // tramo de la peor caída
+  if (kV > kP) { ctx.fillStyle = 'rgba(237, 74, 73, 0.10)'; ctx.fillRect(X(kP), T, X(kV) - X(kP), ph); }
+  // monto invertido
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(214, 232, 245, 0.55)';
+  ctx.beginPath(); ctx.moveTo(L, Math.round(Y(monto)) + 0.5); ctx.lineTo(L + pw, Math.round(Y(monto)) + 0.5); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#d6e8f5'; ctx.textAlign = 'left'; ctx.font = fnt(10.5);
+  ctx.fillText('monto invertido', L + 6, Y(monto) - 6);
+  // valor de la inversión
+  const col = COL[a];
+  ctx.beginPath();
+  for (let k = i0; k < N; k++) { const x = X(k), y = Y(val(k)); if (k === i0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+  ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.stroke();
+  ctx.lineTo(X(N - 1), T + ph); ctx.lineTo(X(i0), T + ph); ctx.closePath();
+  const gr = ctx.createLinearGradient(0, T, 0, T + ph); gr.addColorStop(0, hexA(col, 0.22)); gr.addColorStop(1, hexA(col, 0));
+  ctx.fillStyle = gr; ctx.fill(); ctx.lineWidth = 1;
+  for (const [k, c] of [[kP, '#ffbe5c'], [kV, DOWN]]) if (kV > kP) { ctx.beginPath(); ctx.arc(X(k), Y(val(k)), 4, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill(); }
+  const fin = val(N - 1), yF = Math.round(Y(fin)) + 0.5;
+  ctx.fillStyle = fin >= monto ? UP : DOWN; ctx.fillRect(L + pw + 1, yF - 10, AX - 2, 20);
+  ctx.fillStyle = '#04110a'; ctx.font = fnt(11); ctx.textBaseline = 'middle';
+  ctx.fillText(num(fin, fin >= 1e5 ? 0 : 2), L + pw + 6, yF);
+  cv.setAttribute('aria-label', `Valor de ${soles(monto)} invertidos en ${ACT_NOM[a]} desde el ${fecha(MK.F[i0])}: ${soles(fin)} al 30-10-2026.`);
+}
+
+/* ---------------------------- mapa de las 5 151 carteras ---------------------------- */
+const MAPA = { cv: null, base: null, ext: null, hover: null, raf: null, front: null, w: 0, h: 0 };
+const RAMPA = ['#123247', '#9df4ff'];
+function colSharpe(s) {
+  const [lo, hi] = MAPA.ext.sh, t = clamp((s - lo) / (hi - lo), 0, 1);
+  const [r1, g1, b1] = rgb(RAMPA[0]), [r2, g2, b2] = rgb(RAMPA[1]);
+  return `rgb(${Math.round(r1 + (r2 - r1) * t)},${Math.round(g1 + (g2 - g1) * t)},${Math.round(b1 + (b2 - b1) * t)})`;
+}
+function armarMapa() {
+  const cv = $('#mCv');
+  if (!cv) return;
+  MAPA.cv = cv;
+  const F = DATA.front, ext = { v: [Infinity, -Infinity], r: [Infinity, -Infinity], sh: [Infinity, -Infinity] };
+  for (const q of F) {
+    ext.v[0] = Math.min(ext.v[0], q[4]); ext.v[1] = Math.max(ext.v[1], q[4]);
+    ext.r[0] = Math.min(ext.r[0], q[3]); ext.r[1] = Math.max(ext.r[1], q[3]);
+    ext.sh[0] = Math.min(ext.sh[0], q[5]); ext.sh[1] = Math.max(ext.sh[1], q[5]);
+  }
+  MAPA.ext = ext;
+  // frontera eficiente: carteras que dan más retorno que cualquier otra de menor volatilidad
+  const ord = [...F].sort((x, y) => x[4] - y[4]), fr = [];
+  let mejor = -Infinity;
+  for (const q of ord) if (q[3] > mejor) { fr.push(q); mejor = q[3]; }
+  MAPA.front = fr;
+  $('#mRamp').replaceChildren(h('span', null, 'Sharpe ' + num(ext.sh[0], 3)), h('i', { style: `background:linear-gradient(90deg, ${RAMPA[0]}, ${RAMPA[1]})` }), h('span', null, num(ext.sh[1], 3)));
+  const pedir = () => { if (!MAPA.raf) MAPA.raf = requestAnimationFrame(() => { MAPA.raf = null; dibujarMapa(); }); };
+  const cerca = (e) => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = null, bd = 196;
+    for (const q of F) { const dx = MAPA.X(q[4]) - x, dy = MAPA.Y(q[3]) - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = q; } }
+    return best;
+  };
+  cv.addEventListener('pointermove', (e) => { MAPA.hover = cerca(e); cv.style.cursor = MAPA.hover ? 'pointer' : 'default'; pedir(); });
+  cv.addEventListener('pointerleave', () => { MAPA.hover = null; pedir(); });
+  cv.addEventListener('click', (e) => { const q = cerca(e); if (q) { Q4.btc = q[1]; Q4.eth = q[2]; mezclaUI(); } });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { MAPA.base = null; pedir(); }).observe(cv.parentElement);
+  const ir = $('[data-goq4]');
+  if (ir) ir.addEventListener('click', (e) => { e.preventDefault(); location.hash = 'resultados'; setTimeout(() => setQ(4), 60); });
+  mapaCarteras();
+}
+function dibujarMapa() {
+  const cv = MAPA.cv;
+  if (!cv || !MAPA.ext) return;
+  const w = Math.round(cv.parentElement.clientWidth);
+  if (!w) return;
+  const hh = Math.round(clamp(w * 0.62, 260, 470)), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const L = 54, R = 16, T = 14, B = 40, pw = w - L - R, ph = hh - T - B, E = MAPA.ext;
+  const v0 = Math.floor(E.v[0] / 5) * 5, v1 = Math.ceil(E.v[1] / 5) * 5, r0 = Math.floor(E.r[0]), r1 = Math.ceil(E.r[1]);
+  MAPA.X = (v) => L + ((v - v0) / (v1 - v0)) * pw;
+  MAPA.Y = (r) => T + ph - ((r - r0) / (r1 - r0)) * ph;
+  if (!MAPA.base || MAPA.w !== w || MAPA.h !== hh) {
+    // capa fija: ejes y las 5 151 carteras (se dibuja una sola vez por tamaño)
+    const b = document.createElement('canvas'); b.width = w * dpr; b.height = hh * dpr;
+    const c = b.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.font = '11px "Share Tech Mono", ui-monospace, monospace'; c.fillStyle = '#7f97ab';
+    c.textAlign = 'center'; c.textBaseline = 'top';
+    for (let v = v0; v <= v1; v += pw < 420 ? 20 : 10) { const x = Math.round(MAPA.X(v)) + 0.5; c.strokeStyle = 'rgba(120,165,200,0.10)'; c.beginPath(); c.moveTo(x, T); c.lineTo(x, T + ph); c.stroke(); c.fillText(v + ' %', x, T + ph + 6); }
+    c.textAlign = 'right'; c.textBaseline = 'middle';
+    const pr = r1 - r0 > 6 ? 2 : 1;
+    for (let r = r0; r <= r1; r += pr) { const y = Math.round(MAPA.Y(r)) + 0.5; c.strokeStyle = 'rgba(120,165,200,0.10)'; c.beginPath(); c.moveTo(L, y); c.lineTo(L + pw, y); c.stroke(); c.fillText(r + ' %', L - 8, y); }
+    c.textAlign = 'center'; c.fillStyle = '#9fb4c6'; c.textBaseline = 'alphabetic';
+    c.fillText('Volatilidad anual →', L + pw / 2, hh - 4);
+    c.save(); c.translate(12, T + ph / 2); c.rotate(-Math.PI / 2); c.fillText('Retorno anual →', 0, 0); c.restore();
+    for (const q of DATA.front) { c.fillStyle = colSharpe(q[5]); c.fillRect(MAPA.X(q[4]) - 1.3, MAPA.Y(q[3]) - 1.3, 2.6, 2.6); }
+    c.beginPath(); MAPA.front.forEach((q, i) => (i ? c.lineTo(MAPA.X(q[4]), MAPA.Y(q[3])) : c.moveTo(MAPA.X(q[4]), MAPA.Y(q[3]))));
+    c.strokeStyle = 'rgba(255, 190, 92, 0.85)'; c.lineWidth = 1.6; c.stroke();
+    MAPA.base = b; MAPA.w = w; MAPA.h = hh;
+  }
+  if (cv.width !== w * dpr || cv.height !== hh * dpr) { cv.width = w * dpr; cv.height = hh * dpr; cv.style.height = hh + 'px'; }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(MAPA.base, 0, 0);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const etiqueta = (q, txt, c, dy = -12, al = 'left') => {
+    const x = MAPA.X(q[4]), y = MAPA.Y(q[3]);
+    ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = '#020a12'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.lineWidth = 1;
+    ctx.font = '11.5px "Share Tech Mono", ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const tw = ctx.measureText(txt).width, bx = al === 'left' ? x + 8 : x - 8 - tw;
+    ctx.fillStyle = 'rgba(2, 10, 18, 0.8)'; ctx.fillRect(bx - 4, y + dy - 9, tw + 8, 18);
+    ctx.fillStyle = c; ctx.fillText(txt, bx, y + dy);
+  };
+  const rr = (b, e) => rec(b, e);
+  etiqueta(rr(0, 0), '100 % índice', COL.BVL, 12);
+  etiqueta(rr(3, 0), 'Mínima varianza', '#d6e8f5', -14);
+  etiqueta(rr(21, 1), 'Máximo Sharpe', '#ffbe5c', -14);
+  etiqueta(rr(100, 0), '100 % BTC', COL.BTC, -14, 'right');
+  etiqueta(rr(0, 100), '100 % ETH', COL.ETH, 14, 'right');
+  // cartera elegida
+  const s = rr(Q4.btc, Q4.eth), sx = MAPA.X(s[4]), sy = MAPA.Y(s[3]);
+  ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(255, 190, 92, 0.6)';
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, T + ph); ctx.moveTo(sx, sy); ctx.lineTo(L, sy); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(sx, sy, 9, 0, Math.PI * 2); ctx.strokeStyle = '#ffbe5c'; ctx.lineWidth = 2; ctx.stroke(); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(sx, sy, 3.5, 0, Math.PI * 2); ctx.fillStyle = '#ffbe5c'; ctx.fill();
+  // cartera bajo el cursor
+  const q = MAPA.hover;
+  if (q) {
+    const x = MAPA.X(q[4]), y = MAPA.Y(q[3]);
+    ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.strokeStyle = '#ffffff'; ctx.stroke();
+    const l1 = `Índice ${q[0]} % · BTC ${q[1]} % · ETH ${q[2]} %`, l2 = `Ret. ${num(q[3], 2)} % · Vol. ${num(q[4], 2)} % · Sharpe ${num(q[5], 3)}`;
+    ctx.font = '11.5px "Share Tech Mono", ui-monospace, monospace';
+    const tw = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width) + 16;
+    const bx = clamp(x + 12, L, L + pw - tw), by = clamp(y - 48, T, T + ph - 40);
+    ctx.fillStyle = 'rgba(2, 10, 18, 0.92)'; ctx.fillRect(bx, by, tw, 40); ctx.strokeStyle = 'rgba(63, 227, 255, 0.5)'; ctx.strokeRect(bx + 0.5, by + 0.5, tw - 1, 39);
+    ctx.fillStyle = '#eafcff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(l1, bx + 8, by + 12); ctx.fillStyle = '#9fb4c6'; ctx.fillText(l2 + ' · clic para elegir', bx + 8, by + 28);
+  }
+  cv.setAttribute('aria-label', `Mapa de las 5 151 carteras. Cartera elegida: índice ${s[0]} %, BTC ${s[1]} %, ETH ${s[2]} %; retorno ${num(s[3], 2)} %, volatilidad ${num(s[4], 2)} %, Sharpe ${num(s[5], 3)}.`);
+}
+function mapaCarteras() {
+  if (!MAPA.cv || !DATA.ready) return;
+  const bvl = 100 - Q4.btc - Q4.eth;
+  $('#mPesos').replaceChildren(
+    h('div', { class: 'mp-bar', role: 'img', 'aria-label': `Índice ${bvl} %, bitcoin ${Q4.btc} %, ether ${Q4.eth} %` },
+      h('i', { style: `width:${bvl}%;background:${COL.BVL}` }), h('i', { style: `width:${Q4.btc}%;background:${COL.BTC}` }), h('i', { style: `width:${Q4.eth}%;background:${COL.ETH}` })),
+    h('p', { class: 'mp-txt mono' }, `Índice ${bvl} % · BTC ${Q4.btc} % · ETH ${Q4.eth} %`));
+  const mo = $('#mOut'), mx = $('#mixOut');
+  if (mo && mx) mo.replaceChildren(...[...mx.childNodes].map((n) => n.cloneNode(true)));
+  dibujarMapa();
+}
+
+/* ---------------------------- conclusiones ---------------------------- */
+const CONCL = [
+  { t: 'El riesgo total de los criptoactivos es mucho mayor que el de la bolsa peruana', q: 1,
+    p: 'Su volatilidad anual (63.47 % en bitcoin y 83.70 % en ether) es 3.4 y 4.5 veces la del índice S&P/BVL Perú General (18.71 %), su riesgo de pérdida diaria es varias veces mayor y sus máximas caídas superaron el 80 %. Aunque bitcoin tuvo un retorno anual mayor que el índice, el ratio de Sharpe del índice (0.406) fue superior al de bitcoin (0.244) y al de ether (0.080).' },
+  { t: 'Ningún activo sigue una distribución normal', q: 2,
+    p: 'Todos tienen colas gruesas y asimetría negativa, y el VaR calculado con la normal subestima las pérdidas extremas. Por eso, el riesgo de estos activos debe medirse con métodos que no supongan normalidad.' },
+  { t: 'Su riesgo es, en su mayor parte, propio y no compartido con la bolsa peruana', q: 3,
+    p: 'Sus betas frente al índice (0.682 y 0.973) son significativas, pero el mercado local explica menos del 5 % de su variabilidad, y su correlación con él es baja (0.20 y 0.22). La relación cambia en el tiempo y fue más fuerte en los periodos de crisis.' },
+  { t: 'En proporciones pequeñas, bitcoin mejoró la cartera bursátil peruana', q: 4,
+    p: 'Con 5 % de bitcoin, el ratio de Sharpe subió de 0.406 a 0.478 sin aumentar la volatilidad, y la cartera de mínima varianza incluyó 3 % de bitcoin. Ether no añadió diversificación adicional por su alta correlación con bitcoin. Con pesos mayores, el riesgo de la cartera crece con rapidez.' },
+  { t: 'Los datos son confiables', v: 'datos',
+    p: 'Los precios de Yahoo Finance coinciden con los de CoinGecko (diferencia media menor que 0.1 %) y el tipo de cambio obtenido por la API coincide con el obtenido por web scraping en el 100 % de los días, salvo el redondeo de la página web.' },
+];
+function armarConclusiones() {
+  const ol = $('#concl');
+  if (!ol) return;
+  const ord = ['Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto'];
+  CONCL.forEach((c, i) => {
+    const ir = c.q ? h('a', { class: 'tool', href: '#resultados' }, `Ver la pregunta ${c.q} ▸`) : h('a', { class: 'tool', href: '#' + c.v }, 'Ver los datos y la validación ▸');
+    if (c.q) ir.addEventListener('click', (e) => { e.preventDefault(); location.hash = 'resultados'; setTimeout(() => setQ(c.q), 60); });
+    ol.append(h('li', { class: 'hud' }, h('span', { class: 'cn', 'aria-hidden': 'true' }, String(i + 1)), h('div', null,
+      h('p', { class: 'hud-label' }, ord[i]), h('h3', null, c.t), h('p', null, c.p), ir)));
+  });
+  armarGlosario();
+  armarCitas();
+}
+
+/* ---------------------------- glosario ---------------------------- */
+const GLOS = [
+  ['Alfa (α)', 'Retorno de un activo que no explica su exposición al mercado en el CAPM. Una alfa positiva y significativa indicaría un retorno superior al que corresponde a su riesgo sistemático.'],
+  ['API (interfaz de programación de aplicaciones)', 'Servicio que entrega datos en un formato estructurado, como JSON, cuando un programa los solicita a una dirección web (endpoint).'],
+  ['Asimetría', 'Medida de la falta de simetría de una distribución. Una asimetría negativa indica que las pérdidas extremas son más grandes que las ganancias extremas.'],
+  ['Beta (β)', 'Sensibilidad del retorno de un activo a los movimientos del mercado. Una beta de 0.5 indica que, en promedio, el activo se mueve la mitad que el mercado. En el trabajo se estima con el CAPM en excesos de retorno y errores de Newey-West con cinco rezagos.',
+    '<i>r</i><sub>i,t</sub> − <i>r</i><sub>f,t</sub> = <i>α</i><sub>i</sub> + <i>β</i><sub>i</sub> (<i>r</i><sub>m,t</sub> − <i>r</i><sub>f,t</sub>) + <i>ε</i><sub>i,t</sub>'],
+  ['CAPM', 'Modelo de valoración de activos de capital: relaciona el retorno esperado de un activo con su riesgo sistemático, medido por la beta. Aquí la cartera de mercado es el índice S&P/BVL Perú General.'],
+  ['Cartera de mínima varianza', 'Combinación de activos con la menor volatilidad posible. En el trabajo: 97 % del índice y 3 % de bitcoin.'],
+  ['Coeficiente de determinación (R²)', 'Proporción de la variabilidad del activo que explica el mercado en la regresión del CAPM; 1 − R² es la proporción propia del activo.'],
+  ['Correlación', 'Medida, entre −1 y 1, de cuánto se mueven juntos dos activos. El trabajo usa la de Pearson y la de Spearman, esta última menos sensible a los valores extremos.'],
+  ['Criptoactivo', 'Activo digital registrado en una cadena de bloques, sin un emisor central.'],
+  ['Curtosis en exceso', 'Medida de qué tan gruesas son las colas de una distribución respecto de la normal (cuya curtosis en exceso es cero).'],
+  ['CVaR (VaR condicional)', 'Pérdida promedio en los días en que se supera el VaR.',
+    'CVaR<sub>α</sub> = −E[ <i>r</i><sub>i</sub> | <i>r</i><sub>i</sub> ≤ <i>q</i><sub>1−α</sub>(<i>r</i><sub>i</sub>) ]'],
+  ['Estacionariedad', 'Propiedad de una serie cuya media y varianza no cambian sistemáticamente en el tiempo; se verifica con la prueba de Dickey-Fuller aumentada.'],
+  ['ETF', 'Fondo cotizado en bolsa. Los ETF de bitcoin al contado compran y mantienen bitcoin, y sus participaciones se negocian como acciones.'],
+  ['Frontera eficiente', 'Conjunto de portafolios que ofrecen el mayor retorno posible para cada nivel de volatilidad. Es la línea dorada del mapa del Simulador.'],
+  ['Huella SHA-256 (hash)', 'Código de 64 caracteres calculado a partir del contenido de un archivo; si el archivo cambia en un solo carácter, la huella cambia.'],
+  ['Máxima caída (maximum drawdown)', 'Mayor pérdida acumulada desde un máximo previo hasta un mínimo posterior.',
+    'MDD = mín<sub>t</sub> ( <i>V</i><sub>t</sub> / máx<sub>s≤t</sub> <i>V</i><sub>s</sub> − 1 ),  <i>V</i><sub>t</sub> = exp(Σ<sub>s≤t</sub> <i>r</i><sub>s</sub>)'],
+  ['Newey-West', 'Método para calcular errores estándar válidos aunque los residuos tengan autocorrelación y varianza cambiante.'],
+  ['Ratio de Sharpe', 'Exceso de retorno sobre la tasa libre de riesgo por unidad de volatilidad, anualizado con k = 249.93 observaciones por año.',
+    '<i>S</i> = <span class="ovl"><i>r</i> − <i>r</i><sub>f</sub></span> / <i>σ</i>(<i>r</i> − <i>r</i><sub>f</sub>) · √<i>k</i>'],
+  ['Rebalanceo', 'Ajuste periódico de un portafolio para volver a los pesos elegidos. Las carteras del trabajo se rebalancean cada día, sin costos.'],
+  ['Retorno logarítmico', 'Logaritmo natural del cociente entre el precio de hoy y el del periodo anterior; se puede sumar a lo largo del tiempo.',
+    '<i>r</i><sub>t</sub> = ln( <i>P</i><sub>t</sub> / <i>P</i><sub>t−1</sub> )'],
+  ['Riesgo idiosincrático', 'Parte del riesgo de un activo que no depende del mercado y que puede reducirse diversificando.'],
+  ['Riesgo sistemático', 'Parte del riesgo que depende del mercado y no puede eliminarse diversificando.'],
+  ['Tasa libre de riesgo', 'Retorno de una inversión sin riesgo de impago; en este estudio se aproxima con la tasa de referencia del BCRP del día hábil anterior.',
+    '<i>r</i><sub>f,t</sub> = ln(1 + <i>i</i><sub>t−1</sub>) · <i>d</i><sub>t</sub> / 365'],
+  ['VaR (valor en riesgo)', 'Pérdida que no se supera con un nivel de confianza dado; por ejemplo, el VaR al 95 % es la pérdida que solo se supera en el 5 % de los días. El trabajo usa el VaR histórico al 95 % y al 99 %.',
+    'VaR<sub>α</sub> = −<i>q</i><sub>1−α</sub>(<i>r</i><sub>i</sub>)'],
+  ['Vela semanal (en este panel)', 'Rectángulo del gráfico de la sala de Mercado que resume una semana: la apertura es el cierre de la semana anterior, la línea delgada va del cierre diario más bajo al más alto y el color indica si la semana cerró arriba (verde) o abajo (rojo). Se arma con los cierres diarios porque no hay datos dentro del día. No es un término del artículo.'],
+  ['Volatilidad', 'Desviación estándar de los retornos; mide cuánto varían. Se anualiza con k = 2 204 / 8.82 = 249.93 observaciones por año.',
+    '<i>σ</i><sub>anual</sub> = <i>σ</i><sub>diaria</sub> · √249.93'],
+  ['Web scraping', 'Extracción automática de datos desde páginas web, leyendo su código HTML. En el trabajo se usa con BCRPData (índice S&P/BVL Perú General, monto negociado y tipo de cambio).'],
+];
+const sinTilde = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function armarGlosario() {
+  const dl = $('#glosario');
+  if (!dl) return;
+  for (const [t, d, f] of GLOS) {
+    const dd = h('dd', null, h('p', null, d));
+    if (f) { const fx = h('div', { class: 'formula' }); fx.innerHTML = f; dd.append(fx); }
+    const item = h('div', { class: 'g-item', 'data-k': sinTilde(t + ' ' + d) }, h('dt', null, t), dd);
+    dl.append(item);
+  }
+  $('#gBuscar').addEventListener('input', (e) => {
+    const q = sinTilde(e.target.value.trim());
+    let n = 0;
+    for (const it of $$('.g-item', dl)) { const ok = !q || it.dataset.k.includes(q); it.hidden = !ok; if (ok) n++; }
+    $('#gVacio').hidden = n > 0;
+  });
+}
+
+/* ---------------------------- cómo citar ---------------------------- */
+const CITAS = [
+  ['Artículo', 'Mendoza Flores, A. D. (2026). Riesgo de los criptoactivos frente a los activos financieros peruanos: evidencia de bitcoin, ether y el índice S&P/BVL Perú General, 2018-2026. Finanzas I (055D), Universidad Nacional del Centro del Perú.'],
+  ['Código y datos', 'Mendoza Flores, A. D. (2026). finanzas1-riesgo-criptoactivos-peru [Código fuente y datos]. GitHub. https://github.com/Andy-Donato-Mendoza-Flores/finanzas1-riesgo-criptoactivos-peru'],
+  ['Panel interactivo', 'Mendoza Flores, A. D. (2026). Riesgo cripto frente a la BVL: panel interactivo del tema 72 [Panel web]. https://andy-donato-mendoza-flores.github.io/dashboard-criptoactivos-bvl/'],
+];
+const EXTRAC = [
+  ['Yahoo Finance (BTC-USD, ETH-USD)', 'Precio de cierre en dólares', 'API (yfinance)', '22-11-2026'],
+  ['CoinGecko (bitcoin, ethereum)', 'Precio, capitalización y volumen; ventana 01-01-2026 a 31-10-2026 para validar', 'API', '22-11-2026'],
+  ['BCRPData PD04638PD', 'Tipo de cambio interbancario, venta (S/ por US$)', 'API', '22-11-2026'],
+  ['BCRPData PD12301MD', 'Tasa de referencia de la política monetaria', 'API', '22-11-2026'],
+  ['BCRPData PD38026MD', 'Índice S&P/BVL Perú General', 'Web scraping (HTML)', '22-11-2026'],
+  ['BCRPData PD04696MD', 'Monto negociado en acciones de la BVL (liquidez)', 'Web scraping (HTML)', '22-11-2026'],
+  ['BCRPData PD04638PD', 'Tipo de cambio, para la validación cruzada con la API', 'Web scraping (HTML)', '26-11-2026'],
+];
+function copiarTexto(txt, btn) {
+  const ok = () => { const t = btn.textContent; btn.textContent = 'Copiado ✓'; setTimeout(() => { btn.textContent = t; }, 1600); };
+  const plan = () => { const r = document.createRange(), el = btn.previousElementSibling; if (el) { r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } toast('Selecciona el texto y cópialo con Ctrl + C.'); };
+  try { navigator.clipboard.writeText(txt).then(ok, plan); } catch (e) { plan(); }
+}
+function armarCitas() {
+  const box = $('#citas');
+  if (!box) return;
+  for (const [t, c] of CITAS) {
+    const p = h('p', { class: 'cita-txt' }, c), b = h('button', { class: 'tool', type: 'button' }, 'Copiar');
+    b.addEventListener('click', () => copiarTexto(c, b));
+    box.append(h('div', { class: 'cita-item' }, h('span', { class: 'hud-label' }, t), p, b));
+  }
+  const tb = $('#tExtrac');
+  tb.append(h('thead', null, h('tr', null, ...['Fuente', 'Dato', 'Vía', 'Extracción'].map((x) => h('th', { scope: 'col' }, x)))),
+    h('tbody', null, ...EXTRAC.map((r) => h('tr', null, ...r.map((x) => h('td', null, x))))));
+  const hb = $('[data-copiar="hashTxt"]');
+  hb.addEventListener('click', () => copiarTexto($('#hashTxt').textContent, hb));
 }
 </script>
 <script>
