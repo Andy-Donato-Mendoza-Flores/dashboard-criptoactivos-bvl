@@ -837,6 +837,14 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
 @media (min-width: 1241px) { .nav a svg { display: none; } .nav a { font-size: 12px; letter-spacing: 0.05em; padding: 8px 8px; } .brand-t span { display: none; } }
 
 .cita p code { overflow-wrap: anywhere; word-break: break-all; font-family: var(--font-data); }
+.atajos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .atajos { grid-template-columns: minmax(0, 1fr); } }
+.atajo { display: grid; gap: 4px; color: inherit; text-decoration: none; border-color: rgba(255, 190, 92, 0.45); transition: border-color 0.2s ease, background 0.2s ease; }
+.atajo:hover { border-color: var(--amber); background: rgba(255, 190, 92, 0.06); }
+.atajo:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.atajo h3 { margin: 0; }
+.atajo-ir { font-family: var(--font-data); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+
 </style>
 </head>
 <body>
@@ -948,6 +956,10 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
         <a class="hud qcard" href="#resultados" data-goq="2"><span class="qn">2</span><h3>¿Esa diferencia se mantiene en el tiempo?</h3><p>Sí. En los 2 142 días con ventana completa, la volatilidad móvil del índice fue menor que la de BTC y ETH, incluso en la pandemia. En 2026 la brecha se acortó.</p><span class="go">Ver carriles del tiempo ▸</span></a>
         <a class="hud qcard" href="#resultados" data-goq="3"><span class="qn">3</span><h3>¿Cuánto de su riesgo es sistemático (CAPM)?</h3><p>Menos del 5 %: el R² es 0.040 para BTC y 0.047 para ETH, con betas de 0.682 y 0.973. Casi todo su riesgo es propio.</p><span class="go">Ver nube del CAPM ▸</span></a>
         <a class="hud qcard" href="#resultados" data-goq="4"><span class="qn">4</span><h3>¿Conviene sumarlos en poca proporción a una cartera peruana?</h3><p>En la muestra, con BTC sí: con 5 % el Sharpe sube de 0.406 a 0.478 y la volatilidad no aumenta (18.65 %).</p><span class="go">Armar una cartera ▸</span></a>
+      </div>
+      <div class="atajos">
+        <a class="hud atajo" href="#simulador"><p class="hud-label">Simulador</p><h3>¿Y si hubiera invertido…?</h3><p>Calcula cuánto valdría hoy una inversión en bitcoin, ether, el índice o el dólar, y elige tu cartera entre las 5 151 combinaciones del artículo.</p><span class="atajo-ir">Abrir el simulador ▸</span></a>
+        <a class="hud atajo" href="#conclusiones"><p class="hud-label">Conclusiones</p><h3>Lo que responde el trabajo</h3><p>Las cinco conclusiones, las implicancias y las limitaciones, el glosario con las fórmulas y cómo citar el trabajo.</p><span class="atajo-ir">Leer las conclusiones ▸</span></a>
       </div>
     </section>
 
@@ -1284,7 +1296,7 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
           <p class="hud-label">Conclusión del trabajo</p>
           <p>El riesgo de los criptoactivos es mucho mayor que el de la bolsa peruana, pero en su mayor parte es propio y no compartido con ella. Los resultados son históricos (dentro de la muestra), corresponden a un solo mercado local y a dos criptoactivos, y no constituyen una recomendación de inversión.</p>
         </div>
-        <div class="qnext"><button class="tool" type="button" data-goq="3">◂ Pregunta 3</button><a class="tool" href="#literatura">Siguiente: la literatura ▸</a></div>
+        <div class="qnext"><button class="tool" type="button" data-goq="3">◂ Pregunta 3</button><a class="tool" href="#simulador">Prueba el simulador</a><a class="tool" href="#conclusiones">Siguiente: las conclusiones ▸</a></div>
       </article>
     </section>
 
@@ -1350,6 +1362,7 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
           </div>
         </div>
       </div>
+      <div class="qnext"><a class="tool" href="#resultados">◂ Resultados</a><a class="tool" href="#conclusiones">Siguiente: las conclusiones ▸</a></div>
     </section>
 
     <!-- ============================ CONCLUSIONES ============================ -->
@@ -1405,6 +1418,7 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
         <p>Si el archivo <code>datos_procesados/datos_procesados_2024200509B.csv</code> cambia en un solo carácter, esta huella cambia. Cualquiera puede recalcularla y compararla.</p>
         <div class="hash"><code id="hashTxt">1292c6c170846f5991fb7ab0d76beef7692f38d3aa728f441d1d7646e76d8114</code><button class="tool" type="button" data-copiar="hashTxt">Copiar</button></div>
       </div>
+      <div class="qnext"><a class="tool" href="#simulador">◂ Simulador</a><a class="tool" href="#literatura">Siguiente: la literatura ▸</a></div>
     </section>
 
     <!-- ============================ LITERATURA ============================ -->

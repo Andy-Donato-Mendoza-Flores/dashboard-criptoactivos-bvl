@@ -6,7 +6,20 @@ Panel web del trabajo de la Unidad II de **Finanzas I (055D)**, Escuela Profesio
 
 **Abrir el panel:** https://andy-donato-mendoza-flores.github.io/dashboard-criptoactivos-bvl/
 
-Contenido: sala de mercado con la reproducción de la muestra, las 13 figuras del artículo en 3D, resultados, revisión de literatura (40 artículos), artículo, Beamer, pósteres y descargas.
+## Secciones
+
+| Sección | Qué contiene |
+|---|---|
+| Inicio | Problema, objetivo, respuesta, cifras clave y las cuatro preguntas del trabajo |
+| Mercado | Terminal de bolsa: pizarra de cotizaciones, gráfico de velas con medias móviles, últimos cierres y la reproducción de 2018 a 2026 en 3D |
+| Datos | Las dos vías de extracción (API y web scraping), las fuentes y la validación cruzada |
+| Resultados | Las cuatro preguntas: riesgo total, estabilidad en el tiempo, CAPM y carteras, con gráficos 3D |
+| Figuras 3D | Las 13 figuras del artículo animadas, en una sala de proyección |
+| Simulador | Calculadora «¿y si hubiera invertido…?» y mapa de las 5 151 carteras del índice, BTC y ETH |
+| Conclusiones | Conclusiones, implicancias, limitaciones, glosario con fórmulas y cómo citar |
+| Literatura | Los 40 artículos de la revisión, con su póster y, cuando la licencia lo permite, su traducción |
+| Entregables | Artículo, Beamer, póster y descarga de las carpetas de la entrega |
+| Repositorio | Enlace al código, los datos y la huella SHA-256 |
 
 - Código, datos y salidas del trabajo: https://github.com/Andy-Donato-Mendoza-Flores/finanzas1-riesgo-criptoactivos-peru
 - Autor: Andy Donato Mendoza Flores (código 2024200509B)
