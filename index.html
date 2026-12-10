@@ -49,6 +49,9 @@
 html.lock, html.lock body { overflow: hidden; }
    html { scrollbar-width: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+/* la portada y la cinta se desplazan por su cuenta: también sin barra visible */
+.cover, .tape { scrollbar-width: none; }
+.cover::-webkit-scrollbar, .tape::-webkit-scrollbar { display: none; }
 body {
   background: var(--bg);
   color: var(--fg);
@@ -148,7 +151,7 @@ button { font: inherit; color: inherit; }
 .cover-readout .ro-f { margin: 8px 0 0; color: var(--fg-3); font-size: 11.5px; line-height: 1.4; font-family: var(--font-body); }
 @media (max-width: 560px) { .boot, .cover-hint { display: none; } .cover-title { font-size: 26px; } .cover-org img { height: 40px; } }
 /* pantallas de laptop con poca altura: todo entra, incluido el botón de ingreso */
-@media (max-height: 820px) and (min-width: 561px) {
+@media (max-height: 960px) and (min-width: 561px) {
   .cover-ui { gap: 10px; padding-block: calc(env(safe-area-inset-top, 0px) + 18px) calc(env(safe-area-inset-bottom, 0px) + 48px); }
   .cover-org img { height: 42px; }
   .cover-title { font-size: clamp(26px, 5.6vh, 52px); }
