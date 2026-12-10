@@ -10,6 +10,7 @@ Panel web del trabajo de la Unidad II de **Finanzas I (055D)**, Escuela Profesio
 
 | Sección | Qué contiene |
 |---|---|
+| Contexto | Escenas animadas antes del problema: qué es un criptoactivo (citas del BCRP y del FSB), bitcoin y ether en monedas 3D, qué es un activo financiero (NIC 32) y por qué se eligieron BTC y ETH. Se avanza con «Siguiente» o con las flechas del teclado |
 | Inicio | Problema, objetivo, respuesta, cifras clave y las cuatro preguntas del trabajo |
 | Mercado | Terminal de bolsa: pizarra de cotizaciones, gráfico de velas con medias móviles, últimos cierres y la reproducción de 2018 a 2026 en 3D |
 | Datos | Las dos vías de extracción (API y web scraping), las fuentes y la validación cruzada |
@@ -25,3 +26,5 @@ Panel web del trabajo de la Unidad II de **Finanzas I (055D)**, Escuela Profesio
 - Autor: Andy Donato Mendoza Flores (código 2024200509B)
 
 Es una página estática (HTML, CSS y JavaScript); no necesita instalar nada. Las cifras provienen de las salidas del código del trabajo. Resultados históricos; no constituyen una recomendación de inversión. Panel elaborado con apoyo de un asistente de inteligencia artificial (Claude, de Anthropic).
+
+El botón del parlante, junto al de pausa, activa sonidos suaves en los botones. Están apagados al inicio y el navegador recuerda la elección.

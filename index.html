@@ -847,6 +847,55 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
 .atajo h3 { margin: 0; }
 .atajo-ir { font-family: var(--font-data); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
 
+
+/* ============ Contexto (escenas) ============ */
+.ctx { position: relative; min-height: calc(100vh - var(--top-h, 120px) - 70px); display: grid; grid-template-rows: auto 1fr auto; gap: 18px; }
+.ctx-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ctx-dots { display: flex; gap: 8px; }
+.ctx-dots button { width: 30px; height: 6px; border: 0; padding: 0; background: var(--line); cursor: pointer; }
+.ctx-dots button[aria-current="true"] { background: var(--cyan); box-shadow: 0 0 10px rgba(63, 227, 255, 0.6); }
+.ctx-stage { position: relative; display: grid; align-items: center; min-height: 0; }
+.ctx-scene { display: grid; gap: 22px; align-content: center; transition: opacity 0.45s ease, transform 0.45s ease; }
+.ctx-scene.out { opacity: 0; transform: translateY(10px); }
+.ctx-scene[hidden] { display: none !important; }
+.ctx-big { font-family: var(--font-display); font-weight: 900; font-size: clamp(34px, 6.2vw, 92px); line-height: 1.05; margin: 0; text-align: center; color: var(--fg);
+  text-shadow: 0 0 28px rgba(63, 227, 255, 0.45); text-wrap: balance; }
+.ctx-scene.solo { min-height: 52vh; }
+.ctx-h { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 3.2vw, 44px); margin: 0; color: var(--fg); text-wrap: balance; }
+.ctx-k { font-family: var(--font-data); letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber); font-size: 13px; margin: 0; }
+.ctx-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.ctx-canvas { width: 100%; height: min(56vh, 520px); display: block; }
+.ctx-cards { display: grid; gap: 14px; min-width: 0; }
+.ctx-q { margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-left: 3px solid var(--cyan); background: rgba(2, 14, 24, 0.82); }
+.ctx-q.amb { border-left-color: var(--amber); }
+.ctx-q blockquote { margin: 0; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.45; color: var(--fg); }
+.ctx-q figcaption { margin-top: 8px; font-family: var(--font-data); font-size: 12.5px; color: var(--fg-2); letter-spacing: 0.04em; }
+.ctx-q .orig { display: block; margin-top: 6px; font-size: 13px; color: var(--fg-3); font-style: italic; }
+.ctx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.ctx-fact { border: 1px solid var(--line); padding: 10px 12px; background: rgba(2, 14, 24, 0.7); }
+.ctx-fact b { display: block; font-family: var(--font-data); font-size: 20px; color: var(--cyan); font-variant-numeric: tabular-nums; }
+.ctx-fact span { font-size: 13px; color: var(--fg-2); }
+.ctx-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ctx-why > div { border: 1px solid var(--line); background: rgba(2, 14, 24, 0.8); padding: 16px; }
+.ctx-why b { font-family: var(--font-display); color: var(--amber); font-size: 14px; letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
+.ctx-why p { margin: 0; color: var(--fg); font-size: 15.5px; line-height: 1.45; }
+.ctx-bridge { font-size: clamp(17px, 1.6vw, 22px); line-height: 1.5; color: var(--fg); max-width: 70ch; margin: 0; }
+.ctx-bridge strong { color: var(--cyan); }
+.ctx-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ctx-btn { font-family: var(--font-data); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 18px; border: 1px solid var(--line-2);
+  background: rgba(2, 14, 24, 0.85); color: var(--fg); cursor: pointer; }
+.ctx-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+.ctx-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.ctx-btn.main { border-color: var(--amber); color: var(--amber); }
+.ctx-btn[disabled] { opacity: 0.3; cursor: default; }
+.ctx-hint { font-family: var(--font-data); font-size: 12px; color: var(--fg-3); }
+.ctx-scene:not(.full) .ctx-reveal { display: none; }
+.ctx-scene.full .ctx-reveal { animation: ctxIn 0.7s ease both; }
+@keyframes ctxIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.ctx-big { transition: font-size 0.5s ease; }
+.ctx-scene.solo.full .ctx-big { font-size: clamp(26px, 3.4vw, 48px); }
+.ctx-scene.solo.full { min-height: 0; }
+@media (max-width: 900px) { .ctx-grid { grid-template-columns: 1fr; } .ctx-why { grid-template-columns: 1fr; } .ctx-canvas { height: 320px; } }
 </style>
 </head>
 <body>
@@ -905,6 +954,7 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
         <span class="brand-t"><b>RIESGO CRIPTO · BVL</b><span>Tema 72 · Andy Donato Mendoza Flores</span></span>
       </button>
       <nav class="nav" aria-label="Secciones del panel">
+        <a href="#contexto" data-view="contexto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v6"/></svg>Contexto</a>
         <a href="#inicio" data-view="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Inicio</a>
         <a href="#mercado" data-view="mercado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v4M6 15v6M18 3v8M18 17v4M4 7h4v8H4zM16 11h4v6h-4zM12 5v14"/></svg>Mercado</a>
         <a href="#datos" data-view="datos"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Datos</a>
@@ -916,6 +966,7 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
         <a href="#entregables" data-view="entregables"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 16v4h16v-4"/></svg>Entregables</a>
         <a href="#repositorio" data-view="repositorio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-11 7"/></svg>Repositorio</a>
       </nav>
+      <button class="mov-btn" id="sndBtn" type="button" aria-pressed="false" title="Activar los sonidos de los botones" aria-label="Activar los sonidos de los botones"><span class="mov-i" aria-hidden="true">🔇</span><span class="mov-t">Sonido</span></button>
       <button class="mov-btn" id="movBtn" type="button" aria-pressed="false" title="Pausar las animaciones" aria-label="Pausar las animaciones"><span class="mov-i" aria-hidden="true">❚❚</span><span class="mov-t">Pausar</span></button>
     </div>
     <div class="tape" aria-label="Cotizaciones de la muestra"><div class="tape-track" id="tapeTop"></div></div>
@@ -925,6 +976,102 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
     <p class="load-err" id="loadErr" hidden></p>
 
     <!-- ============================ INICIO ============================ -->
+    <section class="view" id="v-contexto" data-view="contexto" aria-labelledby="h-ctx" hidden>
+      <div class="ctx" id="ctx">
+        <div class="ctx-top">
+          <p class="ctx-k" id="h-ctx">Contexto · antes del problema</p>
+          <div class="ctx-dots" id="ctxDots" role="tablist" aria-label="Escenas del contexto"></div>
+        </div>
+        <div class="ctx-stage" id="ctxStage">
+
+          <div class="ctx-scene solo" data-scene="0" data-steps="2">
+            <h2 class="ctx-big">¿Qué es un criptoactivo?</h2>
+            <div class="ctx-grid ctx-reveal">
+              <canvas class="ctx-canvas" data-anim="cadena" role="img" aria-label="Cadena de bloques en tres dimensiones: cada bloque guarda transacciones y se enlaza con el anterior"></canvas>
+              <div class="ctx-cards">
+                <figure class="ctx-q amb"><blockquote>«Las denominadas criptomonedas son activos financieros no regulados emitidos en el exterior, que no tienen la condición de moneda de curso legal ni son respaldadas por bancos centrales».</blockquote>
+                  <figcaption>Banco Central de Reserva del Perú (2018), Reporte de Estabilidad Financiera, mayo, recuadro 4</figcaption></figure>
+                <figure class="ctx-q"><blockquote>«Un tipo de activo digital del sector privado que depende principalmente de la criptografía y de la tecnología de registro distribuido o similar».
+                  <span class="orig">Original: “a type of private sector digital asset that depend primarily on cryptography and distributed ledger or similar technology”.</span></blockquote>
+                  <figcaption>Consejo de Estabilidad Financiera (FSB, 2022), traducción propia</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="ctx-scene" data-scene="1" data-steps="1" hidden>
+            <div class="ctx-grid">
+              <canvas class="ctx-canvas" data-anim="moneda" data-coin="btc" role="img" aria-label="Moneda de bitcoin girando en tres dimensiones"></canvas>
+              <div class="ctx-cards">
+                <p class="ctx-k">Criptoactivo · el primero</p>
+                <h2 class="ctx-h">Bitcoin (BTC)</h2>
+                <figure class="ctx-q amb"><blockquote>«Una versión puramente entre pares del dinero electrónico permitiría enviar pagos en línea directamente de una parte a otra, sin pasar por una institución financiera».
+                  <span class="orig">Original: “A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution.”</span></blockquote>
+                  <figcaption>Nakamoto (2008), documento que dio origen a bitcoin, traducción propia</figcaption></figure>
+                <div class="ctx-facts">
+                  <div class="ctx-fact"><b>2009</b><span>año en que empezó a funcionar su red</span></div>
+                  <div class="ctx-fact"><b>63.47 %</b><span>volatilidad anual en soles, 2018-2026</span></div>
+                  <div class="ctx-fact"><b>1 553.7</b><span>miles de millones de US$ de capitalización al 31-10-2026 (CoinGecko)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ctx-scene" data-scene="2" data-steps="1" hidden>
+            <div class="ctx-grid">
+              <canvas class="ctx-canvas" data-anim="moneda" data-coin="eth" role="img" aria-label="Moneda de ether girando en tres dimensiones"></canvas>
+              <div class="ctx-cards">
+                <p class="ctx-k">Criptoactivo · el segundo</p>
+                <h2 class="ctx-h">Ether (ETH), el activo de la red Ethereum</h2>
+                <figure class="ctx-q"><blockquote>«Ether (ETH) es la criptomoneda nativa que impulsa la red Ethereum». «Se usa para pagar las comisiones de transacción (conocidas como “gas”)».
+                  <span class="orig">Original: “Ether (ETH) is the native cryptocurrency that powers the Ethereum network.” “It's used to pay transaction fees (known as ‘gas’)”.</span></blockquote>
+                  <figcaption>ethereum.org, traducción propia</figcaption></figure>
+                <div class="ctx-facts">
+                  <div class="ctx-fact"><b>2015</b><span>año en que empezó a funcionar Ethereum</span></div>
+                  <div class="ctx-fact"><b>83.70 %</b><span>volatilidad anual en soles, 2018-2026</span></div>
+                  <div class="ctx-fact"><b>274.0</b><span>miles de millones de US$ de capitalización al 31-10-2026 (CoinGecko)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ctx-scene solo" data-scene="3" data-steps="2" hidden>
+            <h2 class="ctx-big">¿Y qué es un activo financiero?</h2>
+            <div class="ctx-grid ctx-reveal">
+              <canvas class="ctx-canvas" data-anim="orbita" role="img" aria-label="Sistema en órbita: efectivo, acciones, bonos, depósitos y derivados giran alrededor del concepto de activo financiero; los criptoactivos pasan por fuera"></canvas>
+              <div class="ctx-cards">
+                <figure class="ctx-q"><blockquote>Es «cualquier activo que sea: (a) efectivo; (b) un instrumento de patrimonio de otra entidad; (c) un derecho contractual a recibir efectivo u otro activo financiero de otra entidad», entre otros casos.</blockquote>
+                  <figcaption>NIC 32, párrafo 11 (IASB), versión en español que publica el MEF</figcaption></figure>
+                <figure class="ctx-q amb"><blockquote>¿Y los criptoactivos? Para la contabilidad, «una tenencia de criptomoneda no es un activo financiero»: se registra como inventario (NIC 2) o como intangible (NIC 38). Para el BCRP, son activos financieros no regulados. En finanzas se analizan como inversión, igual que una acción.</blockquote>
+                  <figcaption>Comité de Interpretaciones de las NIIF (2019), traducción propia; BCRP (2018)</figcaption></figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="ctx-scene" data-scene="4" data-steps="1" hidden>
+            <p class="ctx-k">¿Por qué bitcoin y ether?</p>
+            <div class="ctx-why">
+              <div><b>Los más grandes</b><p>Son los dos criptoactivos de mayor capitalización: el 28-03-2026, bitcoin sumaba unos 1 327 mil millones de US$ y ether, 240.5 mil millones (CoinMarketCap). En 2026, BTC fue en promedio el 84.6 % de la capitalización de ambos.</p></div>
+              <div><b>Con datos completos</b><p>Tienen precios diarios públicos desde 2018 en Yahoo Finance y CoinGecko, lo que permite 2 204 retornos comparables con la bolsa peruana.</p></div>
+              <div><b>Distintos entre sí</b><p>Bitcoin nació como dinero electrónico; ether es el combustible de una red de programas. Aun así, se mueven casi juntos: su correlación es 0.818.</p></div>
+            </div>
+            <p class="ctx-k" style="margin-top:6px">¿Y en el Perú?</p>
+            <div class="ctx-why">
+              <div><b>No son moneda</b><p>El BCRP señala que no tienen la condición de moneda de curso legal y que no cumplen plenamente las funciones del dinero.</p></div>
+              <div><b>Supervisión</b><p>Los proveedores de servicios de activos virtuales están bajo supervisión de la Unidad de Inteligencia Financiera, para prevenir el lavado de activos (BCRP, 2025).</p></div>
+              <div><b>Otra escala</b><p>En 2025, el volumen diario de bitcoin fue 4 493 veces el monto negociado en acciones de la BVL.</p></div>
+            </div>
+            <p class="ctx-bridge">Bitcoin y ether suben y caen con mucha fuerza, y los estudios los comparan con las bolsas grandes. <strong>¿Cuánto más riesgo tienen frente a la bolsa peruana, y cuánto de ese riesgo comparten con ella?</strong></p>
+          </div>
+
+        </div>
+        <div class="ctx-nav">
+          <button class="ctx-btn" type="button" id="ctxPrev" data-ctx-next>◂ Anterior</button>
+          <span class="ctx-hint">También con las flechas ← → del teclado</span>
+          <button class="ctx-btn main" type="button" id="ctxNext" data-ctx-next>Siguiente ▸</button>
+        </div>
+      </div>
+    </section>
+
     <section class="view" id="v-inicio" data-view="inicio" aria-labelledby="h-inicio">
       <div class="trio" id="trio" aria-label="Los tres activos del estudio"></div>
       <div class="hero">
@@ -932,7 +1079,7 @@ footer.foot b { color: var(--fg-2); font-weight: 600; }
           <p class="hud-label">Artículo científico de aplicación · Finanzas I (055D) · Periodo 2026-II</p>
           <h1 id="h-inicio">¿Cuánto más riesgo tienen bitcoin y ether que la bolsa peruana, y cuánto de ese riesgo comparten con ella?</h1>
           <div class="qa">
-            <div><b>Problema</b><p>BTC y ETH suben y caen con fuerza. Los estudios los comparan con bolsas grandes (EE. UU., G7), pero casi nunca con la bolsa peruana: no se sabe cuánto más riesgo tienen frente a ella ni cuánto de ese riesgo comparten.</p></div>
+            <div><b>Problema</b><p>Bitcoin y ether ya son activos de inversión de escala mundial, pero sus precios suben y caen con mucha fuerza. Los estudios miden su riesgo frente a bolsas grandes (EE. UU., G7) y casi nunca frente a la bolsa peruana: no se sabe cuánto más riesgo tienen para quien invierte en soles, ni cuánto de ese riesgo comparten con la BVL.</p></div>
             <div><b>Objetivo</b><p>Comparar el perfil riesgo-retorno de BTC y ETH con el del índice S&amp;P/BVL Perú General, en soles, del 1-1-2018 al 31-10-2026.</p></div>
             <div class="ans"><b>Respuesta</b><p>Su riesgo es mucho mayor que el de la bolsa peruana, pero casi todo es propio: el índice explica menos del 5 % de su variación diaria. Por eso, en pesos pequeños mejoraron la relación riesgo-retorno de una cartera bursátil peruana.</p></div>
           </div>
@@ -2291,7 +2438,7 @@ function dlBtn(label, src, filename, cls = '') {
 }
 
 /* ---------------------------- navegación ---------------------------- */
-const VIEWS = ['inicio', 'mercado', 'datos', 'resultados', 'figuras', 'simulador', 'conclusiones', 'literatura', 'entregables', 'repositorio'];
+const VIEWS = ['contexto', 'inicio', 'mercado', 'datos', 'resultados', 'figuras', 'simulador', 'conclusiones', 'literatura', 'entregables', 'repositorio'];
 let current = null;
 let coverHolo = null;
 function show(v) {
@@ -2332,7 +2479,7 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 for (const id of ['#enter', '#enter2']) $(id).addEventListener('click', () => {
-  if (location.hash.slice(1) === 'inicio') route(); else location.hash = 'inicio';
+  if (location.hash.slice(1) === 'contexto') route(); else location.hash = 'contexto';
 });
 // alto real de la barra superior (para que el reproductor del mercado quede fijo justo debajo)
 (() => {
@@ -5016,6 +5163,342 @@ function cargarFigura(n, reproducir) {
 </script>
 <script>
 iniciar();
+</script>
+<script>
+/* Sonidos suaves para los botones. Apagados al inicio; se activan con el botón «Sonido». */
+(function () {
+  document.documentElement.lang = 'es';
+  var ctx = null, on = false;
+  try { on = localStorage.getItem('panel-sonido') === 'on'; } catch (e) {}
+  var btn = document.getElementById('sndBtn');
+  function pintar() {
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.querySelector('.mov-i').textContent = on ? '🔊' : '🔇';
+    var t = on ? 'Desactivar los sonidos de los botones' : 'Activar los sonidos de los botones';
+    btn.title = t; btn.setAttribute('aria-label', t);
+  }
+  function audio() {
+    if (!ctx) { var A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  /* notas: [frecuencia inicial, frecuencia final, inicio (s), duración (s)] */
+  function tono(notas, tipo, vol) {
+    var c = audio(); if (!c) return;
+    var t0 = c.currentTime + 0.005;
+    notas.forEach(function (n) {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = tipo;
+      o.frequency.setValueAtTime(n[0], t0 + n[2]);
+      o.frequency.exponentialRampToValueAtTime(n[1], t0 + n[2] + n[3]);
+      g.gain.setValueAtTime(0.0001, t0 + n[2]);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + n[2] + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[2] + n[3]);
+      o.connect(g); g.connect(c.destination);
+      o.start(t0 + n[2]); o.stop(t0 + n[2] + n[3] + 0.02);
+    });
+  }
+  var SONIDOS = {
+    pestana:   function () { tono([[520, 560, 0, 0.09], [780, 820, 0.07, 0.12]], 'triangle', 0.05); },
+    siguiente: function () { tono([[600, 620, 0, 0.07], [760, 780, 0.06, 0.07], [960, 1000, 0.12, 0.12]], 'triangle', 0.045); },
+    boton:     function () { tono([[1400, 1100, 0, 0.045]], 'sine', 0.035); },
+    entrar:    function () { tono([[392, 400, 0, 0.18], [523, 530, 0.1, 0.2], [784, 790, 0.2, 0.35]], 'sine', 0.05); }
+  };
+  if (btn) btn.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    on = !on;
+    try { localStorage.setItem('panel-sonido', on ? 'on' : 'off'); } catch (e) {}
+    pintar();
+    if (on) SONIDOS.boton();
+  });
+  document.addEventListener('click', function (ev) {
+    if (!on) return;
+    var el = ev.target.closest('a, button');
+    if (!el || el === btn) return;
+    if (el.id === 'enter' || el.id === 'enter2') return SONIDOS.entrar();
+    if (el.matches('.nav a, [data-view]')) return SONIDOS.pestana();
+    if (el.matches('[data-goq], [data-ctx-next]')) return SONIDOS.siguiente();
+    SONIDOS.boton();
+  }, true);
+  pintar();
+})();
+</script>
+<script>
+/* ===================== Contexto: escenas y animaciones ===================== */
+(function () {
+  const root = document.getElementById('ctx');
+  if (!root) return;
+  const view = document.getElementById('v-contexto');
+  const scenes = Array.from(root.querySelectorAll('.ctx-scene'));
+  const dots = document.getElementById('ctxDots');
+  const prev = document.getElementById('ctxPrev');
+  const next = document.getElementById('ctxNext');
+  let idx = 0, step = 0, busy = false;
+
+  scenes.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', 'Escena ' + (i + 1) + ' de ' + scenes.length);
+    b.setAttribute('data-ctx-next', '');
+    b.addEventListener('click', () => ir(i, 0));
+    dots.append(b);
+  });
+
+  function steps(s) { return Number(s.dataset.steps || 1); }
+  function pintar() {
+    const s = scenes[idx];
+    s.classList.toggle('full', step >= steps(s) - 1);
+    Array.from(dots.children).forEach((d, i) => d.setAttribute('aria-current', i === idx ? 'true' : 'false'));
+    prev.disabled = idx === 0 && step === 0;
+    const ultimo = idx === scenes.length - 1 && step >= steps(s) - 1;
+    next.textContent = ultimo ? 'Ir al problema ▸' : 'Siguiente ▸';
+  }
+  function ir(i, st) {
+    if (busy || i < 0 || i >= scenes.length) return;
+    if (i === idx) { step = st; pintar(); return; }
+    busy = true;
+    const a = scenes[idx], b = scenes[i];
+    a.classList.add('out');
+    setTimeout(() => {
+      a.hidden = true; a.classList.remove('out');
+      idx = i; step = st;
+      b.classList.add('out'); b.hidden = false; pintar();
+      requestAnimationFrame(() => requestAnimationFrame(() => { b.classList.remove('out'); busy = false; }));
+    }, 450);
+  }
+  function adelante() {
+    const s = scenes[idx];
+    if (step < steps(s) - 1) { step++; pintar(); return; }
+    if (idx < scenes.length - 1) ir(idx + 1, 0);
+    else location.hash = 'inicio';
+  }
+  function atras() {
+    if (step > 0) { step--; pintar(); return; }
+    if (idx > 0) ir(idx - 1, steps(scenes[idx - 1]) - 1);
+  }
+  next.addEventListener('click', adelante);
+  prev.addEventListener('click', atras);
+  document.addEventListener('keydown', (e) => {
+    if (view.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+    const c = document.getElementById('cover');
+    if (c && !c.hidden) return;
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); adelante(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); atras(); }
+  });
+  pintar();
+
+  /* --------------------------- animaciones en canvas --------------------------- */
+  const quieto = () => document.documentElement.getAttribute('data-mov') === 'off';
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#3fe3ff';
+  function preparar(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    return { g, w, h };
+  }
+  function pie(g, w, h, texto) {
+    let fs = 13; g.font = `${fs}px "Share Tech Mono", monospace`;
+    while (fs > 9 && g.measureText(texto).width > w - 20) { fs--; g.font = `${fs}px "Share Tech Mono", monospace`; }
+    g.textAlign = 'center'; g.fillStyle = css('--fg-2'); g.fillText(texto, w / 2, h - 12);
+  }
+  function rgba(hex, a) {
+    const m = hex.replace('#', '');
+    const n = parseInt(m.length === 3 ? m.split('').map((c) => c + c).join('') : m, 16);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+  }
+
+  /* --- cadena de bloques --- */
+  function cadena(cv, t) {
+    const { g, w, h } = preparar(cv);
+    const cyan = css('--cyan'), amber = css('--amber');
+    const cx = w / 2, cy = h / 2 + 10, base = Math.min(w, h);
+    const R = base * 0.34, s = base * 0.055, f = base * 1.6, N = 8;
+    const th = t * 0.35, tilt = 0.42;
+    const proj = (x, y, z) => {
+      const x1 = x * Math.cos(th) + z * Math.sin(th), z1 = -x * Math.sin(th) + z * Math.cos(th);
+      const y2 = y * Math.cos(tilt) - z1 * Math.sin(tilt), z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt);
+      const k = f / (f + z2);
+      return { x: cx + x1 * k, y: cy + y2 * k, z: z2, k };
+    };
+    const centros = [];
+    for (let i = 0; i < N; i++) { const a = (i / N) * Math.PI * 2; centros.push([R * Math.cos(a), Math.sin(a * 2 + t * 0.8) * s * 0.6, R * Math.sin(a)]); }
+    // anillo guía
+    g.strokeStyle = rgba(cyan, 0.12); g.lineWidth = 1; g.beginPath();
+    for (let i = 0; i <= 80; i++) { const a = (i / 80) * Math.PI * 2; const p = proj(R * Math.cos(a), 0, R * Math.sin(a)); i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); }
+    g.stroke();
+    // enlaces con pulso
+    for (let i = 0; i < N; i++) {
+      const A = proj(...centros[i]), B = proj(...centros[(i + 1) % N]);
+      g.strokeStyle = rgba(cyan, 0.35 + 0.25 * (A.k + B.k - 1.6)); g.lineWidth = 1.5; g.setLineDash([4, 5]);
+      g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(B.x, B.y); g.stroke(); g.setLineDash([]);
+      const u = ((t * 0.6 + i / N) % 1);
+      const px = A.x + (B.x - A.x) * u, py = A.y + (B.y - A.y) * u;
+      g.fillStyle = rgba(amber, 0.9); g.beginPath(); g.arc(px, py, 2.6, 0, Math.PI * 2); g.fill();
+    }
+    // cubos ordenados por profundidad
+    const cubos = centros.map((c, i) => ({ c, i, z: proj(...c).z })).sort((a, b) => b.z - a.z);
+    const V = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]];
+    const F = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [0, 3, 7, 4]];
+    const hashes = ['0000a3f9', '00007c1e', '0000e52b', '000019d4', '0000b70a', '00004f6c', '0000d2e8', '00008a31'];
+    for (const cb of cubos) {
+      const rot = t * 0.5 + cb.i;
+      const P = V.map(([x, y, z]) => {
+        const x1 = x * Math.cos(rot) - z * Math.sin(rot), z1 = x * Math.sin(rot) + z * Math.cos(rot);
+        return proj(cb.c[0] + x1 * s, cb.c[1] + y * s, cb.c[2] + z1 * s);
+      });
+      const caras = F.map((fc) => ({ fc, z: fc.reduce((a, j) => a + P[j].z, 0) / 4 })).sort((a, b) => b.z - a.z);
+      const luz = 0.35 + 0.5 * (proj(...cb.c).k - 0.8);
+      for (const { fc } of caras) {
+        g.beginPath(); fc.forEach((j, n) => (n ? g.lineTo(P[j].x, P[j].y) : g.moveTo(P[j].x, P[j].y))); g.closePath();
+        g.fillStyle = rgba(cyan, Math.max(0.05, 0.12 * luz)); g.fill();
+        g.strokeStyle = rgba(cyan, Math.min(1, 0.45 + luz)); g.lineWidth = 1.2; g.stroke();
+      }
+      const C = proj(...cb.c);
+      g.fillStyle = rgba('#dcf6ff', Math.min(1, 0.4 + luz)); g.font = `${Math.max(10, 13 * C.k)}px "Share Tech Mono", monospace`; g.textAlign = 'center';
+      g.fillText('#' + (cb.i + 1), C.x, C.y - s * C.k * 1.5);
+      g.fillStyle = rgba(amber, Math.min(1, 0.3 + luz)); g.font = `${Math.max(9, 11 * C.k)}px "Share Tech Mono", monospace`;
+      g.fillText(hashes[cb.i], C.x, C.y + s * C.k * 1.9);
+    }
+    pie(g, w, h, 'cada bloque guarda transacciones y se enlaza con el anterior');
+  }
+
+  /* --- moneda 3D --- */
+  function simbolo(g, tipo, r, color, luz) {
+    g.save();
+    if (tipo === 'btc') {
+      g.font = `900 ${r * 1.08}px Orbitron, "Segoe UI", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const lineas = () => { const lw = r * 0.085; g.fillRect(-r * 0.2, -r * 0.66, lw, r * 0.2); g.fillRect(r * 0.05, -r * 0.66, lw, r * 0.2); g.fillRect(-r * 0.2, r * 0.46, lw, r * 0.2); g.fillRect(r * 0.05, r * 0.46, lw, r * 0.2); };
+      g.fillStyle = luz; g.translate(r * 0.025, r * 0.025); g.fillText('B', 0, r * 0.04); lineas(); g.translate(-r * 0.05, -r * 0.05);
+      g.fillStyle = color; g.fillText('B', 0, r * 0.04); lineas();
+    } else {
+      const barra = (y, ancho) => g.fillRect(-ancho / 2, y - r * 0.065, ancho, r * 0.13);
+      const todo = () => { barra(-r * 0.4, r * 0.95); barra(0, r * 0.62); barra(r * 0.4, r * 0.95); };
+      g.fillStyle = luz; g.translate(r * 0.025, r * 0.025); todo(); g.translate(-r * 0.05, -r * 0.05);
+      g.fillStyle = color; todo();
+    }
+    g.restore();
+  }
+  function moneda(cv, t) {
+    const { g, w, h } = preparar(cv);
+    const btc = cv.dataset.coin === 'btc';
+    const c1 = btc ? '#ffb347' : '#b9a9ff', c2 = btc ? '#de7300' : '#816bd8', c3 = btc ? '#7a3a00' : '#3b2c86';
+    const cx = w / 2, cy = h / 2 - 6, r = Math.min(w, h) * 0.3, th = r * 0.16;
+    const a = t * 0.9, co = Math.cos(a), si = Math.sin(a);
+    const ancho = Math.max(0.02, Math.abs(co));
+    // halo
+    const halo = g.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 1.55);
+    halo.addColorStop(0, rgba(c2, 0.28)); halo.addColorStop(1, rgba(c2, 0)); g.fillStyle = halo; g.fillRect(0, 0, w, h);
+    // sombra en el piso
+    g.fillStyle = rgba('#000000', 0.45); g.beginPath(); g.ellipse(cx, cy + r * 1.32, r * (0.5 + 0.4 * ancho), r * 0.09, 0, 0, Math.PI * 2); g.fill();
+    // partículas en órbita (atrás)
+    const parts = [];
+    for (let i = 0; i < 26; i++) { const b = (i / 26) * Math.PI * 2 + t * 0.5; parts.push({ x: Math.cos(b) * r * 1.5, z: Math.sin(b), y: Math.sin(b * 3 + t) * r * 0.1 + Math.sin(b) * r * 0.22 }); }
+    const punto = (p) => { g.fillStyle = rgba(p.z > 0 ? c1 : c2, p.z > 0 ? 0.9 : 0.35); g.beginPath(); g.arc(cx + p.x, cy + p.y, p.z > 0 ? 2.6 : 1.6, 0, Math.PI * 2); g.fill(); };
+    parts.filter((p) => p.z <= 0).forEach(punto);
+    // canto (grosor)
+    const off = (th / 2) * si;
+    for (let k = -6; k <= 6; k++) {
+      const dx = (k / 6) * off;
+      g.fillStyle = k % 2 ? c3 : rgba(c2, 1); g.beginPath(); g.ellipse(cx + dx, cy, r * ancho, r, 0, 0, Math.PI * 2); g.fill();
+    }
+    // cara frontal
+    const fx = cx + off;
+    const gr = g.createLinearGradient(fx - r * ancho, cy - r, fx + r * ancho, cy + r);
+    gr.addColorStop(0, c1); gr.addColorStop(0.55, c2); gr.addColorStop(1, c3);
+    g.fillStyle = gr; g.beginPath(); g.ellipse(fx, cy, r * ancho, r, 0, 0, Math.PI * 2); g.fill();
+    g.save(); g.translate(fx, cy); g.scale(ancho, 1);
+    g.strokeStyle = rgba('#ffffff', 0.35); g.lineWidth = r * 0.035; g.beginPath(); g.arc(0, 0, r * 0.83, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = rgba(c3, 0.7); g.lineWidth = r * 0.02;
+    for (let i = 0; i < 60; i++) { const b = (i / 60) * Math.PI * 2; g.beginPath(); g.moveTo(Math.cos(b) * r * 0.9, Math.sin(b) * r * 0.9); g.lineTo(Math.cos(b) * r * 0.97, Math.sin(b) * r * 0.97); g.stroke(); }
+    simbolo(g, btc ? 'btc' : 'eth', r, rgba(c3, 0.95), rgba('#ffffff', 0.45));
+    g.restore();
+    // brillo que cruza la cara
+    const bx = fx + Math.sin(t * 0.9 + 1) * r * ancho;
+    const br = g.createLinearGradient(bx - r * 0.3, cy - r, bx + r * 0.3, cy + r);
+    br.addColorStop(0, 'rgba(255,255,255,0)'); br.addColorStop(0.5, 'rgba(255,255,255,0.22)'); br.addColorStop(1, 'rgba(255,255,255,0)');
+    g.save(); g.beginPath(); g.ellipse(fx, cy, r * ancho, r, 0, 0, Math.PI * 2); g.clip(); g.fillStyle = br; g.fillRect(fx - r, cy - r, r * 2, r * 2); g.restore();
+    parts.filter((p) => p.z > 0).forEach(punto);
+    pie(g, w, h, btc ? 'BTC · bitcoin' : 'ETH · ether');
+  }
+
+  /* --- órbita de activos financieros --- */
+  const ACT = [
+    { n: 'Efectivo', r: 0.36, c: '#5cf2b0' },
+    { n: 'Depósitos', r: 0.5, c: '#3fe3ff' },
+    { n: 'Bonos', r: 0.64, c: '#259ed6' },
+    { n: 'Acciones (BVL)', r: 0.78, c: '#ffbe5c' },
+    { n: 'Derivados', r: 0.92, c: '#ff8a93' }
+  ].map((o, i) => ({ ...o, v: 0.24, f: i * (Math.PI * 2 / 5) * 2 }));
+  const estela = [];
+  function orbita(cv, t) {
+    const { g, w, h } = preparar(cv);
+    const cyan = css('--cyan');
+    const cx = w / 2, cy = h / 2 - 6, B = Math.min(w * 0.4, h * 0.58);
+    const inc = 1.18;
+    const P = (r, a, i2 = inc, rot = 0) => {
+      const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      const xr = x * Math.cos(rot) - z * Math.sin(rot), zr = x * Math.sin(rot) + z * Math.cos(rot);
+      return { x: cx + xr * B, y: cy + zr * B * Math.cos(i2), z: zr };
+    };
+    // órbitas
+    ACT.forEach((o) => { g.strokeStyle = rgba(o.c, 0.22); g.lineWidth = 1; g.beginPath(); g.ellipse(cx, cy, o.r * B, o.r * B * Math.cos(inc), 0, 0, Math.PI * 2); g.stroke(); });
+    // cometa de los criptoactivos (órbita exterior inclinada, punteada)
+    const ca = t * 0.38, cr = 1.05, crot = -0.5, ci = 0.75;
+    g.setLineDash([3, 6]); g.strokeStyle = rgba('#816bd8', 0.45); g.beginPath();
+    for (let i = 0; i <= 90; i++) { const p = P(cr, (i / 90) * Math.PI * 2, ci, crot); i ? g.lineTo(p.x, p.y - (p.z) * B * 0.18) : g.moveTo(p.x, p.y - p.z * B * 0.18); }
+    g.stroke(); g.setLineDash([]);
+    const cp = P(cr, ca, ci, crot); cp.y -= cp.z * B * 0.18;
+    estela.push({ x: cp.x, y: cp.y }); if (estela.length > 34) estela.shift();
+    const cuerpos = ACT.map((o) => ({ ...P(o.r, t * o.v + o.f), o }));
+    cuerpos.push({ x: cp.x, y: cp.y, z: cp.z, cometa: true });
+    const centro = { x: cx, y: cy, z: 0, centro: true };
+    const todos = [...cuerpos, centro].sort((a, b) => a.z - b.z);
+    for (const c of todos) {
+      const k = 1 + c.z * 0.25;
+      if (c.centro) {
+        const gr = g.createRadialGradient(cx - B * 0.04, cy - B * 0.04, 2, cx, cy, B * 0.16);
+        gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.3, rgba(cyan, 0.95)); gr.addColorStop(1, rgba(cyan, 0));
+        g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, B * 0.16, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#02070d'; g.font = `700 ${Math.max(9, B * 0.034)}px Orbitron, "Segoe UI", sans-serif`; g.textAlign = 'center';
+        g.fillText('ACTIVO', cx, cy - 1); g.fillText('FINANCIERO', cx, cy + B * 0.045);
+      } else if (c.cometa) {
+        estela.forEach((p, i) => { g.fillStyle = rgba('#b9a9ff', (i / estela.length) * 0.5); g.beginPath(); g.arc(p.x, p.y, 1 + (i / estela.length) * 4, 0, Math.PI * 2); g.fill(); });
+        const gr = g.createRadialGradient(c.x, c.y, 1, c.x, c.y, 16 * k);
+        gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.4, '#de7300'); gr.addColorStop(1, 'rgba(129,107,216,0)');
+        g.fillStyle = gr; g.beginPath(); g.arc(c.x, c.y, 16 * k, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#ffbe5c'; g.font = `${Math.max(11, 13 * k)}px "Share Tech Mono", monospace`;
+        const et = 'Criptoactivos (BTC, ETH) ¿?', an = g.measureText(et).width;
+        g.textAlign = 'left'; g.fillText(et, Math.min(Math.max(8, c.x - an / 2), w - an - 8), c.y - 20 * k);
+      } else {
+        const rad = Math.max(5, B * 0.045 * k);
+        const gr = g.createRadialGradient(c.x - rad * 0.3, c.y - rad * 0.3, 1, c.x, c.y, rad);
+        gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.35, c.o.c); gr.addColorStop(1, rgba(c.o.c, 0.15));
+        g.fillStyle = gr; g.beginPath(); g.arc(c.x, c.y, rad, 0, Math.PI * 2); g.fill();
+        g.fillStyle = rgba('#dcf6ff', 0.55 + 0.45 * k - 0.25); g.font = `${Math.max(11, 13 * k)}px "Share Tech Mono", monospace`; g.textAlign = 'center';
+        const i = ACT.indexOf(c.o);
+        g.fillText(c.o.n, c.x, i % 2 ? c.y + rad + 15 : c.y - rad - 6);
+      }
+    }
+    pie(g, w, h, 'los criptoactivos pasan cerca, pero no entran en la definición contable');
+  }
+
+  const DIB = { cadena, moneda, orbita };
+  const t0 = performance.now();
+  function cuadro(now) {
+    if (!view.hidden) {
+      const s = scenes[idx];
+      const t = quieto() ? 2.2 : (now - t0) / 1000;
+      s.querySelectorAll('canvas[data-anim]').forEach((cv) => { if (cv.clientWidth > 0 && cv.offsetParent) DIB[cv.dataset.anim](cv, t); });
+    }
+    requestAnimationFrame(cuadro);
+  }
+  requestAnimationFrame(cuadro);
+})();
+
 </script>
 </body>
 </html>
